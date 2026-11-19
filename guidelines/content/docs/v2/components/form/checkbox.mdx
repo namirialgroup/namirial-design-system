@@ -78,10 +78,10 @@ A checkbox is a single `<input type="checkbox">` styled with `appearance: none`.
 | Border | Color, checked / mixed | `--nm-checkbox-checked-border` |
 | Check glyph | Color | `--nm-checkbox-checked-icon` |
 | Check glyph | Shape | Checkmark when `:checked`, dash when `:indeterminate` — swapped `mask-image` |
-| Label | Typography | `.nm-choice-field__label` — 16px / 400 / Open Sans |
+| Label | Typography | `.nm-choice-field__label` — 16px / 400 / Noto Sans |
 | Required mark | Color | `--nm-choice-field-required` |
 | Optional mark | Color | `--nm-choice-field-optional` |
-| Focus ring | Color | `--palette-focus-700` (light) / `--palette-focus-300` (dark), 2px outline, 2px offset |
+| Focus ring | Color | `--nm-checkbox-focus-ring` (`--palette-focus-700` light / `--palette-focus-300` dark), 2px outline, 2px offset |
 
 </section>
 
@@ -165,7 +165,7 @@ The `readonly` attribute has no native effect on `<input type="checkbox">`, so t
 
 #### Focus
 
-Focus is rendered by a 2px outline, 2px offset, using the same focus color as the rest of the system. Never suppress the focus ring — it's the only way keyboard users can tell which checkbox is about to be toggled.
+Focus is rendered by a 2px outline in `--nm-checkbox-focus-ring`, 2px offset, using the same focus color as the rest of the system. Never suppress the focus ring — it's the only way keyboard users can tell which checkbox is about to be toggled.
 
 </section>
 

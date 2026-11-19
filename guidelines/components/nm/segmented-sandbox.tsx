@@ -46,13 +46,13 @@ export function SegmentedSandbox() {
     bg === 'dark'
       ? {
           background:
-            'radial-gradient(ellipse at top,var(--palette-accent-950),transparent 60%),var(--palette-surface-950)',
+            'radial-gradient(ellipse at top,var(--palette-accent-950),transparent 60%),var(--docs-surface-darkest)',
           color: 'var(--palette-surface-50)',
         }
       : {
           background:
             'radial-gradient(ellipse at top,var(--palette-accent-50),transparent 60%),var(--palette-surface-50)',
-          color: 'var(--palette-surface-950)',
+          color: 'var(--docs-surface-darkest)',
         };
 
   const codeItems = items

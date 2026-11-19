@@ -71,7 +71,7 @@ A button is a single focusable element: a label framed by geometry, with optiona
 | Label | Color (ghost) | `--nm-button-ghost-{intent}-fg` |
 | Label | Size | `font-size` — 12 / 14 / 16 / 20 / 24 px (xs → xl) |
 | Icons | Gap | `gap` — 8 / 8 / 12 / 12 / 16 px (xs → xl) |
-| Focus ring | Color | `--palette-focus-700` (light) / `--palette-focus-300` (dark), 2px outline 2px offset |
+| Focus ring | Color | `--nm-button-focus-ring` (`--palette-focus-700` light / `--palette-focus-300` dark), 2px outline, 2px offset |
 
 </section>
 
@@ -241,11 +241,11 @@ Ghost buttons sit lighter on the canvas. Use them for tertiary actions, table-ro
 
 Five sizes, each defined by the `nm-button--{size}` modifier class. Match the size to the density of the surrounding UI, not to the importance of the action — importance is communicated by intent.
 
-<div className="scale-row"><span className="sz">xs</span><div><button className="nm-button nm-button--primary nm-button--xs"><Ic n="plus" />Add tag</button></div><div className="metric"><b>12px</b> · h <b>16px</b> · r <b>6</b></div></div>
-<div className="scale-row"><span className="sz">sm</span><div><button className="nm-button nm-button--primary nm-button--sm"><Ic n="plus" />Add tag</button></div><div className="metric"><b>14px</b> · h <b>16px</b> · r <b>8</b></div></div>
-<div className="scale-row"><span className="sz">md</span><div><button className="nm-button nm-button--primary nm-button--md"><Ic n="plus" />Add tag</button></div><div className="metric"><b>16px</b> · h <b>24px</b> · r <b>10</b></div></div>
-<div className="scale-row"><span className="sz">lg</span><div><button className="nm-button nm-button--primary nm-button--lg"><Ic n="plus" />Add tag</button></div><div className="metric"><b>20px</b> · h <b>24px</b> · r <b>12</b></div></div>
-<div className="scale-row"><span className="sz">xl</span><div><button className="nm-button nm-button--primary nm-button--xl"><Ic n="plus" />Add tag</button></div><div className="metric"><b>24px</b> · h <b>32px</b> · r <b>12</b></div></div>
+<div className="scale-row"><span className="sz">xs</span><div><button className="nm-button nm-button--primary nm-button--xs"><Ic n="plus" />Add tag</button></div><div className="metric">text <b>12px</b> · icon <b>16px</b> · rad <b>6</b></div></div>
+<div className="scale-row"><span className="sz">sm</span><div><button className="nm-button nm-button--primary nm-button--sm"><Ic n="plus" />Add tag</button></div><div className="metric">text <b>14px</b> · icon <b>16px</b> · rad <b>8</b></div></div>
+<div className="scale-row"><span className="sz">md</span><div><button className="nm-button nm-button--primary nm-button--md"><Ic n="plus" />Add tag</button></div><div className="metric">text <b>16px</b> · icon <b>24px</b> · rad <b>10</b></div></div>
+<div className="scale-row"><span className="sz">lg</span><div><button className="nm-button nm-button--primary nm-button--lg"><Ic n="plus" />Add tag</button></div><div className="metric">text <b>20px</b> · icon <b>24px</b> · rad <b>12</b></div></div>
+<div className="scale-row"><span className="sz">xl</span><div><button className="nm-button nm-button--primary nm-button--xl"><Ic n="plus" />Add tag</button></div><div className="metric">text <b>24px</b> · icon <b>32px</b> · rad <b>12</b></div></div>
 
 #### Choosing a size
 
@@ -311,7 +311,7 @@ Every button responds to four interaction states. Hover and active colors come p
 
 #### Focus
 
-Focus is rendered by a 2px `--theme-focus` outline, 2px offset from the button, that respects `:focus-visible`. Never suppress the focus ring. In dark theme the focus color shifts to a lighter blue for contrast — handled automatically by the theme layer.
+Focus is rendered by a 2px `--nm-button-focus-ring` outline, 2px offset from the button, that respects `:focus-visible`. Never suppress the focus ring. The token points to `--palette-focus-700` in light theme and to the lighter `--palette-focus-300` in dark theme for contrast — the switch is handled automatically by the theme layer.
 
 #### No disabled state
 

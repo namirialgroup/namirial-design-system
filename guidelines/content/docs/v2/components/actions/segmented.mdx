@@ -171,7 +171,7 @@ Like buttons, segmented controls don't ship a disabled appearance. If an option 
 
 ## Light & dark theme
 
-The `--nm-segmented-*` tokens remap under `data-theme`. In light theme the indicator is near-black with light text; in dark theme it inverts to a light pill with dark text. Track, indicator, and label colours all flip automatically.
+The `--nm-segmented-*` tokens remap under `data-theme`, and so do the button tokens the indicator borrows from the item variant. Track, indicator, and label colours all flip automatically.
 
 <div className="theme-pair">
   <div className="theme-card" data-theme="light">
@@ -307,12 +307,14 @@ The track and indicator own a dedicated set of `--nm-segmented-*` custom propert
 
 | Token | Role | Light | Dark |
 |-------|------|-------|------|
-| `--nm-segmented-bg` | Track fill | `surface-100` | `neutral-950` |
+| `--nm-segmented-bg` | Track fill | `surface-100` | `surface-800` |
 | `--nm-segmented-border` | Track border | `neutral-500` | `neutral-50` |
-| `--nm-segmented-item-active-bg` | Indicator fill | `neutral-950` | `neutral-50` |
-| `--nm-segmented-item-active-border` | Indicator border | `neutral-950` | `neutral-50` |
-| `--nm-segmented-item-fg` | Label at rest | `surface-950` | `surface-50` |
-| `--nm-segmented-item-active-fg` | Selected label | `surface-50` | `surface-950` |
+| `--nm-segmented-item-active-bg` | Indicator fill | `--nm-button-{variant}-active-bg` | same token, dark value |
+| `--nm-segmented-item-active-border` | Indicator border | `--nm-button-{variant}-active-border` | same token, dark value |
+| `--nm-segmented-item-fg` | Label at rest | `surface-900` | `surface-50` |
+| `--nm-segmented-item-active-fg` | Selected label | `--nm-button-{variant}-fg` | same token, dark value |
+
+<p className="caption">The indicator and the selected label follow the active state of the button variant used for the items (<code>nm-button--primary</code>, <code>--secondary</code>, <code>--accent</code>, <code>--info</code>, <code>--positive</code>, <code>--negative</code>, <code>--warning</code>), resolved with <code>.nm-segmented:has(.nm-button--{'{'}variant{'}'})</code>. The track never changes with the variant. Without a variant class the indicator falls back to <code>neutral-950</code> / <code>neutral-50</code> with a <code>surface-50</code> / <code>surface-900</code> label.</p>
 
 #### Per-size geometry
 

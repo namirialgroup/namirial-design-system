@@ -134,10 +134,11 @@ Pair search with a `.nm-dropdown` to show live matches beneath the field — the
 <div className="example">
   <div className="nm-input nm-input--md" style={{width:'220px'}}><div className="nm-input__container"><span className="nm-input__icon-leading"><Ic n="search" /></span><input type="search" className="nm-input__field" placeholder="Search" readOnly /></div></div>
   <div className="nm-input nm-input--md" style={{width:'220px'}}><div className="nm-input__container" data-state="hover"><span className="nm-input__icon-leading"><Ic n="search" /></span><input type="search" className="nm-input__field" placeholder="Search" readOnly /></div></div>
+  <div className="nm-input nm-input--md" style={{width:'220px'}}><div className="nm-input__container" data-state="active"><span className="nm-input__icon-leading"><Ic n="search" /></span><input type="search" className="nm-input__field" placeholder="Search" readOnly /></div></div>
   <div className="nm-input nm-input--md" style={{width:'220px'}}><div className="nm-input__container" data-state="focus"><span className="nm-input__icon-leading"><Ic n="search" /></span><input type="search" className="nm-input__field" defaultValue="inv" readOnly /></div></div>
 </div>
 
-<p className="caption">Empty → hover → focused with a query typed</p>
+<p className="caption">Empty → hover → active (editing) → keyboard focus with a query typed</p>
 
 #### Clear only appears with content
 

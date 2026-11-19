@@ -5,17 +5,17 @@ description: Shadow tokens and related state treatments used to express depth, i
 
 <style>{`
 .nm-swatch-bg { background: var(--palette-surface-50); }
-.dark .nm-swatch-bg, [data-theme=dark] .nm-swatch-bg { background: var(--palette-surface-950); }
+.dark .nm-swatch-bg, [data-theme=dark] .nm-swatch-bg { background: var(--palette-surface-900); }
 .nm-swatch-border { border: 1px solid var(--palette-neutral-600); }
 .dark .nm-swatch-border, [data-theme=dark] .nm-swatch-border { border-color: var(--palette-neutral-200); }
 .nm-ring-focus { outline: 2px solid var(--palette-focus-700); outline-offset: 2px; }
 .dark .nm-ring-focus, [data-theme=dark] .nm-ring-focus { outline-color: var(--palette-focus-300); }
-.nm-ring-active { outline: 2px solid var(--palette-active-600); }
-.dark .nm-ring-active, [data-theme=dark] .nm-ring-active { outline-color: var(--palette-active-200); }
+.nm-ring-active { box-shadow: 0 0 0 2px var(--palette-active-600); }
+.dark .nm-ring-active, [data-theme=dark] .nm-ring-active { box-shadow: 0 0 0 2px var(--palette-active-200); }
 [data-theme=light] .nm-swatch-bg { background: var(--palette-surface-50); }
 [data-theme=light] .nm-swatch-border { border-color: var(--palette-neutral-600); }
 [data-theme=light] .nm-ring-focus { outline-color: var(--palette-focus-700); }
-[data-theme=light] .nm-ring-active { outline-color: var(--palette-active-600); }
+[data-theme=light] .nm-ring-active { box-shadow: 0 0 0 2px var(--palette-active-600); }
 `}</style>
 
 Shadows and status treatments work together to communicate **depth** (what's floating above what) and **state** (what's happening right now — hover, focus, success, error). Used consistently, they let people read an interface without having to think about it.
@@ -46,15 +46,15 @@ Shadows describe how far an element sits above the surface behind it. We use a s
     <div className="theme-label">Dark <span>data-theme="dark"</span></div>
     <div className="theme-frame">
       <div style={{display: 'grid', gap: '12px', justifyItems: 'center'}}>
-        <div className="nm-swatch-bg" style={{width: '110px', height: '72px', borderRadius: '8px', boxShadow: '4px 4px 16px 0px var(--palette-surface-1000-1)'}} />
+        <div className="nm-swatch-bg" style={{width: '110px', height: '72px', borderRadius: '8px', boxShadow: '4px 4px 16px 0px var(--palette-surface-950-1)'}} />
         <code style={{fontSize: '12px'}}>layout-shadow</code>
       </div>
       <div style={{display: 'grid', gap: '12px', justifyItems: 'center'}}>
-        <div className="nm-swatch-bg" style={{width: '110px', height: '72px', borderRadius: '8px', boxShadow: '0px 4px 16px 0px var(--palette-surface-1000-1)'}} />
+        <div className="nm-swatch-bg" style={{width: '110px', height: '72px', borderRadius: '8px', boxShadow: '0px 4px 16px 0px var(--palette-surface-950-2)'}} />
         <code style={{fontSize: '12px'}}>first-floor-shadow</code>
       </div>
       <div style={{display: 'grid', gap: '12px', justifyItems: 'center'}}>
-        <div className="nm-swatch-bg" style={{width: '110px', height: '72px', borderRadius: '8px', boxShadow: '0px 2px 24px 0px var(--palette-surface-1000-1)'}} />
+        <div className="nm-swatch-bg" style={{width: '110px', height: '72px', borderRadius: '8px', boxShadow: '0px 2px 24px 0px var(--palette-surface-950-2)'}} />
         <code style={{fontSize: '12px'}}>second-floor-shadow</code>
       </div>
     </div>
@@ -65,20 +65,20 @@ Shadows describe how far an element sits above the surface behind it. We use a s
 
 | Token | Light | Dark | Use for |
 |-------|-------|------|---------|
-| `layout-shadow` | `4px 4px 16px 0px var(--palette-surface-900-1)` | `4px 4px 16px 0px var(--palette-surface-1000-1)` | Directional layout panels (e.g. side panels) that are pinned to an edge. |
-| `first-floor-shadow` | `0px 4px 16px 0px var(--palette-surface-900-1)` | `0px 4px 16px 0px var(--palette-surface-1000-1)` | Elements that sit one level above the page: cards, menus, popovers. |
-| `second-floor-shadow` | `0px 2px 24px 0px var(--palette-surface-900-1)` | `0px 2px 24px 0px var(--palette-surface-1000-1)` | Elements that float above other floating elements: modals, dialogs, dropdowns opened from a popover. |
+| `layout-shadow` | `4px 4px 16px 0px var(--palette-surface-900-1)` | `4px 4px 16px 0px var(--palette-surface-950-1)` | Directional layout panels (e.g. side panels) that are pinned to an edge. |
+| `first-floor-shadow` | `0px 4px 16px 0px var(--palette-surface-900-1)` | `0px 4px 16px 0px var(--palette-surface-950-2)` | Elements that sit one level above the page: cards, menus, popovers. |
+| `second-floor-shadow` | `0px 2px 24px 0px var(--palette-surface-900-1)` | `0px 2px 24px 0px var(--palette-surface-950-2)` | Elements that float above other floating elements: modals, dialogs, dropdowns opened from a popover. |
 
 ### Guidelines
 
 - Use only one elevation level at a time per surface — don't stack multiple shadow tokens on the same element.
 - Prefer `first-floor-shadow` as the default for anything that overlays page content; reserve `second-floor-shadow` for the small number of cases where something floats above another floating surface.
-- Shadows always use the same neutral color pair (`--palette-surface-900-1` light / `--palette-surface-1000-1` dark, matching `--nm-dropdown-shadow`) — don't tint shadows with brand or status colors, and don't reuse the light value in dark mode or the shadow will be invisible against a dark page.
+- Shadows always use the same neutral color pair (`--palette-surface-900-1` light / `--palette-surface-950-2` dark, matching `--nm-dropdown-shadow`; layout panels go a little darker with `--palette-surface-950-1`) — `surface-950` is reserved for dark-mode shadows. Don't tint shadows with brand or status colors, and don't reuse the light value in dark mode or the shadow will be invisible against a dark page.
 - Shadow communicates hierarchy, not decoration. If an element doesn't need to be perceived as "above" something else, it doesn't need a shadow.
 
 ## Interaction rings
 
-Two tokens express interaction state as an **outline** — not a border, not a drop shadow. An outline sits outside the element's box without affecting its size, and it's a different CSS property than `border`, so it never conflicts with a status border on the same element (see below). Both tokens are 2px and swap palette step between light and dark mode:
+Two rings express interaction state, and they are not interchangeable. **Focus** is a blue **outline** with a 2px offset (Figma `theme/focus`), used by every focusable control. **Active** is a lime ring that sits flush against the element, drawn as a 2px spread `box-shadow` (Figma `input/active`), used by input fields for the whole time they are being edited. Neither is a border, so neither conflicts with a status border on the same element (see below), and neither changes the element's size. Both are 2px and swap palette step between light and dark mode:
 
 <div className="theme-pair">
   <div className="theme-card" data-theme="light">
@@ -113,14 +113,14 @@ Two tokens express interaction state as an **outline** — not a border, not a d
 
 | Token | Light | Dark | Offset | Meaning |
 |-------|-------|------|--------|---------|
-| `focus` | `outline: 2px solid var(--palette-focus-700)` | `outline: 2px solid var(--palette-focus-300)` | `2px` | Keyboard focus. The offset keeps the ring clear of the element's own border. |
-| `active` | `outline: 2px solid var(--palette-active-600)` | `outline: 2px solid var(--palette-active-200)` | none | Pressed / active state, or the selected state of an input. Sits flush against the element. |
+| `focus` | `outline: 2px solid var(--palette-focus-700)` | `outline: 2px solid var(--palette-focus-300)` | `2px` | Keyboard focus on any focusable control (buttons, checkboxes, radios, switches, input fields); input fields add it on top of `active`, never on click. The offset keeps the ring clear of the element's own border. Components expose it as `--nm-{component}-focus-ring`. |
+| `active` | `box-shadow: 0 0 0 2px var(--palette-active-600)` | `box-shadow: 0 0 0 2px var(--palette-active-200)` | none | Active state of an input field, shown while it is being edited. Sits flush against the element. Exposed as `--nm-input-active-ring`. |
 
 ### Guidelines
 
 - `focus` must always be visible for keyboard navigation — never remove it without providing an equivalent replacement (accessibility requirement, not a style preference).
-- Don't combine `focus` and `active` on the same element at the same time; treat them as mutually exclusive interaction states.
-- These are applied as `outline`, not `border` or `box-shadow`, so they don't shift layout when the state changes.
+- Don't use one ring in place of the other: `focus` is always the blue offset outline, `active` is always the flush lime ring. Never draw focus with the active colors (or vice versa).
+- `focus` is applied as `outline` and `active` as a spread `box-shadow`, never as `border`, so neither shifts layout when the state changes.
 - The gap created by `outline-offset` on `focus` is transparent — it reveals whatever sits behind the element, it's not a painted white layer. Don't reimplement it as a second `box-shadow` with a hardcoded white color; that would look wrong on dark or colored backgrounds.
 
 ## Feedback Status

@@ -5,7 +5,7 @@ import { Ic } from './icon';
 
 type Size = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 type Intent = 'default' | 'error' | 'warning' | 'success';
-type State = 'default' | 'hover' | 'focus' | 'readonly';
+type State = 'default' | 'hover' | 'active' | 'focus' | 'readonly';
 type LeadingIcon = 'none' | 'leading';
 type TrailingContent = 'none' | 'icon' | 'clear';
 type Marker = 'none' | 'required' | 'optional';
@@ -39,19 +39,19 @@ export function InputSandbox() {
     bg === 'dark'
       ? {
           background:
-            'radial-gradient(ellipse at top,var(--palette-accent-950),transparent 60%),var(--palette-surface-950)',
+            'radial-gradient(ellipse at top,var(--palette-accent-950),transparent 60%),var(--docs-surface-darkest)',
           color: 'var(--palette-surface-50)',
         }
       : {
           background:
             'radial-gradient(ellipse at top,var(--palette-accent-50),transparent 60%),var(--palette-surface-50)',
-          color: 'var(--palette-surface-950)',
+          color: 'var(--docs-surface-darkest)',
         };
 
   // The status icon is its own slot — independent of leading/trailing content
   // icons, so both can be present at once. It's the only icon recolored by intent.
   const showStatusIcon = intent !== 'default';
-  const codeDataState = state === 'hover' || state === 'focus' ? ` data-state="${state}"` : '';
+  const codeDataState = state !== 'default' && state !== 'readonly' ? ` data-state="${state}"` : '';
 
   return (
     <div className="sandbox">
@@ -64,7 +64,7 @@ export function InputSandbox() {
           </label>
           <div
             className="nm-input__container"
-            data-state={state === 'hover' || state === 'focus' ? state : undefined}
+            data-state={state !== 'default' && state !== 'readonly' ? state : undefined}
           >
             {leading === 'leading' && (
               <span className="nm-input__icon-leading">
@@ -125,6 +125,7 @@ export function InputSandbox() {
           <select value={state} onChange={(e) => setState(e.target.value as State)}>
             <option value="default">default</option>
             <option value="hover">hover</option>
+            <option value="active">active</option>
             <option value="focus">focus</option>
             <option value="readonly">read-only</option>
           </select>

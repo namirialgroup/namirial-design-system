@@ -5,7 +5,7 @@ import { Ic } from "./icon";
 
 type Size = "xs" | "sm" | "md" | "lg" | "xl";
 type Intent = "default" | "error" | "warning" | "success";
-type State = "default" | "hover" | "focus" | "readonly";
+type State = "default" | "hover" | "active" | "focus" | "readonly";
 type Marker = "none" | "required" | "optional";
 type Bg = "light" | "dark";
 
@@ -38,18 +38,18 @@ export function TextareaSandbox() {
     bg === "dark"
       ? {
           background:
-            "radial-gradient(ellipse at top,var(--palette-accent-950),transparent 60%),var(--palette-surface-950)",
+            "radial-gradient(ellipse at top,var(--palette-accent-950),transparent 60%),var(--docs-surface-darkest)",
           color: "var(--palette-surface-50)",
         }
       : {
           background:
             "radial-gradient(ellipse at top,var(--palette-accent-50),transparent 60%),var(--palette-surface-50)",
-          color: "var(--palette-surface-950)",
+          color: "var(--docs-surface-darkest)",
         };
 
   const showStatusIcon = intent !== "default";
   const codeDataState =
-    state === "hover" || state === "focus" ? ` data-state="${state}"` : "";
+    state !== "default" && state !== "readonly" ? ` data-state="${state}"` : "";
   const containerFieldCls = [
     "nm-input__container",
     ...(toolbar ? ["nm-input__container--toolbar"] : []),
@@ -74,7 +74,7 @@ export function TextareaSandbox() {
           <div
             className={containerFieldCls}
             data-state={
-              state === "hover" || state === "focus" ? state : undefined
+              state !== "default" && state !== "readonly" ? state : undefined
             }
           >
             {toolbar && (
@@ -187,6 +187,7 @@ export function TextareaSandbox() {
           >
             <option value="default">default</option>
             <option value="hover">hover</option>
+            <option value="active">active</option>
             <option value="focus">focus</option>
             <option value="readonly">read-only</option>
           </select>

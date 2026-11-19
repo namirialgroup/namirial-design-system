@@ -95,13 +95,14 @@ Set `rows` to the number of lines you expect the average answer to take — 2–
 
 ## Interaction & validation states
 
-Textarea shares every state with input: hover, focus, read-only, and the three validation intents.
+Textarea shares every state with input: hover, active, focus, read-only, and the three validation intents.
 
 #### Interaction states
 
 <div className="example">
   <div className="nm-input nm-input--textarea nm-input--md" style={{width:'200px'}}><label className="nm-input__label">Default</label><div className="nm-input__container"><textarea className="nm-input__field" rows={3} placeholder="Default" readOnly></textarea></div></div>
   <div className="nm-input nm-input--textarea nm-input--md" style={{width:'200px'}}><label className="nm-input__label">Hover</label><div className="nm-input__container" data-state="hover"><textarea className="nm-input__field" rows={3} placeholder="Hover" readOnly></textarea></div></div>
+  <div className="nm-input nm-input--textarea nm-input--md" style={{width:'200px'}}><label className="nm-input__label">Active</label><div className="nm-input__container" data-state="active"><textarea className="nm-input__field" rows={3} placeholder="Active" readOnly></textarea></div></div>
   <div className="nm-input nm-input--textarea nm-input--md" style={{width:'200px'}}><label className="nm-input__label">Focus</label><div className="nm-input__container" data-state="focus"><textarea className="nm-input__field" rows={3} placeholder="Focus" readOnly></textarea></div></div>
   <div className="nm-input nm-input--textarea nm-input--md nm-input--readonly" style={{width:'200px'}}><label className="nm-input__label">Locked content</label><div className="nm-input__container"><textarea className="nm-input__field" rows={3} defaultValue="Locked content" readOnly></textarea></div></div>
 </div>

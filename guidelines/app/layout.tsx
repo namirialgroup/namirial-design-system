@@ -1,6 +1,7 @@
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import './global.css';
 import { Noto_Sans, Open_Sans } from 'next/font/google';
+import { FocusModality } from '@/components/focus-modality';
 
 // Both fonts are loaded and exposed as CSS variables: the body font is picked per
 // documentation version in app/styles/fumadocs-theme.css (v1 Open Sans, v2 Noto Sans).
@@ -26,6 +27,8 @@ export default function Layout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" className={`${openSans.variable} ${notoSans.variable}`} suppressHydrationWarning>
       <body className="flex flex-col min-h-screen">
+        {/* Keyboard vs pointer focus marker on <html>, used by the v2 input focus ring. */}
+        <FocusModality />
         <RootProvider search={{ options: { type: 'static', api: `${basePath}/api/search` } }}>
           {children}
         </RootProvider>

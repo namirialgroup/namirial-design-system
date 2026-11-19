@@ -72,8 +72,8 @@ A switch is a compound component: an outer track (`.nm-switch`), a visually-hidd
 | Thumb | Position | `translateX(0)` off → `translateX(24px)` on → `translateX(12px)` middle |
 | Thumb | Size | Fixed `20×20px` |
 | Check glyph | Color | `--nm-switch-thumb-icon` / `--nm-switch-thumb-checked-icon` |
-| Label | Typography | `.nm-choice-field__label` — 16px / 400 / Open Sans |
-| Focus ring | Color | `--palette-focus-700` (light) / `--palette-focus-300` (dark), 2px outline, 2px offset |
+| Label | Typography | `.nm-choice-field__label` — 16px / 400 / Noto Sans |
+| Focus ring | Color | `--nm-switch-focus-ring` (`--palette-focus-700` light / `--palette-focus-300` dark), 2px outline, 2px offset |
 
 </section>
 
@@ -217,7 +217,7 @@ Pair with `.nm-choice-field` the same way as checkbox and radio. Write the label
 #### Keyboard
 
 - Tab moves focus to the hidden `<input>`; Space toggles it.
-- Focus uses `:focus-visible` on the input, but the ring should visually wrap the track — verify it renders around the full `.nm-switch`, not just the invisible input, when you implement it.
+- Focus uses `:focus-visible` on the input, but the ring wraps the whole track: the CSS draws it on `.nm-switch:has(.nm-switch__input:focus-visible)` in `--nm-switch-focus-ring`.
 
 </section>
 

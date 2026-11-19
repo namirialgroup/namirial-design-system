@@ -98,13 +98,14 @@ An input is a label, a bordered container, and an optional help text — three i
 | Container | Fill on hover | `--nm-input-bg-hover` |
 | Container | Fill, read-only | `--nm-input-bg-readonly` |
 | Container | Border | `--nm-input-border` |
-| Container | Radius | `border-radius` — 6 / 10 / 12 / 12 px (xs → xl) |
+| Container | Radius | `border-radius` — 6 / 8 / 10 / 12 / 12 px (xs → xl) |
 | Field | Text color | `--nm-input-text` |
 | Field | Placeholder color | `--nm-input-placeholder` |
 | Leading / trailing icon | Color | `--nm-input-text` — neutral, unaffected by validation intent |
 | Status icon | Color | `--nm-input-icon` — recolored by validation intent |
 | Help text | Color | `--nm-input-help-fg` |
-| Focus ring | Color | `--nm-input-focus-ring`, `box-shadow` 2px, no offset |
+| Active ring | Color | `--nm-input-active-ring` (`--palette-active-600` light / `--palette-active-200` dark), `box-shadow` 2px, no offset |
+| Focus ring | Color | `--nm-input-focus-ring` (`--palette-focus-700` light / `--palette-focus-300` dark), 2px outline, 2px offset |
 
 </section>
 
@@ -277,16 +278,17 @@ A content icon (like `calendar`) always stays neutral — it identifies the fiel
 
 ## Interaction & validation states
 
-Every input responds to hover and focus, can be locked read-only, and carries three validation intents that recolor the border, help text, and required mark together.
+Every input responds to hover, active and focus, can be locked read-only, and carries three validation intents that recolor the border, help text, and required mark together.
 
 <div className="example">
   <div className="nm-input nm-input--md" style={{width:'200px'}}><div className="nm-input__container"><input className="nm-input__field" placeholder="Default" readOnly /></div></div>
   <div className="nm-input nm-input--md" style={{width:'200px'}}><div className="nm-input__container" data-state="hover"><input className="nm-input__field" placeholder="Hover" readOnly /></div></div>
+  <div className="nm-input nm-input--md" style={{width:'200px'}}><div className="nm-input__container" data-state="active"><input className="nm-input__field" placeholder="Active" readOnly /></div></div>
   <div className="nm-input nm-input--md" style={{width:'200px'}}><div className="nm-input__container" data-state="focus"><input className="nm-input__field" placeholder="Focus" readOnly /></div></div>
   <div className="nm-input nm-input--md nm-input--readonly" style={{width:'200px'}}><div className="nm-input__container"><input className="nm-input__field" defaultValue="Read-only" readOnly /></div></div>
 </div>
 
-<p className="caption">Default → hover → focus → read-only</p>
+<p className="caption">Default → hover → active → focus → read-only</p>
 
 <div className="example">
   <div className="nm-input nm-input--md nm-input--error" style={{width:'220px'}}>
@@ -312,9 +314,22 @@ Every input responds to hover and focus, can be locked read-only, and carries th
 
 Like every Namirial control, inputs never ship a browser-default disabled look. Use **read-only** (`nm-input--readonly`) when a value can't change right now but should still be visible and still submit with the form.
 
-#### Focus
+#### Active and focus
 
-Focus is rendered as a 2px `box-shadow` ring in `--nm-input-focus-ring`, not an outline — it sits flush against the container instead of floating outside it. It triggers on `:focus-within`, so clicking anywhere in the container (including a leading icon) focuses the field.
+Active and focus are two different states with two different rings — don't merge them.
+
+- **Active** is the editing state: a 2px `box-shadow` ring in `--nm-input-active-ring` (lime: `--palette-active-600` light / `--palette-active-200` dark), flush against the container. It stays on for the whole time the field is being edited (`:focus-within`), however the user got there — so clicking anywhere in the container (including a leading icon) activates it.
+- **Focus** is the keyboard-navigation ring, the same blue ring every focusable control uses: a 2px outline in `--nm-input-focus-ring` (`--palette-focus-700` light / `--palette-focus-300` dark) with a 2px offset. It is added on top of the active ring only when the field was reached with the keyboard (Tab / Shift+Tab), never on click.
+
+Browsers treat a focused text field as `:focus-visible` even after a click, so CSS alone can't tell the two apart. The theme reads a `data-nm-focus` attribute on `<html>` instead: set it to `keyboard` on Tab and to `pointer` on any pointer press. This documentation does it with a few lines of script:
+
+```js
+const root = document.documentElement;
+addEventListener('keydown', (e) => { if (e.key === 'Tab') root.dataset.nmFocus = 'keyboard'; }, true);
+addEventListener('pointerdown', () => { root.dataset.nmFocus = 'pointer'; }, true);
+```
+
+Without the attribute, fields show only the active ring. Buttons, checkboxes, radios and switches don't need it: they use native `:focus-visible`.
 
 </section>
 
@@ -394,7 +409,7 @@ Input tokens are remapped under `.dark`. Contrast and hover directionality are h
 #### Keyboard
 
 - Tab moves focus into the field; all native text-editing shortcuts work unmodified.
-- Focus uses `:focus-within` on the container, so clicking a leading/trailing icon also focuses the field.
+- The lime active ring follows `:focus-within` on the container, so clicking a leading/trailing icon also starts editing. The blue focus ring appears only with keyboard navigation (`[data-nm-focus="keyboard"]` on `<html>`), never on click.
 
 #### Labeling
 
@@ -422,7 +437,8 @@ Input tokens are remapped under `.dark`. Contrast and hover directionality are h
 <tr><td className="tok">--nm-input-bg-hover</td><td>Container fill, hover</td></tr>
 <tr><td className="tok">--nm-input-bg-readonly</td><td>Container fill, read-only</td></tr>
 <tr><td className="tok">--nm-input-border</td><td>Container border — recolored by <code>--error</code> / <code>--warning</code> / <code>--success</code></td></tr>
-<tr><td className="tok">--nm-input-focus-ring</td><td>Focus box-shadow color</td></tr>
+<tr><td className="tok">--nm-input-active-ring</td><td>Active ring color while editing (flush 2px box-shadow)</td></tr>
+<tr><td className="tok">--nm-input-focus-ring</td><td>Keyboard focus ring color (2px outline, 2px offset)</td></tr>
 <tr><td className="tok">--nm-input-text</td><td>Field value color</td></tr>
 <tr><td className="tok">--nm-input-placeholder</td><td>Placeholder color</td></tr>
 <tr><td className="tok">--nm-input-icon</td><td>Status icon color — recolored by validation intent</td></tr>

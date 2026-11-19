@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Ic } from './icon';
 
 type Size = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-type State = 'default' | 'hover' | 'focus' | 'readonly';
+type State = 'default' | 'hover' | 'active' | 'focus' | 'readonly';
 type Results = 'none' | 'matches' | 'empty';
 type Bg = 'light' | 'dark';
 
@@ -28,17 +28,17 @@ export function SearchSandbox() {
     ...(bg === 'dark'
       ? {
           background:
-            'radial-gradient(ellipse at top,var(--palette-accent-950),transparent 60%),var(--palette-surface-950)',
+            'radial-gradient(ellipse at top,var(--palette-accent-950),transparent 60%),var(--docs-surface-darkest)',
           color: 'var(--palette-surface-50)',
         }
       : {
           background:
             'radial-gradient(ellipse at top,var(--palette-accent-50),transparent 60%),var(--palette-surface-50)',
-          color: 'var(--palette-surface-950)',
+          color: 'var(--docs-surface-darkest)',
         }),
     paddingBottom: '180px',
   };
-  const codeDataState = state === 'hover' || state === 'focus' ? ` data-state="${state}"` : '';
+  const codeDataState = state !== 'default' && state !== 'readonly' ? ` data-state="${state}"` : '';
 
   return (
     <div className="sandbox">
@@ -46,7 +46,7 @@ export function SearchSandbox() {
         <div className={containerCls} style={{ width: '300px', position: 'relative' }}>
           <div
             className="nm-input__container"
-            data-state={state === 'hover' || state === 'focus' ? state : undefined}
+            data-state={state !== 'default' && state !== 'readonly' ? state : undefined}
           >
             <span className="nm-input__icon-leading">
               <Ic n="search" />
@@ -118,6 +118,7 @@ export function SearchSandbox() {
           <select value={state} onChange={(e) => setState(e.target.value as State)}>
             <option value="default">default</option>
             <option value="hover">hover</option>
+            <option value="active">active</option>
             <option value="focus">focus</option>
             <option value="readonly">read-only</option>
           </select>

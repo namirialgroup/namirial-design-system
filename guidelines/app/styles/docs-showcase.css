@@ -112,11 +112,11 @@ section.block code {
    background: var(--palette-surface-50);
    padding: 2px 6px;
    border-radius: 4px;
-   color: var(--palette-surface-950);
+   color: var(--docs-surface-darkest);
 }
 
 .dark section.block code {
-   background: var(--palette-surface-900);
+   background: var(--docs-surface-darker);
    color: var(--palette-surface-50);
 }
 
@@ -142,7 +142,7 @@ section.block code {
 
 .dark .hero-stage,
 .dark .anatomy {
-   background: radial-gradient(ellipse at top left, var(--palette-accent-950), transparent 60%), radial-gradient(ellipse at bottom right, var(--palette-surface-900), transparent 55%), var(--palette-surface-950);
+   background: radial-gradient(ellipse at top left, var(--palette-accent-950), transparent 60%), radial-gradient(ellipse at bottom right, var(--docs-surface-darker), transparent 55%), var(--docs-surface-darkest);
 }
 
 .hero-stage::before,
@@ -188,7 +188,7 @@ section.block code {
 }
 
 .dark .example {
-   background: var(--palette-surface-900);
+   background: var(--docs-surface-darker);
 }
 
 .caption {
@@ -234,7 +234,7 @@ section.block code {
 }
 
 .dark .dodont .frame {
-   background: var(--palette-surface-900);
+   background: var(--docs-surface-darker);
 }
 
 .dodont .bar {
@@ -393,7 +393,7 @@ section.block code {
 
 .scale-row {
    display: grid;
-   grid-template-columns: 80px 1fr 160px;
+   grid-template-columns: 80px 1fr 220px;
    gap: 16px;
    align-items: center;
    padding: 18px 20px;
@@ -492,7 +492,7 @@ section.block code {
    top: 0;
    left: 0;
    font: 600 13px/1.25 var(--docs-font-family);
-   color: var(--palette-surface-950);
+   color: var(--docs-surface-darkest);
    white-space: nowrap;
 }
 
@@ -502,7 +502,7 @@ section.block code {
 }
 
 .dark .anatomy__target {
-   fill: var(--palette-surface-950);
+   fill: var(--docs-surface-darkest);
    stroke: var(--palette-accent-300);
 }
 
@@ -528,7 +528,7 @@ section.block code {
    overflow: hidden;
    border: 1px solid var(--palette-neutral-100);
    background: var(--palette-surface-50);
-   color: var(--palette-surface-950);
+   color: var(--docs-surface-darkest);
 }
 
 /* Prose colors (e.g. for <code>) are resolved on .prose, above the preview, with the site theme:
@@ -545,7 +545,7 @@ section.block code {
 /* The tokens of locked previews (light card in a dark site, dark card in a light site) are
    re-pinned by rules generated from the theme files: see postcss/docs-css.mjs. */
 .theme-card[data-theme='dark'] {
-   background: var(--palette-surface-950);
+   background: var(--docs-surface-darkest);
    color: var(--palette-surface-50);
    border-color: var(--palette-neutral-800);
 }
@@ -595,7 +595,7 @@ section.block code {
 }
 
 .sandbox .stage[data-theme='dark'] {
-   background: radial-gradient(ellipse at top, rgba(3, 148, 140, 0.22), transparent 60%), var(--palette-surface-950);
+   background: radial-gradient(ellipse at top, rgba(3, 148, 140, 0.22), transparent 60%), var(--docs-surface-darkest);
    color: var(--palette-surface-50);
 }
 
@@ -607,7 +607,7 @@ section.block code {
 }
 
 .dark .sandbox .controls {
-   background: var(--palette-surface-950);
+   background: var(--docs-surface-darkest);
    border-color: var(--palette-neutral-300);
 }
 
@@ -637,19 +637,19 @@ section.block code {
    border-radius: 6px;
    border: 1px solid var(--palette-neutral-100);
    background: var(--palette-surface-50);
-   color: var(--palette-surface-950);
+   color: var(--docs-surface-darkest);
 }
 
 .dark .sandbox .ctrl select,
 .dark .sandbox .ctrl input {
-   background: var(--palette-surface-950);
+   background: var(--docs-surface-darkest);
    color: var(--palette-surface-50);
    border-color: var(--palette-neutral-300);
 }
 
 .sandbox .code {
    font: 500 12px/1.6 ui-monospace, Menlo, monospace;
-   color: var(--palette-surface-900);
+   color: var(--docs-surface-darker);
    padding: 16px 20px;
    background: var(--palette-surface-100);
    border-top: 1px solid var(--palette-neutral-100);
@@ -658,7 +658,7 @@ section.block code {
 }
 
 .dark .sandbox .code {
-   background: var(--palette-surface-950);
+   background: var(--docs-surface-darkest);
    color: var(--palette-neutral-200);
 }
 
@@ -710,13 +710,13 @@ section.block code {
 }
 
 .dark .tokens-table th {
-   background: var(--palette-surface-900);
+   background: var(--docs-surface-darker);
    color: var(--palette-neutral-200);
 }
 
 .tokens-table td.tok {
    font: 500 12px/1 ui-monospace, Menlo, monospace;
-   color: var(--palette-surface-900);
+   color: var(--docs-surface-darker);
 }
 
 .dark .tokens-table td.tok {
@@ -976,6 +976,22 @@ section.block code {
 .nm-input__container[data-state="focus"] {
    outline: none;
    box-shadow: 0 0 0 2px var(--nm-input-focus-ring);
+}
+
+/* Static [data-state="active"] demos: flush active ring (v1 has no separate active token, so it
+   falls back to its focus ring, which is the same lime colour). */
+.nm-input__container[data-state="active"] {
+   outline: none;
+   box-shadow: 0 0 0 2px var(--nm-input-active-ring, var(--nm-input-focus-ring));
+}
+
+/* v2 separates the two states: active is the flush ring above (Figma input/active), shown for
+   the whole time the field is being edited; focus is the offset ring in --nm-input-focus-ring
+   (Figma theme/focus), added on top only when the field was reached with the keyboard. */
+:root:has([data-docs-version='v2']) .nm-input__container[data-state="focus"] {
+   box-shadow: 0 0 0 2px var(--nm-input-active-ring);
+   outline: 2px solid var(--nm-input-focus-ring);
+   outline-offset: 2px;
 }
 
 .code-field {
