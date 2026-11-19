@@ -136,9 +136,19 @@ const scopeDocsVersion = () => ({
  * Only token references are emitted, so the rules work for every documentation version: the
  * primitive values are resolved per version. Must run before @tailwindcss/postcss and the import
  * must come after the theme files it derives from.
+ *
+ * A version theme that maps tokens differently (e.g. v2 points --nm-button-primary-default-bg to
+ * another palette step) needs its own preview rules, limited to its pages and placed after the
+ * base ones:
+ *
+ *   @import './styles/namirial-theme-v2.css' (docs-theme-previews) and (docs-version: v2);
+ *
+ * The generated rules then get the same `:where()` version condition as part 1, so they add no
+ * specificity and win over the base preview rules only on that version's pages.
  */
 
-const PREVIEWS_IMPORT = /^(['"])(.+?)\1\s+\(\s*docs-theme-previews\s*\)$/;
+const PREVIEWS_IMPORT =
+  /^(['"])(.+?)\1\s+\(\s*docs-theme-previews\s*\)(?:\s+and\s+\(\s*docs-version\s*:\s*([\w-]+)\s*\))?$/;
 const DARK = new Set([".dark", "[data-theme=dark]", "[data-theme='dark']", '[data-theme="dark"]']);
 const DARK_CONTEXT = /^(\.dark|\[data-theme=['"]?dark['"]?\])\s+(.+)$/;
 
@@ -227,7 +237,15 @@ const themePreviews = () => ({
       const sheet = postcss.parse(readFileSync(file, "utf8"), { from: file });
 
       result.messages.push({ type: "dependency", plugin: "theme-previews", file, parent: from });
-      atRule.replaceWith(generate(collect(sheet), atRule.source));
+      const nodes = generate(collect(sheet), atRule.source);
+      const version = match[3];
+      if (version) {
+        const condition = versionCondition(version);
+        for (const node of nodes) {
+          node.selectors = node.selectors.map((selector) => scopeSelector(selector, condition));
+        }
+      }
+      atRule.replaceWith(nodes);
     });
   },
 });

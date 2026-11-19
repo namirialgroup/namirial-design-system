@@ -10,6 +10,9 @@
    Must come after all the theme imports above. */
 /* biome-ignore lint/correctness/noUnknownMediaFeatureName: handled by the PostCSS plugin at build time */
 @import './styles/namirial-theme.css' (docs-theme-previews);
+/* v2 maps several tokens differently: its own preview rules, active only on v2 pages. */
+/* biome-ignore lint/correctness/noUnknownMediaFeatureName: handled by the PostCSS plugin at build time */
+@import './styles/namirial-theme-v2.css' (docs-theme-previews) and (docs-version: v2);
 /* biome-ignore lint/correctness/noUnknownMediaFeatureName: handled by the PostCSS plugin at build time */
 @import './styles/fumadocs-theme.css' (docs-theme-previews);
 @import './styles/docs-showcase.css';

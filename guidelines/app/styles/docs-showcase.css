@@ -647,6 +647,81 @@ section.block code {
    border-color: var(--palette-neutral-300);
 }
 
+/* Playground selects: the native arrow sits flush against the right edge, so it is hidden and a
+   chevron is drawn by the control cell instead (a <select> cannot host pseudo-elements). Same
+   inset as the v2 select: a 16px icon, 12px from the field's right edge. Fields are 32px tall, so
+   the chevron centre is 14px (cell padding) + 16px from the cell bottom. */
+.sandbox .ctrl select,
+.sandbox .ctrl input {
+   height: 32px;
+}
+
+.sandbox .ctrl select {
+   appearance: none;
+   padding-right: 36px;
+   cursor: pointer;
+}
+
+.sandbox .ctrl:has(> select) {
+   position: relative;
+}
+
+.sandbox .ctrl:has(> select)::after {
+   content: "";
+   position: absolute;
+   right: 28px;
+   bottom: 22px;
+   width: 16px;
+   height: 16px;
+   background-color: var(--docs-surface-darkest);
+   mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>") center / contain no-repeat;
+   -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>") center / contain no-repeat;
+   pointer-events: none;
+}
+
+.dark .sandbox .ctrl:has(> select)::after {
+   background-color: var(--palette-surface-50);
+}
+
+/* v2: playground fields follow the v2 select / input (size sm) and its tokens, including the
+   active ring while editing and the keyboard-only focus ring. */
+:root:has([data-docs-version='v2']) .sandbox .ctrl select,
+:root:has([data-docs-version='v2']) .sandbox .ctrl input {
+   font: 400 14px/1.5 var(--docs-font-family);
+   padding-block: 0;
+   padding-inline: 12px;
+   border-radius: 8px;
+   border: 1px solid var(--nm-input-border);
+   background: var(--nm-input-bg);
+   color: var(--nm-input-text);
+   transition: background-color 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+:root:has([data-docs-version='v2']) .sandbox .ctrl select {
+   padding-right: 36px;
+}
+
+:root:has([data-docs-version='v2']) .sandbox .ctrl select:hover,
+:root:has([data-docs-version='v2']) .sandbox .ctrl input:hover {
+   background: var(--nm-input-bg-hover);
+}
+
+:root:has([data-docs-version='v2']) .sandbox .ctrl select:focus,
+:root:has([data-docs-version='v2']) .sandbox .ctrl input:focus {
+   outline: none;
+   box-shadow: 0 0 0 2px var(--nm-input-active-ring);
+}
+
+[data-nm-focus='keyboard']:has([data-docs-version='v2']) .sandbox .ctrl select:focus,
+[data-nm-focus='keyboard']:has([data-docs-version='v2']) .sandbox .ctrl input:focus {
+   outline: 2px solid var(--nm-input-focus-ring);
+   outline-offset: 2px;
+}
+
+:root:has([data-docs-version='v2']) .sandbox .ctrl:has(> select)::after {
+   background-color: var(--nm-input-icon);
+}
+
 .sandbox .code {
    font: 500 12px/1.6 ui-monospace, Menlo, monospace;
    color: var(--docs-surface-darker);
