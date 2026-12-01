@@ -10,7 +10,7 @@ import { Anatomy } from '@/components/nm/anatomy';
 
 <p className="eyebrow">Components · Form</p>
 
-<p className="lede">A toggle (switch) flips a setting on or off <strong>immediately</strong> — there's no surrounding "Save" step. Namirial switches are built from <code>--nm-switch-track-\*</code> and <code>--nm-switch-thumb-\*</code> tokens defined in <code>namirial-theme.css</code>, ship at a single fixed size, and pair with the same <code>.nm-choice-field</code> label wrapper used by checkbox and radio. In the CSS the component is named <code>.nm-switch</code>; "toggle" is the name used in product copy and in this doc's navigation.</p>
+<p className="lede">A toggle (switch) flips a setting on or off <strong>immediately</strong> — there's no surrounding "Save" step. Namirial switches are built from <code>--nm-switch-track-\*</code> and <code>--nm-switch-thumb-\*</code> tokens defined in <code>namirial-theme-v1.css</code>, ship at a single fixed size, and pair with the same <code>.nm-choice-field</code> label wrapper used by checkbox and radio. In the CSS the component is named <code>.nm-switch</code>; "toggle" is the name used in product copy and in this doc's navigation.</p>
 
 <div className="hero-stage">
   <HeroSwitch />
@@ -271,7 +271,7 @@ Pair with `.nm-choice-field` the same way as checkbox and radio. Write the label
 The visible track and thumb are decorative; the real interactive element is the hidden checkbox input. No JavaScript is required for basic on/off — only for the middle state, which has no native equivalent.
 
 ```html
-<link rel="stylesheet" href="namirial-theme.css">
+<link rel="stylesheet" href="namirial-theme-v1.css">
 
 <label class="nm-choice-field">
   <span class="nm-switch">

@@ -8,7 +8,7 @@ import { Anatomy } from '@/components/nm/anatomy';
 
 <p className="eyebrow">Components · Messaging</p>
 
-<p className="lede">A dialog sits on a full-screen backdrop and makes the rest of the page inert until it's resolved. Namirial ships two dialog patterns from the same <code>--nm-dialog-*</code> tokens in <code>namirial-theme.css</code>: a compact <strong>Confirmation Dialog</strong> for yes/no decisions, and a general-purpose <strong>Modal Dialog</strong> — optionally collapsible — for short focused tasks.</p>
+<p className="lede">A dialog sits on a full-screen backdrop and makes the rest of the page inert until it's resolved. Namirial ships two dialog patterns from the same <code>--nm-dialog-*</code> tokens in <code>namirial-theme-v1.css</code>: a compact <strong>Confirmation Dialog</strong> for yes/no decisions, and a general-purpose <strong>Modal Dialog</strong> — optionally collapsible — for short focused tasks.</p>
 
 <div className="hero-stage" style={{background:'var(--palette-surface-950-2)',padding:'32px',borderRadius:'12px'}}>
   <div className="nm-dialog nm-dialog--confirmation nm-dialog--negative">
@@ -44,8 +44,8 @@ Both patterns share the same `.nm-dialog` card and sit inside a `.nm-dialog-back
 
 ### Consider another component when:
 
-- The feedback doesn't need to block the page — use [Alert](/docs/components/messaging/alert) or [Toast](/docs/components/messaging/toast).
-- The content is anchored to a specific trigger and the rest of the page should stay usable — use [Popover](/docs/components/messaging/popover).
+- The feedback doesn't need to block the page — use [Alert](/docs/v1/components/messaging/alert) or [Toast](/docs/v1/components/messaging/toast).
+- The content is anchored to a specific trigger and the rest of the page should stay usable — use [Popover](/docs/v1/components/messaging/popover).
 
 </section>
 
@@ -274,7 +274,7 @@ General body content, no forced indentation, sized to fit what it holds.
 Open/close state, focus trapping, and backdrop click handling need JavaScript (or the native `<dialog>` element); the card and backdrop themselves are pure CSS.
 
 ```html
-<link rel="stylesheet" href="namirial-theme.css">
+<link rel="stylesheet" href="namirial-theme-v1.css">
 
 <div class="nm-dialog-backdrop">
   <div class="nm-dialog nm-dialog--confirmation nm-dialog--negative" role="alertdialog" aria-modal="true" aria-labelledby="dlg-title" aria-describedby="dlg-desc">

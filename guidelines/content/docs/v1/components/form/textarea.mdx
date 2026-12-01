@@ -66,7 +66,7 @@ Textarea reuses `.nm-input__label`, `.nm-input__container`, and `.nm-input__help
 
 | Part | Role | Source |
 |------|------|--------|
-| Label / help / container fill / border | Same as input | `--nm-input-*` (see [Input](/docs/components/form/input)) |
+| Label / help / container fill / border | Same as input | `--nm-input-*` (see [Input](/docs/v1/components/form/input)) |
 | Container alignment | Top-aligned instead of centered | `.nm-input--textarea .nm-input__container { align-items: flex-start }` |
 | Field line height | Roomier for multi-line reading | `.nm-input--textarea .nm-input__field { line-height: 1.5 }` |
 | Field resize | User-resizable height only | `.nm-input--textarea .nm-input__field { resize: vertical }` |
@@ -253,7 +253,7 @@ Textarea can surface a lightweight formatting toolbar above the field for conten
 
 ## Token reference
 
-Textarea inherits every `--nm-input-*` token from [Input](/docs/components/form/input) — there is no separate token group. A handful of rules extend the base system:
+Textarea inherits every `--nm-input-*` token from [Input](/docs/v1/components/form/input) — there is no separate token group. A handful of rules extend the base system:
 
 <table className="tokens-table">
 <thead><tr><th>Rule</th><th>Role</th></tr></thead>
@@ -275,7 +275,7 @@ Textarea inherits every `--nm-input-*` token from [Input](/docs/components/form/
 ## Implementation
 
 ```html
-<link rel="stylesheet" href="namirial-theme.css">
+<link rel="stylesheet" href="namirial-theme-v1.css">
 
 <div class="nm-input nm-input--textarea nm-input--md">
   <label class="nm-input__label">Message</label>

@@ -37,8 +37,8 @@ Use a message when:
 
 Consider another component when:
 
-- The message applies to the whole page or section — use [Alert](/docs/components/messaging/alert) instead.
-- The feedback should appear briefly and disappear on its own, independent of scroll position — use [Toast](/docs/components/messaging/toast).
+- The message applies to the whole page or section — use [Alert](/docs/v2/components/messaging/alert) instead.
+- The feedback should appear briefly and disappear on its own, independent of scroll position — use [Toast](/docs/v2/components/messaging/toast).
 - The feedback belongs to a single form field — use the field's own help/error text.
 
 </section>
@@ -122,7 +122,7 @@ Message ships seven intents, defaulting to `info`. Unlike Alert, the container f
 
 ## Light & dark theme
 
-The message card fill and shadow are explicitly remapped under `.dark`, since — unlike Alert — its background doesn't come from the intent-driven callout scale.
+The message card fill and shadow come from `--theme-background` and `--theme-shadow`, which switch with the theme: unlike Alert, the background doesn't come from the intent-driven callout tokens.
 
 <div className="theme-pair">
   <div className="theme-card" data-theme="light">

@@ -8,7 +8,7 @@ import { Anatomy } from '@/components/nm/anatomy';
 
 <p className="eyebrow">Components · Messaging</p>
 
-<p className="lede">An alert is a bordered, page-level banner that surfaces information the user should notice but isn't required to act on immediately. Namirial alerts are built from <code>--nm-alert-*</code> tokens defined in <code>namirial-theme.css</code>, ship at a single fixed size, and default to the <code>info</code> intent when no modifier is applied.</p>
+<p className="lede">An alert is a bordered, page-level banner that surfaces information the user should notice but isn't required to act on immediately. Namirial alerts are built from <code>--nm-alert-*</code> tokens defined in <code>namirial-theme-v1.css</code>, ship at a single fixed size, and default to the <code>info</code> intent when no modifier is applied.</p>
 
 <div className="hero-stage">
   <div className="nm-alert" style={{width:'340px'}}>
@@ -37,8 +37,8 @@ Use an alert when:
 Consider another component when:
 
 - The feedback is tied to a single field's value — use the input's own error/warning/success state instead.
-- The message is a one-off confirmation of an action the user just took and can safely disappear on its own — use [Toast](/docs/components/messaging/toast).
-- The message needs to interrupt the user and block further action until resolved — use a [Dialog](/docs/components/messaging/dialogs).
+- The message is a one-off confirmation of an action the user just took and can safely disappear on its own — use [Toast](/docs/v1/components/messaging/toast).
+- The message needs to interrupt the user and block further action until resolved — use a [Dialog](/docs/v1/components/messaging/dialogs).
 
 </section>
 
@@ -207,7 +207,7 @@ Alert tokens read from the shared `--palette-callout-*` scale, so no per-compone
 No JavaScript is required for a static alert — it's a styled `<div>` with a text body, only the optional close button needs a click handler.
 
 ```html
-<link rel="stylesheet" href="namirial-theme.css">
+<link rel="stylesheet" href="namirial-theme-v1.css">
 
 <div class="nm-alert nm-alert--warning" role="alert">
   <span class="nm-alert__icon" aria-hidden="true"><!-- icon --></span>

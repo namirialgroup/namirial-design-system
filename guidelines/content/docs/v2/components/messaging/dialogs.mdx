@@ -44,8 +44,8 @@ Both patterns share the same `.nm-dialog` card and sit inside a `.nm-dialog-back
 
 ### Consider another component when:
 
-- The feedback doesn't need to block the page — use [Alert](/docs/components/messaging/alert) or [Toast](/docs/components/messaging/toast).
-- The content is anchored to a specific trigger and the rest of the page should stay usable — use [Popover](/docs/components/messaging/popover).
+- The feedback doesn't need to block the page — use [Alert](/docs/v2/components/messaging/alert) or [Toast](/docs/v2/components/messaging/toast).
+- The content is anchored to a specific trigger and the rest of the page should stay usable — use [Popover](/docs/v2/components/messaging/popover).
 
 </section>
 
@@ -177,7 +177,7 @@ General body content, no forced indentation, sized to fit what it holds.
 
 ## Light & dark theme
 
-`--nm-dialog-bg`, `-fg`, `-icon-color`, and both shadow tokens are explicitly remapped under `.dark` — the card stays a neutral surface color independent of intent in both themes.
+`--nm-dialog-bg`, `-fg`, and `-icon-color` are explicitly remapped under `.dark`; both shadow tokens use `--theme-shadow` and the backdrop `--theme-blanket`, which switch with the theme — the card stays a neutral surface color independent of intent in both themes.
 
 <div className="theme-pair">
   <div className="theme-card" data-theme="light">

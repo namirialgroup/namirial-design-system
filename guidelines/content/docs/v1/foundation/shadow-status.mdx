@@ -125,7 +125,7 @@ Two tokens express interaction state as an **outline** — not a border, not a d
 
 ## Feedback Status
 
-Status is expressed as a **border**, not an outline or a fill — it's part of the element's own box, colored to signal its state (valid, informational, needs attention, invalid) without changing the background. Because it's a `border` and interaction rings are an `outline`, the two are independent properties and can be shown together on the same element — e.g. an invalid field keeps its `negative` border even while it also shows the `focus` outline. Status colors are constant across light and dark mode. It follows standard conventions: **green for success, blue for info, orange/amber for warning, red for error**. For the underlying color values, see [Color System](/docs/foundation/color-system#accessibility-of-colors); this section is about how those colors get applied as state.
+Status is expressed as a **border**, not an outline or a fill — it's part of the element's own box, colored to signal its state (valid, informational, needs attention, invalid) without changing the background. Because it's a `border` and interaction rings are an `outline`, the two are independent properties and can be shown together on the same element — e.g. an invalid field keeps its `negative` border even while it also shows the `focus` outline. Status colors are constant across light and dark mode. It follows standard conventions: **green for success, blue for info, orange/amber for warning, red for error**. For the underlying color values, see [Color System](/docs/v1/foundation/color-system#accessibility-of-colors); this section is about how those colors get applied as state.
 
 <div className="theme-pair">
   <div className="theme-card" data-theme="light">

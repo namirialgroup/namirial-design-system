@@ -3,63 +3,112 @@ title: Radius
 description: How corner radius is chosen for standalone and nested elements.
 ---
 
-Corner radius communicates approachability and helps group related content. We keep a small, deliberate scale rather than arbitrary values, and we derive nested radii mathematically so parent and child corners stay visually aligned.
+Corner radius communicates approachability and helps group related content. We keep a small, deliberate scale of tokens rather than arbitrary values, and we derive nested radii mathematically so parent and child corners stay visually aligned.
 
-## Standalone elements
+## Default module
 
-The default radius for elements that aren't nested inside another rounded container is **8px**.
+**8px (`--radius-xs`) is our default radius module.** Use it for every element that has no size scale: cards, panels, alerts, messages, tooltips, popovers, dropdowns and text areas.
 
-<div style={{display: 'grid', gap: '16px', justifyItems: 'center', gridTemplateColumns: 'repeat(3, 1fr)', margin: '24px 0'}}>
+Many components come in sizes (xs–xl). For these, the radius **grows with the size** of the component instead of staying fixed: at the default **md** size, buttons and inputs use 10px (`--radius-sm`). See [Radius by component size](#radius-by-component-size).
+
+<div style={{display: 'grid', gap: '16px', justifyItems: 'center', gridTemplateColumns: 'repeat(6, 1fr)', margin: '24px 0'}}>
   <div style={{display: 'grid', gap: '12px', justifyItems: 'center'}}>
-    <div style={{width: '110px', height: '72px', borderRadius: '6px', background: 'var(--palette-surface-50)', border: '1px solid var(--palette-neutral-600)'}} />
-    <code style={{fontSize: '12px'}}>6px — small</code>
+    <div style={{width: '72px', height: '56px', borderRadius: 'var(--radius-2xs)', background: 'var(--palette-surface-50)', border: '1px solid var(--palette-neutral-600)'}} />
+    <code style={{fontSize: '12px'}}>2xs · 6px</code>
   </div>
   <div style={{display: 'grid', gap: '12px', justifyItems: 'center'}}>
-    <div style={{width: '110px', height: '72px', borderRadius: '8px', background: 'var(--palette-surface-50)', border: '1px solid var(--palette-neutral-600)'}} />
-    <code style={{fontSize: '12px'}}>8px — default</code>
+    <div style={{width: '72px', height: '56px', borderRadius: 'var(--radius-xs)', background: 'var(--palette-surface-50)', border: '2px solid var(--palette-accent-500)'}} />
+    <code style={{fontSize: '12px'}}>xs · 8px</code>
   </div>
   <div style={{display: 'grid', gap: '12px', justifyItems: 'center'}}>
-    <div style={{width: '110px', height: '72px', borderRadius: '14px', background: 'var(--palette-surface-50)', border: '1px solid var(--palette-neutral-600)'}} />
-    <code style={{fontSize: '12px'}}>12–16px — large</code>
+    <div style={{width: '72px', height: '56px', borderRadius: 'var(--radius-sm)', background: 'var(--palette-surface-50)', border: '1px solid var(--palette-neutral-600)'}} />
+    <code style={{fontSize: '12px'}}>sm · 10px</code>
+  </div>
+  <div style={{display: 'grid', gap: '12px', justifyItems: 'center'}}>
+    <div style={{width: '72px', height: '56px', borderRadius: 'var(--radius-md)', background: 'var(--palette-surface-50)', border: '1px solid var(--palette-neutral-600)'}} />
+    <code style={{fontSize: '12px'}}>md · 12px</code>
+  </div>
+  <div style={{display: 'grid', gap: '12px', justifyItems: 'center'}}>
+    <div style={{width: '72px', height: '56px', borderRadius: 'var(--radius-lg)', background: 'var(--palette-surface-50)', border: '1px solid var(--palette-neutral-600)'}} />
+    <code style={{fontSize: '12px'}}>lg · 16px</code>
+  </div>
+  <div style={{display: 'grid', gap: '12px', justifyItems: 'center'}}>
+    <div style={{width: '72px', height: '56px', borderRadius: 'var(--radius-xl)', background: 'var(--palette-surface-50)', border: '1px solid var(--palette-neutral-600)'}} />
+    <code style={{fontSize: '12px'}}>xl · 24px</code>
   </div>
 </div>
 
-| Scale | Radius | Applies to |
-|-------|--------|------------|
-| Small | `6px` | Compact elements: checkboxes (small size), tags, small buttons. |
-| Default | `8px` | Buttons, inputs, cards, panels that are not nested. |
-| Large | `12–16px` | Large surfaces: hero panels, feature cards. |
+## Scale
 
-**Purpose:** ensures visual consistency and approachability across the UI.
+All values are `--radius-*` tokens (e.g. `xs` → `--radius-xs`).
+
+| Token | Value | Used by |
+|-------|-------|---------|
+| `none` | 0 | Square corners. |
+| `4xs` | 2px | Dropdown selection marker, color swatches. |
+| `3xs` | 4px | Close buttons, dropdown items (hover and selected). |
+| `2xs` | 6px | xs buttons and inputs, small checkboxes, tags. |
+| `xs` | 8px | **Default module.** sm buttons and inputs, checkboxes, alerts, messages, tooltips, popovers, dropdowns, code digits, text areas. |
+| `sm` | 10px | md buttons and inputs (default size). |
+| `md` | 12px | lg and xl buttons and inputs, segmented container. |
+| `lg` | 16px | lg and xl segmented container. |
+| `xl` | 24px | Dialogs, toasts. |
+| `2xl` | 32px | Available, not used by components. |
+| `3xl` | 128px | Available, not used by components. |
+| `4xl` | 256px | Available, not used by components. |
+| `full` | 999px | Pills: badges, pill buttons, radios, switches. |
+
+## Radius by component size
+
+Sized components bind their radius to the component size. Use these values when building or extending them.
+
+| Component | xs | sm | md | lg | xl |
+|-----------|----|----|----|----|----|
+| Button, Input | `2xs` 6px | `xs` 8px | `sm` 10px | `md` 12px | `md` 12px |
+| Segmented (container) | `xs` 8px | `sm` 10px | `md` 12px | `lg` 16px | `lg` 16px |
+| Pill button | `full` | `full` | `full` | `full` | `full` |
+
+| Component | Small | Large |
+|-----------|-------|-------|
+| Checkbox | `2xs` 6px | `xs` 8px |
+| Tag | `2xs` 6px | `2xs` 6px |
+
+**Fixed exceptions:**
+
+- `--radius-full` for badges, pill buttons, radios and switches.
+- `--radius-xl` (24px) for dialogs and toasts.
+- `--radius-3xs` (4px) for close buttons and dropdown items, which sit inside a larger rounded surface.
 
 ## Nested elements
 
 When a rounded container wraps another rounded element, the parent's radius should be derived from the child's radius and the padding between them, so the two curves stay concentric:
 
 ```
-Parent Radius = Child Radius + Padding
+Parent radius = Child radius + Padding
 ```
 
 **Applies to:** containers wrapping content with rounded corners — cards with inner elements, dialogs, panels.
 
-**Example:** child radius `4px` + padding `8px` → parent radius `12px`.
+Pick child radius and padding so that the sum is itself a token. **Example:** an sm button `--radius-xs` (8px) with `--spacing-md` (16px) padding → parent `--radius-xl` (24px), the radius of dialogs and toasts.
 
 <div style={{display: 'flex', justifyContent: 'center', margin: '24px 0'}}>
-  <div style={{padding: '8px', borderRadius: '12px', background: 'var(--palette-surface-50)', border: '1px solid var(--palette-neutral-600)'}}>
-    <div style={{width: '160px', height: '80px', borderRadius: '4px', background: 'var(--palette-surface-100)', border: '1px solid var(--palette-neutral-600)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-      <code style={{fontSize: '12px'}}>child: 4px</code>
+  <div style={{padding: 'var(--spacing-md)', borderRadius: 'var(--radius-xl)', background: 'var(--palette-surface-50)', border: '1px solid var(--palette-neutral-600)'}}>
+    <div style={{width: '160px', height: '64px', borderRadius: 'var(--radius-xs)', background: 'var(--palette-surface-100)', border: '1px solid var(--palette-neutral-600)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+      <code style={{fontSize: '12px'}}>child: 8px</code>
     </div>
   </div>
 </div>
 
-<p className="caption">Parent radius (12px) = child radius (4px) + padding (8px).</p>
+<p className="caption">Parent radius (24px) = child radius (8px) + padding (16px).</p>
 
 **Purpose:** aligns parent and child corners for a seamless, visually balanced design.
 
 ## Implementation notes
 
-- Use design tokens or CSS variables wherever possible instead of hardcoding values:
+- Always use the `--radius-*` tokens instead of hardcoded values, following the size table above for sized components.
+- When the nested rule needs a computed value, derive it from tokens:
 
   ```css
-  --parent-radius: calc(var(--child-radius) + var(--padding));
+  /* 8px + 16px = 24px, i.e. --radius-xl */
+  border-radius: calc(var(--radius-xs) + var(--spacing-md));
   ```

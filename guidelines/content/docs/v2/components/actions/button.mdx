@@ -71,7 +71,7 @@ A button is a single focusable element: a label framed by geometry, with optiona
 | Label | Color (ghost) | `--nm-button-ghost-{intent}-fg` |
 | Label | Size | `font-size` — 12 / 14 / 16 / 20 / 24 px (xs → xl) |
 | Icons | Gap | `gap` — 8 / 8 / 12 / 12 / 16 px (xs → xl) |
-| Focus ring | Color | `--nm-button-focus-ring` (`--palette-focus-700` light / `--palette-focus-300` dark), 2px outline, 2px offset |
+| Focus ring | Color | `--nm-button-focus-ring` → `--theme-focus` (`--palette-focus-700` light / `--palette-focus-300` dark), 2px outline, 2px offset |
 
 </section>
 
@@ -311,7 +311,7 @@ Every button responds to four interaction states. Hover and active colors come p
 
 #### Focus
 
-Focus is rendered by a 2px `--nm-button-focus-ring` outline, 2px offset from the button, that respects `:focus-visible`. Never suppress the focus ring. The token points to `--palette-focus-700` in light theme and to the lighter `--palette-focus-300` in dark theme for contrast — the switch is handled automatically by the theme layer.
+Focus is rendered by a 2px `--nm-button-focus-ring` outline, 2px offset from the button, that respects `:focus-visible`. Never suppress the focus ring. The token points to `--theme-focus` (Figma `theme/focus`): `--palette-focus-700` in light theme, the lighter `--palette-focus-300` in dark theme for contrast — the switch is handled automatically by the theme layer.
 
 #### No disabled state
 
@@ -384,7 +384,7 @@ How buttons compose with the rest of the system. These are layout recommendation
 ### Empty state
 
 <div className="example stacked" style={{alignItems:'center',justifyContent:'center',padding:'48px',textAlign:'center'}}>
-  <div style={{color:'var(--nm-foreground-muted)',fontSize:'14px'}}>No documents yet</div>
+  <div style={{color:'var(--theme-foreground-muted)',fontSize:'14px'}}>No documents yet</div>
   <div style={{fontSize:'20px',fontWeight:700,margin:'4px 0 12px'}}>Start your first signing workflow</div>
   <div style={{display:'flex',gap:'12px',justifyContent:'center'}}>
     <button className="nm-button nm-button--primary nm-button--lg"><Ic n="plus" />New document</button>
@@ -434,7 +434,7 @@ The subtle rules that keep button hierarchy legible at a glance.
 </div>
 
 <div className="dodont">
-  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{flexDirection:'column',gap:'8px'}}><button className="nm-button nm-button--primary nm-button--md">Save changes</button><div style={{fontSize:'12px',color:'var(--nm-foreground-negative)',display:'flex',alignItems:'center',gap:'6px'}}><Ic n="alert-circle" />Enter a valid email before saving.</div></div><div className="desc">Keep the button <strong>enabled</strong>. When the user clicks, trigger inline validation — they learn the rule by trying.</div></div>
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{flexDirection:'column',gap:'8px'}}><button className="nm-button nm-button--primary nm-button--md">Save changes</button><div style={{fontSize:'12px',color:'var(--theme-foreground-negative)',display:'flex',alignItems:'center',gap:'6px'}}><Ic n="alert-circle" />Enter a valid email before saving.</div></div><div className="desc">Keep the button <strong>enabled</strong>. When the user clicks, trigger inline validation — they learn the rule by trying.</div></div>
   <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame"><button className="nm-button nm-button--primary nm-button--md" style={{opacity:0.4,pointerEvents:'none'}}>Save changes</button></div><div className="desc">Don't use a disabled state. A greyed-out button tells users nothing about <em>why</em> they can't proceed.</div></div>
 </div>
 

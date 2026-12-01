@@ -9,7 +9,7 @@ import { Anatomy } from '@/components/nm/anatomy';
 
 <p className="eyebrow">Components · Actions</p>
 
-<p className="lede">Buttons are the primary way to trigger actions in an interface. Namirial buttons are built from <code>--nm-button-*</code> tokens defined in <code>namirial-theme.css</code>, and ship in seven intents, two styles, and five sizes — geometry (height, padding, radius, gap) is baked into the size modifier classes.</p>
+<p className="lede">Buttons are the primary way to trigger actions in an interface. Namirial buttons are built from <code>--nm-button-*</code> tokens defined in <code>namirial-theme-v1.css</code>, and ship in seven intents, two styles, and five sizes — geometry (height, padding, radius, gap) is baked into the size modifier classes.</p>
 
 <div className="hero-stage">
   <button className="nm-button nm-button--accent nm-button--lg">Get started<Ic n="arrow-right" /></button>
@@ -522,10 +522,10 @@ Every button variant resolves to a handful of custom properties. When you need a
 
 ## Implementation
 
-The component uses BEM modifier classes. Import `namirial-theme.css` and compose classes — no data attributes, no build step.
+The component uses BEM modifier classes. Import `namirial-theme-v1.css` and compose classes — no data attributes, no build step.
 
 ```html
-<link rel="stylesheet" href="namirial-theme.css">
+<link rel="stylesheet" href="namirial-theme-v1.css">
 
 <button class="nm-button nm-button--accent nm-button--md">
   Continue

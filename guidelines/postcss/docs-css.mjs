@@ -17,7 +17,7 @@ import postcss from "postcss";
 /**
  * Imports a stylesheet so that it is active only on the pages of one documentation version:
  *
- *   @import './styles/namirial-theme-v2.css' (docs-version: v2);
+ *   @import './styles/namirial-theme.css' (docs-version: v2);
  *
  * The condition is written as a media query: it is valid CSS for editors and linters, and if the
  * plugin did not run, an unknown media feature evaluates to false, so the sheet would stay inactive
@@ -35,10 +35,19 @@ import postcss from "postcss";
  * resolves the other @imports, and the @import must come after the base theme's.
  */
 
-const IMPORT = /^(['"])(.+?)\1\s+\(\s*docs-version\s*:\s*([\w-]+)\s*\)$/;
+const IMPORT = /^(['"])(.+?)\1\s+((?:not\s+)?\(\s*docs-version\s*:\s*[\w-]+\s*\))$/;
+const VERSION = /(not\s+)?\(\s*docs-version\s*:\s*([\w-]+)\s*\)/;
 
+/**
+ * `version` is a condition, `(docs-version: v2)` or its negation `not (docs-version: v2)`: the
+ * latter keeps a base sheet off the pages of a version that ships its own complete sheet, so values
+ * the version sheet no longer overrides (e.g. a dark override it dropped) cannot leak in from the
+ * base sheet. Both are valid media-query syntax.
+ */
 const versionCondition = (version) => {
-  const root = `:root:has([data-docs-version="${version}"])`;
+  const [, not, name] = version.match(VERSION);
+  const marker = `:has([data-docs-version="${name}"])`;
+  const root = not ? `:root:not(${marker})` : `:root${marker}`;
   // The root itself (tokens on :root, .dark, [data-theme]) or any of its descendants;
   // :where() keeps the specificity of the original selector unchanged.
   return `:where(${root}, ${root} *)`;
@@ -78,7 +87,7 @@ const scopeDocsVersion = () => ({
       const match = atRule.params.match(IMPORT);
       if (!match) return;
 
-      const [, , href, version] = match;
+      const [, , href, version] = match; // version: the whole condition, see versionCondition
       const from = atRule.source?.input.file ?? result.opts.from;
       const file = path.resolve(path.dirname(from), href);
       const sheet = postcss.parse(readFileSync(file, "utf8"), { from: file });
@@ -114,7 +123,7 @@ const scopeDocsVersion = () => ({
  * Generates the rules that keep locked theme previews (elements with `data-theme="light"` or
  * `data-theme="dark"`, e.g. `.theme-card`) independent of the site theme:
  *
- *   @import './styles/namirial-theme.css' (docs-theme-previews);
+ *   @import './styles/namirial-theme-v1.css' (docs-theme-previews) and (not (docs-version: v2));
  *
  * The imported file is only read, never inlined or modified: the @import is replaced by rules
  * derived from its token blocks. Light tokens live on `:root` (or `@theme`), dark tokens on
@@ -141,14 +150,14 @@ const scopeDocsVersion = () => ({
  * another palette step) needs its own preview rules, limited to its pages and placed after the
  * base ones:
  *
- *   @import './styles/namirial-theme-v2.css' (docs-theme-previews) and (docs-version: v2);
+ *   @import './styles/namirial-theme.css' (docs-theme-previews) and (docs-version: v2);
  *
  * The generated rules then get the same `:where()` version condition as part 1, so they add no
  * specificity and win over the base preview rules only on that version's pages.
  */
 
 const PREVIEWS_IMPORT =
-  /^(['"])(.+?)\1\s+\(\s*docs-theme-previews\s*\)(?:\s+and\s+\(\s*docs-version\s*:\s*([\w-]+)\s*\))?$/;
+  /^(['"])(.+?)\1\s+\(\s*docs-theme-previews\s*\)(?:\s+and\s+(\(\s*(?:not\s+)?\(\s*docs-version\s*:\s*[\w-]+\s*\)\s*\)|\(\s*docs-version\s*:\s*[\w-]+\s*\)))?$/;
 const DARK = new Set([".dark", "[data-theme=dark]", "[data-theme='dark']", '[data-theme="dark"]']);
 const DARK_CONTEXT = /^(\.dark|\[data-theme=['"]?dark['"]?\])\s+(.+)$/;
 

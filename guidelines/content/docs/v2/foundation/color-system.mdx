@@ -9,9 +9,9 @@ A closer description of Namirial's official color palette.
 
 ## What is the aim?
 
-Basically, we provide our main software solutions white-labeled, which means we want to stick to **Black / White / Gray** and add an **accent color** that can be exchanged by any company if they want to. Our accent color is **Teal**, which stands for nature and sustainability — highlighting the mission of Namirial: making business greener.
+Basically, we provide our main software solutions white-labeled, which means we want to stick to **Black / White / Gray** and add an **accent color** that can be exchanged by any company if they want to. Our accent color is **Lime**, which stands for nature and sustainability — highlighting the mission of Namirial: making business greener.
 
-For eCommerce, Social Marketing and Employer Branding we use Teal in a richer way, which makes us more visible as a company.
+For eCommerce, Social Marketing and Employer Branding we use Lime in a richer way, which makes us more visible as a company.
 
 ## How to use the color palette?
 
@@ -21,11 +21,23 @@ Used for logo design, typography, icons, graphics and highlighting UI elements.
 
 <PaletteGrid families={['accent', 'neutral', 'surface']} />
 
+**Brand** and **Brand ground** are reserved for logos and marketing materials; they are not used in software interfaces.
+
+<PaletteGrid families={['brand', 'brand-ground']} />
+
 ### Functional colors
 
-Used for **status messages** like notifications, errors, warnings and success messages. In general, colors should follow basic color conventions: green for success, blue for info/help, orange for warning, red for errors.
+Used for **status messages** like notifications, errors, warnings and success messages. In general, colors should follow basic color conventions: green for success, blue for info/help, yellow for warning, red for errors.
 
 <PaletteGrid families={['info', 'positive', 'negative', 'warning', 'focus']} />
+
+### Overlay and interaction colors
+
+Translucent colors layered over other surfaces. **Surface alpha** tones build shadows and the modal blanket (`--theme-shadow`, `--theme-shadow-layout`, `--theme-blanket`); **Active** is the translucent accent ring shown on pressed form fields (`--nm-input-active-ring`).
+
+<PaletteGrid families={['active']} />
+
+<PaletteGrid families={['surface']} alpha />
 
 ### Index colors
 
@@ -68,7 +80,7 @@ The following CMYK values should be used when reproducing the brand colors in pr
       <span
         style={{
           fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace',
-          color: 'var(--nm-foreground-muted)',
+          color: 'var(--theme-foreground-muted)',
         }}
       >
         C 90,12%; M 41,81%; Y 55,19%; K 21,56%
@@ -89,7 +101,7 @@ The following CMYK values should be used when reproducing the brand colors in pr
       <span
         style={{
           fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace',
-          color: 'var(--nm-foreground-muted)',
+          color: 'var(--theme-foreground-muted)',
         }}
       >
         C 81,49%; M 19,57%; Y 42,39%; K 0,92%
@@ -110,7 +122,7 @@ The following CMYK values should be used when reproducing the brand colors in pr
       <span
         style={{
           fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace',
-          color: 'var(--nm-foreground-muted)',
+          color: 'var(--theme-foreground-muted)',
         }}
       >
         C 39,69%; M 4,91%; Y 20,00%; K 0,00%

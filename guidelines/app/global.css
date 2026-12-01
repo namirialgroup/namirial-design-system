@@ -1,18 +1,22 @@
-@import 'tailwindcss';
+/* theme(inline): Tailwind utilities get literal values instead of var(--radius-md), var(--color-red-500)…
+   The Namirial primitives use the same namespaces (--color-*, --radius-*, --font-weight-*), so with
+   var() references they would silently restyle the docs chrome. */
+@import 'tailwindcss' theme(inline);
 @import 'fumadocs-ui/css/preset.css';
-@import './styles/namirial-theme.css';
-/* v2 tokens: active only on v2 pages, where they take precedence over v1 (see postcss/docs-css.mjs). */
+/* Each version uses only its own theme (see postcss/docs-css.mjs): v1 on every page except v2
+   pages, v2 only on v2 pages. */
 /* biome-ignore lint/correctness/noUnknownMediaFeatureName: version condition handled by the PostCSS plugin at build time */
-@import './styles/namirial-theme-v2.css' (docs-version: v2);
+@import './styles/namirial-theme-v1.css' not (docs-version: v2);
+/* biome-ignore lint/correctness/noUnknownMediaFeatureName: version condition handled by the PostCSS plugin at build time */
+@import './styles/namirial-theme.css' (docs-version: v2);
 @import './styles/fumadocs-theme.css';
 /* Locked light/dark previews ([data-theme] elements, e.g. .theme-card): rules generated from the
    theme files so previews never follow the site theme (see postcss/docs-css.mjs).
    Must come after all the theme imports above. */
 /* biome-ignore lint/correctness/noUnknownMediaFeatureName: handled by the PostCSS plugin at build time */
-@import './styles/namirial-theme.css' (docs-theme-previews);
-/* v2 maps several tokens differently: its own preview rules, active only on v2 pages. */
+@import './styles/namirial-theme-v1.css' (docs-theme-previews) and (not (docs-version: v2));
 /* biome-ignore lint/correctness/noUnknownMediaFeatureName: handled by the PostCSS plugin at build time */
-@import './styles/namirial-theme-v2.css' (docs-theme-previews) and (docs-version: v2);
+@import './styles/namirial-theme.css' (docs-theme-previews) and (docs-version: v2);
 /* biome-ignore lint/correctness/noUnknownMediaFeatureName: handled by the PostCSS plugin at build time */
 @import './styles/fumadocs-theme.css' (docs-theme-previews);
 @import './styles/docs-showcase.css';
@@ -91,6 +95,7 @@ html.dark #nd-home-layout main.with-bg {
   }
 }
 
+/* Literal value (Tailwind's radius-xl): var(--radius-xl) would read the v2 primitive (24px) on v2 pages. */
 p img {
-  border-radius: var(--radius-xl);
+  border-radius: 0.75rem;
 }

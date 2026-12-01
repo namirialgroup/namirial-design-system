@@ -8,7 +8,7 @@ import { Anatomy } from '@/components/nm/anatomy';
 
 <p className="eyebrow">Components · Messaging</p>
 
-<p className="lede">A toast is a floating notification that appears in response to an action, stays for a short time, and disappears on its own. Namirial toasts are built from <code>--nm-toast-*</code> tokens defined in <code>namirial-theme.css</code>, default to the <code>primary</code> intent, and can optionally carry action buttons that recolor to match the toast's intent.</p>
+<p className="lede">A toast is a floating notification that appears in response to an action, stays for a short time, and disappears on its own. Namirial toasts are built from <code>--nm-toast-*</code> tokens defined in <code>namirial-theme-v1.css</code>, default to the <code>primary</code> intent, and can optionally carry action buttons that recolor to match the toast's intent.</p>
 
 <div className="hero-stage">
   <div className="nm-toast nm-toast--positive" style={{width:'300px'}}>
@@ -38,9 +38,9 @@ Use a toast when:
 
 Consider another component when:
 
-- The information must stay visible until the user acts on it — use [Alert](/docs/components/messaging/alert).
-- The feedback is tied to a specific spot in the layout rather than floating at a screen edge — use [Message](/docs/components/messaging/message).
-- The action needs explicit confirmation before it happens (not after) — use a [Confirmation Dialog](/docs/components/messaging/dialogs).
+- The information must stay visible until the user acts on it — use [Alert](/docs/v1/components/messaging/alert).
+- The feedback is tied to a specific spot in the layout rather than floating at a screen edge — use [Message](/docs/v1/components/messaging/message).
+- The action needs explicit confirmation before it happens (not after) — use a [Confirmation Dialog](/docs/v1/components/messaging/dialogs).
 
 </section>
 
@@ -226,7 +226,7 @@ Only the toast's shadow is remapped under `.dark` — its background, border, an
 Auto-dismiss timing and stacking multiple toasts need JavaScript; the card itself is pure CSS.
 
 ```html
-<link rel="stylesheet" href="namirial-theme.css">
+<link rel="stylesheet" href="namirial-theme-v1.css">
 
 <div class="nm-toast nm-toast--positive" role="status" aria-live="polite">
   <div class="nm-toast__notification">

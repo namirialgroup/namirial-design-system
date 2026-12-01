@@ -8,7 +8,7 @@ import { Anatomy } from '@/components/nm/anatomy';
 
 <p className="eyebrow">Components · Data display</p>
 
-<p className="lede">A badge is a small, saturated marker that surfaces a count, a short status word, or a presence dot — usually anchored to the corner of another element. Namirial badges are built from <code>--nm-badge-*</code> tokens defined in <code>namirial-theme.css</code>, and ship in seven intents and a dot variant.</p>
+<p className="lede">A badge is a small, saturated marker that surfaces a count, a short status word, or a presence dot — usually anchored to the corner of another element. Namirial badges are built from <code>--nm-badge-*</code> tokens defined in <code>namirial-theme-v1.css</code>, and ship in seven intents and a dot variant.</p>
 
 <div className="hero-stage">
   <span style={{position:'relative', display:'inline-block'}}>
@@ -218,7 +218,7 @@ Badge intents resolve through the same `--palette-tag-badge-*` primitives the th
 
 #### Index palette — categorical colors beyond the 7 intents
 
-The same 10-hue categorical palette documented on the [Tag](/docs/components/data-display/tag#tokens) page is available for badges: `--palette-index-{'{n}'}-50` (soft), `-75` (mid), and `-100` (solid), for `{'{n}'}` = 1–10 — fixed hex values that don't remap per theme. There's no dedicated `nm-badge--index-{'{n}'}` modifier class, so wire them up per instance:
+The same 10-hue categorical palette documented on the [Tag](/docs/v1/components/data-display/tag#tokens) page is available for badges: `--palette-index-{'{n}'}-50` (soft), `-75` (mid), and `-100` (solid), for `{'{n}'}` = 1–10 — fixed hex values that don't remap per theme. There's no dedicated `nm-badge--index-{'{n}'}` modifier class, so wire them up per instance:
 
 <div className="example" style={{gap:'8px'}}>
   <span className="nm-badge" style={{'--nm-badge-bg':'var(--palette-index-1-50)','--nm-badge-border':'var(--palette-index-1-75)','--nm-badge-fg':'var(--palette-index-1-100)'}}>1</span>
@@ -250,7 +250,7 @@ The same 10-hue categorical palette documented on the [Tag](/docs/components/dat
 ## Implementation
 
 ```html
-<link rel="stylesheet" href="namirial-theme.css">
+<link rel="stylesheet" href="namirial-theme-v1.css">
 
 <span style="position:relative; display:inline-block;">
   <button class="nm-button nm-button--secondary">

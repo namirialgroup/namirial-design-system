@@ -8,7 +8,7 @@ import { Anatomy } from '@/components/nm/anatomy';
 
 <p className="eyebrow">Components · Messaging</p>
 
-<p className="lede">A message is a small, elevated, inline-sized snippet — a step up from inline field help, a step down from an alert. Namirial messages are built from <code>--nm-message-*</code> tokens defined in <code>namirial-theme.css</code>, keep a neutral card background across every intent, and only recolor their text, icon, and link.</p>
+<p className="lede">A message is a small, elevated, inline-sized snippet — a step up from inline field help, a step down from an alert. Namirial messages are built from <code>--nm-message-*</code> tokens defined in <code>namirial-theme-v1.css</code>, keep a neutral card background across every intent, and only recolor their text, icon, and link.</p>
 
 <div className="hero-stage">
   <div className="nm-message">
@@ -37,8 +37,8 @@ Use a message when:
 
 Consider another component when:
 
-- The message applies to the whole page or section — use [Alert](/docs/components/messaging/alert) instead.
-- The feedback should appear briefly and disappear on its own, independent of scroll position — use [Toast](/docs/components/messaging/toast).
+- The message applies to the whole page or section — use [Alert](/docs/v1/components/messaging/alert) instead.
+- The feedback should appear briefly and disappear on its own, independent of scroll position — use [Toast](/docs/v1/components/messaging/toast).
 - The feedback belongs to a single form field — use the field's own help/error text.
 
 </section>
@@ -198,7 +198,7 @@ The message card fill and shadow are explicitly remapped under `.dark`, since �
 No JavaScript is required for a static message.
 
 ```html
-<link rel="stylesheet" href="namirial-theme.css">
+<link rel="stylesheet" href="namirial-theme-v1.css">
 
 <div class="nm-message nm-message--positive" role="status">
   <span class="nm-message__icon" aria-hidden="true"><!-- icon --></span>

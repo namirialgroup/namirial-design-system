@@ -32,7 +32,7 @@ Use a tooltip when:
 
 Consider another component when:
 
-- The content needs to stay open while the user reads or interacts with it, or contains its own actions — use [Popover](/docs/components/messaging/popover).
+- The content needs to stay open while the user reads or interacts with it, or contains its own actions — use [Popover](/docs/v2/components/messaging/popover).
 - The information is essential to complete the task, not supplementary — put it inline instead of hiding it behind hover.
 - The trigger is touch-only — hover-based tooltips are unreliable on touch devices; pair with a tap-to-toggle popover instead.
 
@@ -134,7 +134,7 @@ Reach for a non-default intent only when the hint itself carries that meaning (e
 
 ## Light & dark theme
 
-Tooltip tokens read from the shared `--palette-callout-*` scale, so no per-component dark override is needed.
+Tooltip tokens read from the shared `--callout-*` semantic tokens (Figma `callout/*`), so no per-component dark override is needed.
 
 <div className="theme-pair">
   <div className="theme-card" data-theme="light">

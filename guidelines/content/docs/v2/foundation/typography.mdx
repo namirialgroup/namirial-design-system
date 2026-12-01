@@ -13,41 +13,45 @@ Namirial manages typography through **type sets**: pre-set configurations of typ
 
 Type sets fall into two groups:
 
-- **Productive** styles — Heading and Paragraph. Primarily used within product spaces, where a more condensed treatment keeps users focused on tasks and supports the hierarchy of information.
+- **Productive** styles — Heading, Paragraph and Text. Primarily used within product spaces, where a more condensed treatment keeps users focused on tasks and supports the hierarchy of information.
 - **Expressive** styles — Display. Larger, more dramatic type for editorial and marketing design. Excellent for high-impact statements, but distracting if used inside product UI.
 
-Display and Heading share a tight **line-height of 130%**; Paragraph uses a more open **line-height of 150%** for comfortable reading. The standard base text size is **16px** (Paragraph M).
+Display and Heading share a tight **line-height of 130%**; Paragraph uses a more open **line-height of 150%** for comfortable reading; Text uses the font's **natural line-height** (auto), except its Bold variant, which uses 150%. The standard base text size is **16px** (Paragraph M).
 
 #### Expressive — Display
 
-| Style | Size | Line-height | Weight | Typical use |
+| Style | Size | Line-height | Size token | Typical use |
 | --- | --- | --- | --- | --- |
-| Display 1 | 96px | 130% | 700 | Hero / landing statements |
-| Display 2 | 88px | 130% | 700 | Major page openers |
-| Display 3 | 72px | 130% | 700 | Section heroes |
-| Display 4 | 56px | 130% | 700 | Large feature titles |
+| Display 1 | 96px | 130% | `--font-size-600` | Hero / landing statements |
+| Display 2 | 88px | 130% | `--font-size-550` | Major page openers |
+| Display 3 | 72px | 130% | `--font-size-450` | Section heroes |
+| Display 4 | 56px | 130% | `--font-size-350` | Large feature titles |
+
+**Variants:** Regular · SemiBold · Bold · Emphasis
 
 <div style={{display: 'grid', gap: '0.5rem', padding: '1.25rem', border: '1px solid var(--palette-neutral-100)', borderRadius: '8px', overflow: 'hidden'}}>
-  <div style={{fontSize: '96px', lineHeight: 1.3, fontWeight: 700}}>Display 1</div>
-  <div style={{fontSize: '88px', lineHeight: 1.3, fontWeight: 700}}>Display 2</div>
-  <div style={{fontSize: '72px', lineHeight: 1.3, fontWeight: 700}}>Display 3</div>
-  <div style={{fontSize: '56px', lineHeight: 1.3, fontWeight: 700}}>Display 4</div>
+  <div style={{fontSize: '96px', lineHeight: 1.3, fontWeight: 600}}>Display 1</div>
+  <div style={{fontSize: '88px', lineHeight: 1.3, fontWeight: 600}}>Display 2</div>
+  <div style={{fontSize: '72px', lineHeight: 1.3, fontWeight: 600}}>Display 3</div>
+  <div style={{fontSize: '56px', lineHeight: 1.3, fontWeight: 600}}>Display 4</div>
 </div>
 
 #### Productive — Heading
 
-| Style | Size | Line-height | Weight | Typical use |
+| Style | Size | Line-height | Size token | Typical use |
 | --- | --- | --- | --- | --- |
-| Heading 1 | 40px | 130% | 700 | Page title |
-| Heading 2 | 32px | 130% | 700 | Section title |
-| Heading 3 | 28px | 130% | 600 | Subsection title |
-| Heading 4 | 24px | 130% | 600 | Group title |
-| Heading 5 | 20px | 130% | 600 | Minor heading |
-| Heading 6 | 16px | 130% | 600 | Smallest heading / label |
+| Heading 1 | 40px | 130% | `--font-size-250` | Page title |
+| Heading 2 | 32px | 130% | `--font-size-200` | Section title |
+| Heading 3 | 28px | 130% | `--font-size-175` | Subsection title |
+| Heading 4 | 24px | 130% | `--font-size-150` | Group title |
+| Heading 5 | 20px | 130% | `--font-size-xl` | Minor heading |
+| Heading 6 | 16px | 130% | `--font-size-md` | Smallest heading / label |
+
+**Variants:** Regular · SemiBold · Bold · Emphasis
 
 <div style={{display: 'grid', gap: '0.5rem', padding: '1.25rem', border: '1px solid var(--palette-neutral-100)', borderRadius: '8px'}}>
-  <div style={{fontSize: '40px', lineHeight: 1.3, fontWeight: 700}}>Heading 1</div>
-  <div style={{fontSize: '32px', lineHeight: 1.3, fontWeight: 700}}>Heading 2</div>
+  <div style={{fontSize: '40px', lineHeight: 1.3, fontWeight: 600}}>Heading 1</div>
+  <div style={{fontSize: '32px', lineHeight: 1.3, fontWeight: 600}}>Heading 2</div>
   <div style={{fontSize: '28px', lineHeight: 1.3, fontWeight: 600}}>Heading 3</div>
   <div style={{fontSize: '24px', lineHeight: 1.3, fontWeight: 600}}>Heading 4</div>
   <div style={{fontSize: '20px', lineHeight: 1.3, fontWeight: 600}}>Heading 5</div>
@@ -56,18 +60,44 @@ Display and Heading share a tight **line-height of 130%**; Paragraph uses a more
 
 #### Productive — Paragraph
 
-| Style | Size | Line-height | Weight | Typical use |
+| Style | Size | Line-height | Size token | Typical use |
 | --- | --- | --- | --- | --- |
-| Paragraph S | 13px | 150% | 400 | Captions, helper text, metadata |
-| Paragraph M | 16px | 150% | 400 | **Base body text** |
-| Paragraph L | 20px | 150% | 400 | Lead paragraphs |
-| Paragraph XL | 24px | 150% | 400 | Intro / emphasized body text |
+| Paragraph S | 14px | 150% | `--font-size-sm` | Captions, helper text, metadata |
+| Paragraph M | 16px | 150% | `--font-size-md` | **Base body text** |
+| Paragraph L | 20px | 150% | `--font-size-xl` | Lead paragraphs |
+| Paragraph XL | 24px | 150% | `--font-size-150` | Intro / emphasized body text |
+
+**Variants:** Regular · SemiBold · Bold · Emphasis · Link (Paragraph S also Bold Link)
 
 <div style={{display: 'grid', gap: '0.75rem', padding: '1.25rem', border: '1px solid var(--palette-neutral-100)', borderRadius: '8px'}}>
-  <p style={{fontSize: '13px', lineHeight: 1.5, margin: 0}}>Paragraph S — the quick brown fox jumps over the lazy dog.</p>
+  <p style={{fontSize: '14px', lineHeight: 1.5, margin: 0}}>Paragraph S — the quick brown fox jumps over the lazy dog.</p>
   <p style={{fontSize: '16px', lineHeight: 1.5, margin: 0}}>Paragraph M (base) — the quick brown fox jumps over the lazy dog.</p>
   <p style={{fontSize: '20px', lineHeight: 1.5, margin: 0}}>Paragraph L — the quick brown fox jumps over the lazy dog.</p>
   <p style={{fontSize: '24px', lineHeight: 1.5, margin: 0}}>Paragraph XL — the quick brown fox jumps over the lazy dog.</p>
+</div>
+
+#### Productive — Text
+
+All the other texts used in the UI: buttons, field labels and values, alerts, tooltips, helper text, badges and tags. Text keeps the font's natural line-height so it sits precisely inside components with a fixed height.
+
+| Style | Size | Line-height | Size token | Typical use |
+| --- | --- | --- | --- | --- |
+| Text XL | 20px | auto | `--font-size-xl` | Large buttons, dialog titles |
+| Text L | 18px | auto | `--font-size-lg` | Large field helper text |
+| Text M | 16px | auto | `--font-size-md` | **Default UI text** |
+| Text S | 14px | auto | `--font-size-sm` | Field values, menu items |
+| Text XS | 12px | auto | `--font-size-xs` | Badges, tags, helper text |
+| Text 2XS | 8px | auto | `--font-size-xxs` | Micro labels |
+
+**Variants:** Regular · SemiBold · Bold · Emphasis · Link. The Bold variant uses a 150% line-height (`--font-line-height-regular`).
+
+<div style={{display: 'grid', gap: '0.75rem', padding: '1.25rem', border: '1px solid var(--palette-neutral-100)', borderRadius: '8px'}}>
+  <div style={{fontSize: '20px', lineHeight: 'normal'}}>Text XL — the quick brown fox jumps over the lazy dog.</div>
+  <div style={{fontSize: '18px', lineHeight: 'normal'}}>Text L — the quick brown fox jumps over the lazy dog.</div>
+  <div style={{fontSize: '16px', lineHeight: 'normal'}}>Text M (default UI) — the quick brown fox jumps over the lazy dog.</div>
+  <div style={{fontSize: '14px', lineHeight: 'normal'}}>Text S — the quick brown fox jumps over the lazy dog.</div>
+  <div style={{fontSize: '12px', lineHeight: 'normal'}}>Text XS — the quick brown fox jumps over the lazy dog.</div>
+  <div style={{fontSize: '8px', lineHeight: 'normal'}}>Text 2XS — the quick brown fox jumps over the lazy dog.</div>
 </div>
 
 ## Typeface
@@ -94,57 +124,80 @@ font-family: 'Noto Serif', serif;
 
 ## Scale
 
-The type scale is the set of sizes available across the system. It is built on a **16px base** and spans from compact reading sizes up to large display sizes.
+The type scale is the set of sizes available across the system. It is built on a **16px base** and spans from micro UI labels up to large display sizes. Every size is a `--font-size-*` token; the family is `--font-family`.
 
 <div class="rounded-xl" style={{display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'baseline', padding: '1.25rem', border: '1px solid var(--palette-neutral-100)', borderRadius: '8px'}}>
-  <span style={{fontSize: '13px', lineHeight: 'normal'}}>13</span>
+  <span style={{fontSize: '8px', lineHeight: 'normal'}}>8</span>
+  <span style={{fontSize: '12px', lineHeight: 'normal'}}>12</span>
+  <span style={{fontSize: '14px', lineHeight: 'normal'}}>14</span>
   <span style={{fontSize: '16px', lineHeight: 'normal'}}>16</span>
+  <span style={{fontSize: '18px', lineHeight: 'normal'}}>18</span>
   <span style={{fontSize: '20px', lineHeight: 'normal'}}>20</span>
   <span style={{fontSize: '24px', lineHeight: 'normal'}}>24</span>
   <span style={{fontSize: '28px', lineHeight: 'normal'}}>28</span>
   <span style={{fontSize: '32px', lineHeight: 'normal'}}>32</span>
   <span style={{fontSize: '40px', lineHeight: 'normal'}}>40</span>
+  <span style={{fontSize: '48px', lineHeight: 'normal'}}>48</span>
   <span style={{fontSize: '56px', lineHeight: 'normal'}}>56</span>
   <span style={{fontSize: '72px', lineHeight: 'normal'}}>72</span>
   <span style={{fontSize: '88px', lineHeight: 'normal'}}>88</span>
   <span style={{fontSize: '96px', lineHeight: 'normal'}}>96</span>
 </div>
 
-| px | Used by |
-| --- | --- |
-| 13 | Paragraph S |
-| 16 | Paragraph M (base), Heading 6 |
-| 20 | Paragraph L, Heading 5 |
-| 24 | Paragraph XL, Heading 4 |
-| 28 | Heading 3 |
-| 32 | Heading 2 |
-| 40 | Heading 1 |
-| 56 | Display 4 |
-| 72 | Display 3 |
-| 88 | Display 2 |
-| 96 | Display 1 |
-
-## Style
-
-Font weight adds emphasis and differentiates content hierarchy. Weight and size pairings must be balanced: a bold weight always carries more emphasis than a lighter weight at the same size, but a larger light-weight size can still rank higher than a smaller bold one.
-
-Namirial uses a focused subset of Noto Sans weights for digital experiences:
-
-| Weight | Value | Usage |
+| px | Token | Used by |
 | --- | --- | --- |
-| Bold | 700 | Display and primary headings |
-| Semibold | 600 | Smaller headings, labels, emphasis |
-| Regular | 400 | Body text and paragraphs |
+| 8 | `--font-size-xxs` | Text 2XS |
+| 12 | `--font-size-xs` | Text XS |
+| 14 | `--font-size-sm` | Paragraph S, Text S |
+| 16 | `--font-size-md` | Paragraph M (base), Heading 6, Text M |
+| 18 | `--font-size-lg` | Text L |
+| 20 | `--font-size-xl` | Paragraph L, Heading 5, Text XL |
+| 24 | `--font-size-150` | Paragraph XL, Heading 4 |
+| 28 | `--font-size-175` | Heading 3 |
+| 32 | `--font-size-200` | Heading 2 |
+| 40 | `--font-size-250` | Heading 1 |
+| 48 | `--font-size-300` | — (available, not used by any type style) |
+| 56 | `--font-size-350` | Display 4 |
+| 72 | `--font-size-450` | Display 3 |
+| 88 | `--font-size-550` | Display 2 |
+| 96 | `--font-size-600` | Display 1 |
 
-Semibold is ideal for section headers but should not be used for long text.
+| Line-height | Value | Token | Used by |
+| --- | --- | --- | --- |
+| Tight | 130% | `--font-line-height-tight` | Display, Heading |
+| Regular | 150% | `--font-line-height-regular` | Paragraph, Text Bold |
+| None | auto (`normal`) | `--font-line-height-none` | Text |
+
+## Variants
+
+Every type style comes in a set of variants that share its size and line-height and change only weight, style or decoration. Weight and size pairings must be balanced: a bold weight always carries more emphasis than a lighter weight at the same size, but a larger light-weight size can still rank higher than a smaller bold one.
+
+| Variant | Weight | Style / decoration | Tokens | Available in |
+| --- | --- | --- | --- | --- |
+| Regular | 400 | — | `--font-weight-regular` | all sets |
+| SemiBold | 600 | — | `--font-weight-semibold` | all sets |
+| Bold | 700 | — | `--font-weight-bold` | all sets |
+| Emphasis | 400 | italic | `--font-style-emphasize` | all sets |
+| Link | 600 | underline | `--font-weight-semibold` · `--font-style-underline` | Paragraph, Text |
+| Bold Link | 700 | underline | `--font-weight-bold` · `--font-style-underline` | Paragraph S |
+
+| Set | Variants |
+| --- | --- |
+| Display, Heading | Regular · SemiBold · Bold · Emphasis |
+| Paragraph | Regular · SemiBold · Bold · Emphasis · Link (S also Bold Link) |
+| Text | Regular · SemiBold · Bold · Emphasis · Link |
+
+Semibold is ideal for headings and labels but should not be used for long text. Emphasis and Link never change the size of the style they belong to.
 
 ## Type color
 
 Type color should be chosen with legibility and accessibility as paramount concerns.
 
-- Keep type color **neutral** in running text (the foreground/neutral tokens from the [Color System](color-system)).
-- Use the **brand accent** color for primary actions and text links.
-- Reserve semantic colors (info, positive, warning, negative) for messages, alerts and status text.
+- Keep type color **neutral** in running text: `--theme-foreground` for body copy, `--theme-foreground-secondary` for secondary content and `--theme-foreground-muted` for captions, helper text and metadata.
+- Use the **brand accent** color for highlighted actions and text links.
+- Reserve semantic colors (`--theme-foreground-info`, `-positive`, `-warning`, `-negative`) for messages, alerts and status text.
+
+All these tokens switch automatically between light and dark themes (see [Color System](color-system)).
 
 ## Using typography in Namirial communication
 

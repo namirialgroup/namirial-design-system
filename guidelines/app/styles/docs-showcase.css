@@ -48,10 +48,11 @@ h1.display {
 }
 
 p.lede {
-   font-size: 20px;
-   line-height: 1.5;
+   font-size: 16px;
+   /* line-height: 1.5; */
+   line-height: var(--tw-leading, calc(1.75rem * var(--tw-prose-size)));
    font-weight: 400;
-   max-width: 68ch;
+   max-width: 82ch;
    margin: 0 0 40px;
 }
 
@@ -194,10 +195,15 @@ section.block code {
 .caption {
    font-size: 12px;
    font-weight: 500;
-   color: var(--nm-foreground-muted);
+   color: var(--theme-foreground-muted);
    margin-top: -8px;
    margin-bottom: 24px;
    padding-left: 4px;
+}
+
+/* `section.block p` (more specific than .caption) resets the colour to inherit. */
+section.block p.caption {
+   color: var(--theme-foreground-muted);
 }
 
 .dodont {
@@ -372,7 +378,7 @@ section.block code {
    font: 600 11px/1 ui-monospace, Menlo, monospace;
    text-transform: uppercase;
    letter-spacing: 0.05em;
-   color: var(--nm-foreground-muted);
+   color: var(--theme-foreground-muted);
 }
 
 .intent-row .demos .sample {

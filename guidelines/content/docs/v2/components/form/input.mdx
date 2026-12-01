@@ -105,7 +105,7 @@ An input is a label, a bordered container, and an optional help text — three i
 | Status icon | Color | `--nm-input-icon` — recolored by validation intent |
 | Help text | Color | `--nm-input-help-fg` |
 | Active ring | Color | `--nm-input-active-ring` (`--palette-active-600` light / `--palette-active-200` dark), `box-shadow` 2px, no offset |
-| Focus ring | Color | `--nm-input-focus-ring` (`--palette-focus-700` light / `--palette-focus-300` dark), 2px outline, 2px offset |
+| Focus ring | Color | `--nm-input-focus-ring` → `--theme-focus` (`--palette-focus-700` light / `--palette-focus-300` dark), 2px outline, 2px offset |
 
 </section>
 
@@ -319,7 +319,7 @@ Like every Namirial control, inputs never ship a browser-default disabled look. 
 Active and focus are two different states with two different rings — don't merge them.
 
 - **Active** is the editing state: a 2px `box-shadow` ring in `--nm-input-active-ring` (lime: `--palette-active-600` light / `--palette-active-200` dark), flush against the container. It stays on for the whole time the field is being edited (`:focus-within`), however the user got there — so clicking anywhere in the container (including a leading icon) activates it.
-- **Focus** is the keyboard-navigation ring, the same blue ring every focusable control uses: a 2px outline in `--nm-input-focus-ring` (`--palette-focus-700` light / `--palette-focus-300` dark) with a 2px offset. It is added on top of the active ring only when the field was reached with the keyboard (Tab / Shift+Tab), never on click.
+- **Focus** is the keyboard-navigation ring, the same blue ring every focusable control uses: a 2px outline in `--nm-input-focus-ring` → `--theme-focus` (`--palette-focus-700` light / `--palette-focus-300` dark) with a 2px offset. It is added on top of the active ring only when the field was reached with the keyboard (Tab / Shift+Tab), never on click.
 
 Browsers treat a focused text field as `:focus-visible` even after a click, so CSS alone can't tell the two apart. The theme reads a `data-nm-focus` attribute on `<html>` instead: set it to `keyboard` on Tab and to `pointer` on any pointer press. This documentation does it with a few lines of script:
 

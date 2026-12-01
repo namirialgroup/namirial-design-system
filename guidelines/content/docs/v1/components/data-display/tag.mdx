@@ -8,7 +8,7 @@ import { Anatomy } from '@/components/nm/anatomy';
 
 <p className="eyebrow">Components · Data display</p>
 
-<p className="lede">A tag is a compact chip that labels, categorizes, or filters a piece of content. Namirial tags are built from <code>--nm-tag-*</code> tokens defined in <code>namirial-theme.css</code>, ship in seven soft intents, two sizes, and an optional remove action.</p>
+<p className="lede">A tag is a compact chip that labels, categorizes, or filters a piece of content. Namirial tags are built from <code>--nm-tag-*</code> tokens defined in <code>namirial-theme-v1.css</code>, ship in seven soft intents, two sizes, and an optional remove action.</p>
 
 <div className="hero-stage">
   <span className="nm-tag nm-tag--accent nm-tag--lg"><span className="nm-tag__label">Design System</span></span>
@@ -208,7 +208,7 @@ Two sizes, set with `nm-tag--lg` (omit for the default, `sm`-equivalent size).
 
 #### Index palette — categorical colors beyond the 7 intents
 
-For content that needs many distinguishable colors with no semantic meaning (user-created labels, calendar categories, chart legends), `namirial-theme.css` ships a 10-hue categorical palette: `--palette-index-{'{n}'}-50` (soft), `--palette-index-{'{n}'}-75` (border/mid), and `--palette-index-{'{n}'}-100` (solid), for `{'{n}'}` = 1–10. These are fixed hex values — they don't remap per theme. There's no dedicated `nm-tag--index-{'{n}'}` modifier class yet, so wire them up per instance:
+For content that needs many distinguishable colors with no semantic meaning (user-created labels, calendar categories, chart legends), `namirial-theme-v1.css` ships a 10-hue categorical palette: `--palette-index-{'{n}'}-50` (soft), `--palette-index-{'{n}'}-75` (border/mid), and `--palette-index-{'{n}'}-100` (solid), for `{'{n}'}` = 1–10. These are fixed hex values — they don't remap per theme. There's no dedicated `nm-tag--index-{'{n}'}` modifier class yet, so wire them up per instance:
 
 <div className="example" style={{gap:'8px'}}>
   <span className="nm-tag" style={{'--nm-tag-bg':'var(--palette-index-1-50)','--nm-tag-border':'var(--palette-index-1-75)','--nm-tag-fg':'var(--palette-index-1-100)'}}><span className="nm-tag__label">Category 1</span></span>
@@ -240,7 +240,7 @@ For content that needs many distinguishable colors with no semantic meaning (use
 ## Implementation
 
 ```html
-<link rel="stylesheet" href="namirial-theme.css">
+<link rel="stylesheet" href="namirial-theme-v1.css">
 
 <span class="nm-tag nm-tag--accent">
   <span class="nm-tag__label">Design System</span>

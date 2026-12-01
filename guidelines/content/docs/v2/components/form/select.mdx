@@ -9,7 +9,7 @@ import { Anatomy } from '@/components/nm/anatomy';
 
 <p className="eyebrow">Components · Form</p>
 
-<p className="lede">Select lets a user pick one or more values from a fixed list. Because no browser lets you restyle a native <code>&lt;select&gt;</code>, Namirial select is built as a custom combobox: an <code>.nm-input--select</code> trigger paired with an <code>.nm-dropdown</code> menu, sharing every label, help-text, size, and validation token with <a href="/docs/components/form/input">input</a>.</p>
+<p className="lede">Select lets a user pick one or more values from a fixed list. Because no browser lets you restyle a native <code>&lt;select&gt;</code>, Namirial select is built as a custom combobox: an <code>.nm-input--select</code> trigger paired with an <code>.nm-dropdown</code> menu, sharing every label, help-text, size, and validation token with <a href="/docs/v2/components/form/input">input</a>.</p>
 
 <div className="hero-stage" style={{overflow:'visible', paddingBottom:'160px'}}>
   <div className="nm-input nm-input--select nm-input--md" style={{width:'240px'}}>
@@ -79,7 +79,7 @@ Select reuses the input's label, container, and help text unchanged. What's diff
 
 | Part | Role | Source |
 |------|------|--------|
-| Trigger | Same as input container | `--nm-input-*` (see [Input](/docs/components/form/input)) |
+| Trigger | Same as input container | `--nm-input-*` (see [Input](/docs/v2/components/form/input)) |
 | Selected value | Text color | `--nm-input-text` |
 | Placeholder | Text color | `--nm-input-placeholder` |
 | Chevron | Rotation on open | `.is-open .nm-input__icon-trailing { transform: rotate(180deg) }` |
@@ -283,7 +283,7 @@ Namirial select follows the ARIA combobox pattern — it is not a native `<selec
 
 ## Token reference
 
-Select inherits every `--nm-input-*` token from [Input](/docs/components/form/input) for its trigger. The menu has its own group:
+Select inherits every `--nm-input-*` token from [Input](/docs/v2/components/form/input) for its trigger. The menu has its own group:
 
 <table className="tokens-table">
 <thead><tr><th>Token</th><th>Role</th></tr></thead>
