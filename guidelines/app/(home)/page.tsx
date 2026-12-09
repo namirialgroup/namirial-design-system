@@ -55,7 +55,7 @@ export default function HomePage() {
       data-docs-version={defaultVersion}
     >
       <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-fd-primary">
-        Namirial
+        Guidelines for
       </p>
       <h1 className="mb-4 max-w-3xl text-4xl font-bold tracking-tight md:text-5xl">
         The Namirial Design System

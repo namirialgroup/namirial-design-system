@@ -10,7 +10,7 @@ import { useEffect, useState } from 'react';
 type Vars = Record<string, string>;
 
 const NUMERIC = /^\d+$/;
-// Alpha variants are named `<step>-<n>` (e.g. --palette-surface-900-1).
+// Alpha variants are named `<step>-<n>` (e.g. --palette-surface-900-1 in themes that define them).
 const ALPHA = /^\d+-\d+$/;
 
 function readPaletteVars(): Vars {

@@ -98,13 +98,13 @@ An input is a label, a bordered container, and an optional help text — three i
 | Container | Fill on hover | `--nm-input-bg-hover` |
 | Container | Fill, read-only | `--nm-input-bg-readonly` |
 | Container | Border | `--nm-input-border` |
-| Container | Radius | `border-radius` — 6 / 8 / 10 / 12 / 12 px (xs → xl) |
+| Container | Radius | `--radius-3xs` / `-2xs` / `-xs` / `-sm` / `-sm` — 6 / 8 / 10 / 12 / 12px (xs → xl) |
 | Field | Text color | `--nm-input-text` |
 | Field | Placeholder color | `--nm-input-placeholder` |
 | Leading / trailing icon | Color | `--nm-input-text` — neutral, unaffected by validation intent |
 | Status icon | Color | `--nm-input-icon` — recolored by validation intent |
 | Help text | Color | `--nm-input-help-fg` |
-| Active ring | Color | `--nm-input-active-ring` (`--palette-active-600` light / `--palette-active-200` dark), `box-shadow` 2px, no offset |
+| Active ring | Color | `--nm-input-active-ring` (`--palette-focus-active-600` light / `--palette-focus-active-200` dark), `box-shadow` 2px, no offset |
 | Focus ring | Color | `--nm-input-focus-ring` → `--theme-focus` (`--palette-focus-700` light / `--palette-focus-300` dark), 2px outline, 2px offset |
 
 </section>
@@ -118,8 +118,18 @@ Input ships in five sizes, matching button's `xs`–`xl` scale. Match the size t
 <div className="scale-row"><span className="sz">xs</span><div><div className="nm-input nm-input--xs" style={{width:'240px'}}><div className="nm-input__container"><input className="nm-input__field" placeholder="Placeholder" /></div></div></div><div className="metric"><b>12px</b> · h <b>24px</b> · r <b>6</b></div></div>
 <div className="scale-row"><span className="sz">sm</span><div><div className="nm-input nm-input--sm" style={{width:'240px'}}><div className="nm-input__container"><input className="nm-input__field" placeholder="Placeholder" /></div></div></div><div className="metric"><b>14px</b> · h <b>32px</b> · r <b>8</b></div></div>
 <div className="scale-row"><span className="sz">md</span><div><div className="nm-input nm-input--md" style={{width:'240px'}}><div className="nm-input__container"><input className="nm-input__field" placeholder="Placeholder" /></div></div></div><div className="metric"><b>16px</b> · h <b>40px</b> · r <b>10</b></div></div>
-<div className="scale-row"><span className="sz">lg</span><div><div className="nm-input nm-input--lg" style={{width:'240px'}}><div className="nm-input__container"><input className="nm-input__field" placeholder="Placeholder" /></div></div></div><div className="metric"><b>20px</b> · h <b>48px</b> · r <b>12</b></div></div>
-<div className="scale-row"><span className="sz">xl</span><div><div className="nm-input nm-input--xl" style={{width:'240px'}}><div className="nm-input__container"><input className="nm-input__field" placeholder="Placeholder" /></div></div></div><div className="metric"><b>24px</b> · h <b>56px</b> · r <b>12</b></div></div>
+<div className="scale-row"><span className="sz">lg</span><div><div className="nm-input nm-input--lg" style={{width:'240px'}}><div className="nm-input__container"><input className="nm-input__field" placeholder="Placeholder" /></div></div></div><div className="metric"><b>16px</b> · h <b>48px</b> · r <b>12</b></div></div>
+<div className="scale-row"><span className="sz">xl</span><div><div className="nm-input nm-input--xl" style={{width:'240px'}}><div className="nm-input__container"><input className="nm-input__field" placeholder="Placeholder" /></div></div></div><div className="metric"><b>20px</b> · h <b>56px</b> · r <b>12</b></div></div>
+
+Text sizes follow the Figma `input/label`, `input/text` and `input/additional-text` tokens. The label always matches the value text size, except at `xs`, where it stays at 14px for legibility.
+
+| Size | Label | Value text | Help text |
+|------|-------|------------|-----------|
+| `xs` | 14px | 12px | 12px |
+| `sm` | 14px | 14px | 12px |
+| `md` | 16px | 16px | 14px |
+| `lg` | 16px | 16px | 18px |
+| `xl` | 20px | 20px | 20px |
 
 #### Choosing a size
 
@@ -318,7 +328,7 @@ Like every Namirial control, inputs never ship a browser-default disabled look. 
 
 Active and focus are two different states with two different rings — don't merge them.
 
-- **Active** is the editing state: a 2px `box-shadow` ring in `--nm-input-active-ring` (lime: `--palette-active-600` light / `--palette-active-200` dark), flush against the container. It stays on for the whole time the field is being edited (`:focus-within`), however the user got there — so clicking anywhere in the container (including a leading icon) activates it.
+- **Active** is the editing state: a 2px `box-shadow` ring in `--nm-input-active-ring` (lime: `--palette-focus-active-600` light / `--palette-focus-active-200` dark), flush against the container. It stays on for the whole time the field is being edited (`:focus-within`), however the user got there — so clicking anywhere in the container (including a leading icon) activates it.
 - **Focus** is the keyboard-navigation ring, the same blue ring every focusable control uses: a 2px outline in `--nm-input-focus-ring` → `--theme-focus` (`--palette-focus-700` light / `--palette-focus-300` dark) with a 2px offset. It is added on top of the active ring only when the field was reached with the keyboard (Tab / Shift+Tab), never on click.
 
 Browsers treat a focused text field as `:focus-visible` even after a click, so CSS alone can't tell the two apart. The theme reads a `data-nm-focus` attribute on `<html>` instead: set it to `keyboard` on Tab and to `pointer` on any pointer press. This documentation does it with a few lines of script:

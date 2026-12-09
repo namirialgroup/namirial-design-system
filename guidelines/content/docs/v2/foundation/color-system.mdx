@@ -21,7 +21,7 @@ Used for logo design, typography, icons, graphics and highlighting UI elements.
 
 <PaletteGrid families={['accent', 'neutral', 'surface']} />
 
-**Brand** and **Brand ground** are reserved for logos and marketing materials; they are not used in software interfaces.
+**Brand** and **Brand ground** are reserved for logos and marketing materials; they are not used in software interfaces. The logo tag (the product label next to the logo) has its own pair of tokens: `--logo-tag-background` (`accent-300`) and `--logo-tag-foreground` (`surface-900`), the same in light and dark mode.
 
 <PaletteGrid families={['brand', 'brand-ground']} />
 
@@ -33,11 +33,20 @@ Used for **status messages** like notifications, errors, warnings and success me
 
 ### Overlay and interaction colors
 
-Translucent colors layered over other surfaces. **Surface alpha** tones build shadows and the modal blanket (`--theme-shadow`, `--theme-shadow-layout`, `--theme-blanket`); **Active** is the translucent accent ring shown on pressed form fields (`--nm-input-active-ring`).
+Translucent colors layered over other surfaces. In Figma they are a palette color plus an opacity; in CSS the opacity is applied with `color-mix(in srgb, <color> <n>%, transparent)`.
 
-<PaletteGrid families={['active']} />
+**Focus active** is the translucent lime ring shown on input fields while they are being edited (`--nm-input-active-ring`, Figma `input/active`).
 
-<PaletteGrid families={['surface']} alpha />
+<PaletteGrid families={['focus-active']} />
+
+Shadows, the modal blanket and the transparent background are theme tokens built on the surface scale, so they swap color and opacity between light and dark mode:
+
+| Token | Light | Dark | Use for |
+|-------|-------|------|---------|
+| `--theme-shadow` | `surface-900` · 15% | `surface-950` · 70% | Shadow of every floating component (dropdown, popover, toast, dialog…). |
+| `--theme-shadow-layout` | `surface-900` · 15% | `surface-950` · 80% | Shadow of layout panels pinned to an edge. |
+| `--theme-blanket` | `surface-900` · 70% | `surface-950` · 70% | Modal backdrop behind dialogs. |
+| `--theme-background-transparent` | `surface-50` · 0% | `surface-900` · 0% | Fully transparent fill that keeps the page background hue, e.g. as the end stop of a fade. |
 
 ### Index colors
 

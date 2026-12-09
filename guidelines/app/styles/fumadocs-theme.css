@@ -62,7 +62,7 @@ html:has([data-docs-version='v2']) {
 /*
  * Fumadocs' typography reads var(--radius-lg) directly on prose tables (not through a utility, so
  * `theme(inline)` in global.css does not cover it). The v2 primitives define --radius-lg with the
- * Figma value (16px): pin Tailwind's value so the docs chrome is the same in v1 and v2.
+ * Figma value (20px): pin Tailwind's value so the docs chrome is the same in v1 and v2.
  */
 .prose table {
   border-radius: 0.5rem;

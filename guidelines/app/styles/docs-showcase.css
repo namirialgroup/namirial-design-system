@@ -1104,3 +1104,36 @@ section.block p.caption {
 .nm-dropdown__separator {
    margin: 0;
 }
+/* Radius page, Scale table: value cell with a tag stacked above the value (e.g. "Default"). */
+.scale-value {
+   display: inline-flex;
+   flex-direction: column;
+   align-items: flex-start;
+   gap: 4px;
+}
+
+/* Radius page, Scale table: one chip per component, with the size it applies to (if any). */
+.use-chips {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 6px;
+}
+
+.use-chip {
+   display: inline-flex;
+   align-items: baseline;
+   gap: 4px;
+   padding: 2px 9px;
+   border: 1px solid var(--color-fd-border);
+   border-radius: 999px;
+   background: var(--color-fd-secondary);
+   color: var(--color-fd-secondary-foreground);
+   font-size: 12px;
+   line-height: 1.5;
+   white-space: nowrap;
+}
+
+.use-chip i {
+   font-style: normal;
+   color: var(--color-fd-muted-foreground);
+}

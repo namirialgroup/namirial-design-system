@@ -322,11 +322,11 @@ The track and indicator own a dedicated set of `--nm-segmented-*` custom propert
 |----------|----|----|----|----|----|
 | Item height | 24px | 32px | 40px | 48px | 56px |
 | Track padding | 2px | 2px | 2px | 4px | 4px |
-| Track radius | 8px | 10px | 12px | 16px | 16px |
-| Indicator / item radius | 6px | 8px | 10px | 12px | 12px |
+| Track radius | `2xs` 8px | `xs` 10px | `sm` 12px | `md` 16px | `md` 16px |
+| Indicator / item radius | `3xs` 6px | `2xs` 8px | `xs` 10px | `sm` 12px | `sm` 12px |
 | Track gap | 2px | 2px | 2px | 2px | 2px |
 
-<p className="caption">Values are baked into <code>.nm-segmented--{'{'}size{'}'}</code> and the child <code>.nm-button--{'{'}size{'}'}</code> — use a different size class rather than overriding them.</p>
+<p className="caption">Values are baked into <code>.nm-segmented--{'{'}size{'}'}</code> and the child <code>.nm-button--{'{'}size{'}'}</code> — use a different size class rather than overriding them. Radius values are <code>--radius-*</code> tokens (e.g. <code>2xs</code> → <code>--radius-2xs</code>).</p>
 
 </section>
 

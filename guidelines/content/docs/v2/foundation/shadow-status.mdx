@@ -10,12 +10,12 @@ description: Shadow tokens and related state treatments used to express depth, i
 .dark .nm-swatch-border, [data-theme=dark] .nm-swatch-border { border-color: var(--palette-neutral-200); }
 .nm-ring-focus { outline: 2px solid var(--palette-focus-700); outline-offset: 2px; }
 .dark .nm-ring-focus, [data-theme=dark] .nm-ring-focus { outline-color: var(--palette-focus-300); }
-.nm-ring-active { box-shadow: 0 0 0 2px var(--palette-active-600); }
-.dark .nm-ring-active, [data-theme=dark] .nm-ring-active { box-shadow: 0 0 0 2px var(--palette-active-200); }
+.nm-ring-active { box-shadow: 0 0 0 2px var(--palette-focus-active-600); }
+.dark .nm-ring-active, [data-theme=dark] .nm-ring-active { box-shadow: 0 0 0 2px var(--palette-focus-active-200); }
 [data-theme=light] .nm-swatch-bg { background: var(--palette-surface-50); }
 [data-theme=light] .nm-swatch-border { border-color: var(--palette-neutral-600); }
 [data-theme=light] .nm-ring-focus { outline-color: var(--palette-focus-700); }
-[data-theme=light] .nm-ring-active { box-shadow: 0 0 0 2px var(--palette-active-600); }
+[data-theme=light] .nm-ring-active { box-shadow: 0 0 0 2px var(--palette-focus-active-600); }
 `}</style>
 
 Shadows and status treatments work together to communicate **depth** (what's floating above what) and **state** (what's happening right now — hover, focus, success, error). Used consistently, they let people read an interface without having to think about it.
@@ -29,15 +29,15 @@ Shadows describe how far an element sits above the surface behind it. We use a s
     <div className="theme-label">Light <span>data-theme="light"</span></div>
     <div className="theme-frame">
       <div style={{display: 'grid', gap: '12px', justifyItems: 'center'}}>
-        <div className="nm-swatch-bg" style={{width: '110px', height: '72px', borderRadius: '8px', boxShadow: '4px 4px 16px 0px var(--palette-surface-900-1)'}} />
+        <div className="nm-swatch-bg" style={{width: '110px', height: '72px', borderRadius: '8px', boxShadow: '4px 4px 16px 0px var(--theme-shadow-layout)'}} />
         <code style={{fontSize: '12px'}}>layout-shadow</code>
       </div>
       <div style={{display: 'grid', gap: '12px', justifyItems: 'center'}}>
-        <div className="nm-swatch-bg" style={{width: '110px', height: '72px', borderRadius: '8px', boxShadow: '0px 4px 16px 0px var(--palette-surface-900-1)'}} />
+        <div className="nm-swatch-bg" style={{width: '110px', height: '72px', borderRadius: '8px', boxShadow: '0px 4px 16px 0px var(--theme-shadow)'}} />
         <code style={{fontSize: '12px'}}>first-floor-shadow</code>
       </div>
       <div style={{display: 'grid', gap: '12px', justifyItems: 'center'}}>
-        <div className="nm-swatch-bg" style={{width: '110px', height: '72px', borderRadius: '8px', boxShadow: '0px 2px 24px 0px var(--palette-surface-900-1)'}} />
+        <div className="nm-swatch-bg" style={{width: '110px', height: '72px', borderRadius: '8px', boxShadow: '0px 2px 24px 0px var(--theme-shadow)'}} />
         <code style={{fontSize: '12px'}}>second-floor-shadow</code>
       </div>
     </div>
@@ -46,15 +46,15 @@ Shadows describe how far an element sits above the surface behind it. We use a s
     <div className="theme-label">Dark <span>data-theme="dark"</span></div>
     <div className="theme-frame">
       <div style={{display: 'grid', gap: '12px', justifyItems: 'center'}}>
-        <div className="nm-swatch-bg" style={{width: '110px', height: '72px', borderRadius: '8px', boxShadow: '4px 4px 16px 0px var(--palette-surface-950-1)'}} />
+        <div className="nm-swatch-bg" style={{width: '110px', height: '72px', borderRadius: '8px', boxShadow: '4px 4px 16px 0px var(--theme-shadow-layout)'}} />
         <code style={{fontSize: '12px'}}>layout-shadow</code>
       </div>
       <div style={{display: 'grid', gap: '12px', justifyItems: 'center'}}>
-        <div className="nm-swatch-bg" style={{width: '110px', height: '72px', borderRadius: '8px', boxShadow: '0px 4px 16px 0px var(--palette-surface-950-2)'}} />
+        <div className="nm-swatch-bg" style={{width: '110px', height: '72px', borderRadius: '8px', boxShadow: '0px 4px 16px 0px var(--theme-shadow)'}} />
         <code style={{fontSize: '12px'}}>first-floor-shadow</code>
       </div>
       <div style={{display: 'grid', gap: '12px', justifyItems: 'center'}}>
-        <div className="nm-swatch-bg" style={{width: '110px', height: '72px', borderRadius: '8px', boxShadow: '0px 2px 24px 0px var(--palette-surface-950-2)'}} />
+        <div className="nm-swatch-bg" style={{width: '110px', height: '72px', borderRadius: '8px', boxShadow: '0px 2px 24px 0px var(--theme-shadow)'}} />
         <code style={{fontSize: '12px'}}>second-floor-shadow</code>
       </div>
     </div>
@@ -63,17 +63,17 @@ Shadows describe how far an element sits above the surface behind it. We use a s
 
 <p className="caption">Both previews are locked — they don't follow the page theme switcher.</p>
 
-| Token | Light | Dark | Use for |
-|-------|-------|------|---------|
-| `layout-shadow` | `4px 4px 16px 0px var(--palette-surface-900-1)` | `4px 4px 16px 0px var(--palette-surface-950-1)` | Directional layout panels (e.g. side panels) that are pinned to an edge. |
-| `first-floor-shadow` | `0px 4px 16px 0px var(--palette-surface-900-1)` | `0px 4px 16px 0px var(--palette-surface-950-2)` | Elements that sit one level above the page: cards, menus, popovers. |
-| `second-floor-shadow` | `0px 2px 24px 0px var(--palette-surface-900-1)` | `0px 2px 24px 0px var(--palette-surface-950-2)` | Elements that float above other floating elements: modals, dialogs, dropdowns opened from a popover. |
+| Token | Value | Color light | Color dark | Use for |
+|-------|-------|-------------|------------|---------|
+| `layout-shadow` | `4px 4px 16px 0px var(--theme-shadow-layout)` | `surface-900` · 15% | `surface-950` · 80% | Directional layout panels (e.g. side panels) that are pinned to an edge. |
+| `first-floor-shadow` | `0px 4px 16px 0px var(--theme-shadow)` | `surface-900` · 15% | `surface-950` · 70% | Elements that sit one level above the page: cards, menus, popovers. |
+| `second-floor-shadow` | `0px 2px 24px 0px var(--theme-shadow)` | `surface-900` · 15% | `surface-950` · 70% | Elements that float above other floating elements: modals, dialogs, dropdowns opened from a popover. |
 
 ### Guidelines
 
 - Use only one elevation level at a time per surface — don't stack multiple shadow tokens on the same element.
 - Prefer `first-floor-shadow` as the default for anything that overlays page content; reserve `second-floor-shadow` for the small number of cases where something floats above another floating surface.
-- Shadows always use the theme shadow color `--theme-shadow` (Figma `theme/shadow`: `--palette-surface-900-1` light / `--palette-surface-950-2` dark), the token every floating component points to (e.g. `--nm-dropdown-shadow`); layout panels use `--theme-shadow-layout`, a little darker in dark mode (`--palette-surface-950-1`). Offset and blur come from the spacing primitives: `--spacing-3xs` / `--spacing-md` for the first floor and layout, `--spacing-4xs` / `--spacing-lg` for the second floor — `surface-950` is reserved for dark-mode shadows. Don't tint shadows with brand or status colors, and don't reuse the light value in dark mode or the shadow will be invisible against a dark page.
+- Shadows always use the theme shadow color `--theme-shadow` (Figma `theme/shadow`: `--palette-surface-900` at 15% opacity in light mode, `--palette-surface-950` at 70% in dark mode), the token every floating component points to (e.g. `--nm-dropdown-shadow`); layout panels use `--theme-shadow-layout`, a little darker in dark mode (`--palette-surface-950` at 80%). In CSS the opacity is applied with `color-mix(in srgb, var(--palette-surface-900) 15%, transparent)`. Offset and blur come from the spacing primitives: `--spacing-3xs` / `--spacing-md` for the first floor and layout, `--spacing-4xs` / `--spacing-lg` for the second floor — `surface-950` is reserved for dark-mode shadows. Don't tint shadows with brand or status colors, and don't reuse the light value in dark mode or the shadow will be invisible against a dark page.
 - Shadow communicates hierarchy, not decoration. If an element doesn't need to be perceived as "above" something else, it doesn't need a shadow.
 
 ## Interaction rings
@@ -114,7 +114,7 @@ Two rings express interaction state, and they are not interchangeable. **Focus**
 | Token | Light | Dark | Offset | Meaning |
 |-------|-------|------|--------|---------|
 | `focus` | `outline: 2px solid var(--palette-focus-700)` | `outline: 2px solid var(--palette-focus-300)` | `2px` | Keyboard focus on any focusable control (buttons, checkboxes, radios, switches, input fields); input fields add it on top of `active`, never on click. The offset keeps the ring clear of the element's own border. Components expose it as `--nm-{component}-focus-ring`, which points to `--theme-focus` (Figma `theme/focus`). |
-| `active` | `box-shadow: 0 0 0 2px var(--palette-active-600)` | `box-shadow: 0 0 0 2px var(--palette-active-200)` | none | Active state of an input field, shown while it is being edited. Sits flush against the element. Exposed as `--nm-input-active-ring`. |
+| `active` | `box-shadow: 0 0 0 2px var(--palette-focus-active-600)` | `box-shadow: 0 0 0 2px var(--palette-focus-active-200)` | none | Active state of an input field, shown while it is being edited. Sits flush against the element. Exposed as `--nm-input-active-ring`, which follows Figma `input/active` (`lime-600` at 75% light, `lime-200` at 60% dark). |
 
 ### Guidelines
 

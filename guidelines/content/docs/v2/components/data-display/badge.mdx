@@ -63,7 +63,8 @@ A badge is a small pill or circle: a saturated fill, a contrasting outline, and 
 | Fill | Background | `--nm-badge-bg` |
 | Outline | Border | `--nm-badge-border` (fixed to a surface-contrast color, not per-intent) |
 | Content | Label / count color | `--nm-badge-fg` |
-| Container | Shape | `border-radius: 999px`, min `20×20px` (`8×8px` for `--dot`) |
+| Dot | Fill of the `--dot` variant | `--nm-badge-dot` |
+| Container | Shape | `--radius-full`, min `20×20px` (`8×8px` for `--dot`) |
 
 </section>
 
@@ -110,7 +111,7 @@ Badges aren't limited to numbers — short, all-caps labels work the same way an
 
 ## Dot indicators
 
-The `nm-badge--dot` modifier drops padding and content to an 8px circle — use it to signal presence or an update without a count.
+The `nm-badge--dot` modifier drops padding and content to an 8px circle — use it to signal presence or an update without a count. The dot uses the more saturated `--tag-badge-{intent}-medium` step instead of the badge fill; `primary` keeps `--tag-badge-primary-medium-badge`, as in Figma.
 
 <div className="example" style={{gap:'24px'}}>
   <span className="nm-badge nm-badge--dot nm-badge--primary"></span>
@@ -213,8 +214,9 @@ Badge intents resolve through the same `--tag-badge-*` semantic tokens (Figma `t
 | `--nm-badge-bg` | Container fill |
 | `--nm-badge-border` | Container outline (fixed, not per-intent) |
 | `--nm-badge-fg` | Content color |
+| `--nm-badge-dot` | Fill of the dot variant (Figma `badge/dot`) |
 
-<p className="caption">Each <code>nm-badge--{'{intent}'}</code> modifier reassigns <code>--nm-badge-bg</code> and <code>--nm-badge-fg</code>. <code>{'{intent}'}</code> = primary · secondary · accent · info · positive · negative · warning.</p>
+<p className="caption">Each <code>nm-badge--{'{intent}'}</code> modifier reassigns <code>--nm-badge-bg</code>, <code>--nm-badge-fg</code> and <code>--nm-badge-dot</code>. <code>{'{intent}'}</code> = primary · secondary · accent · info · positive · negative · warning.</p>
 
 #### Index palette — categorical colors beyond the 7 intents
 

@@ -435,7 +435,7 @@ A button group has no colour tokens of its own — every fill, border, and selec
 | Layout | `display:inline-flex` | `.nm-button-group` |
 | Border overlap | `margin-inline-start:-1px` on every item after the first | `.nm-button-group .nm-button:not(:first-child)` |
 | Inner corners | squared; outer corners keep the button's own radius | first / middle / last child rules |
-| Pill end caps | `border-radius:999px` on the two outer corners | `.nm-button-group--pill` |
+| Pill end caps | `--radius-full` on the two outer corners | `.nm-button-group--pill` |
 | Hover / focus / active lift | `position:relative; z-index:1` | `.nm-button-group .nm-button:hover, …:focus-visible, …:active` |
 
 <p className="caption">Geometry comes entirely from the <code>nm-button--{'{'}size{'}'}</code> class on the children — there's nothing to override on the group itself.</p>
