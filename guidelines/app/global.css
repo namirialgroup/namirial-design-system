@@ -46,6 +46,158 @@ html.dark #nd-home-layout main.with-bg {
   background-image: var(--home-bg-dark) !important;
 }
 
+/* Home cursor spotlight (components/home-spotlight.tsx, v2 only). The glow sits between the
+   background image and the content: a wide, low-contrast halo with a gentle core, so it tints
+   the page rather than lighting it. Colours are v2 tokens. Hidden until the first pointer move
+   and faded out when the pointer leaves. */
+.home-main > :not(.home-spotlight, .home-eggs) {
+  position: relative;
+  z-index: 1;
+}
+
+.home-spotlight {
+  --spot-color: color-mix(in srgb, var(--palette-accent-200) 14%, transparent);
+  --spot-color-soft: color-mix(in srgb, var(--palette-accent-100) 8%, transparent);
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 900ms ease;
+  background:
+    radial-gradient(380px circle at var(--spot-x) var(--spot-y), var(--spot-color), transparent 75%),
+    radial-gradient(900px circle at var(--spot-x) var(--spot-y), var(--spot-color-soft), transparent 75%);
+}
+
+.dark .home-spotlight {
+  --spot-color: color-mix(in srgb, var(--palette-accent-400) 8%, transparent);
+  --spot-color-soft: color-mix(in srgb, var(--palette-accent-600) 6%, transparent);
+}
+
+.home-main[data-spotlight='on'] .home-spotlight {
+  opacity: 1;
+}
+
+/* Easter eggs: decorative drawings shown only inside the spotlight. The layer is masked by a
+   radial gradient that follows the eased spotlight position, so the cursor uncovers them like a
+   torch; each drawing is an SVG used as a mask and tinted with a token, so it follows the theme.
+   Hidden until the spotlight is on (no pointer, touch screens and reduced motion: never shown). */
+.home-eggs {
+  --egg-color: var(--palette-accent-600);
+  --egg-opacity: 0.5;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 900ms ease;
+  mask-image: radial-gradient(
+    260px circle at var(--spot-x) var(--spot-y),
+    #000 0%,
+    rgb(0 0 0 / 0.6) 45%,
+    transparent 100%
+  );
+}
+
+.dark .home-eggs {
+  --egg-color: var(--palette-accent-400);
+  --egg-opacity: 0.45;
+}
+
+.home-main[data-spotlight='on'] .home-eggs {
+  opacity: var(--egg-opacity);
+}
+
+.home-egg {
+  position: absolute;
+  display: block;
+  background-color: var(--egg-color);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+/* Mojito glass, to the right of the title (817 x 1076 artwork). Hidden on narrow viewports,
+   where it would overlap the text. */
+.home-egg--mojito {
+  top: 72px;
+  left: calc(50% + 328px);
+  width: 292px;
+  aspect-ratio: 817 / 1076;
+  mask-image: var(--home-egg-mojito);
+  rotate: 8deg;
+}
+
+@media (max-width: 1099px) {
+  .home-egg--mojito {
+    display: none;
+  }
+}
+
+/* Cards as frosted glass (only where the spotlight is mounted, i.e. the v2 home): a slightly
+   translucent fill and a backdrop blur, so the background lines and the spotlight show through
+   softened. Unlayered, so it wins over the Tailwind bg utilities on the card. */
+.home-main:has(> .home-spotlight) .home-spot-card {
+  --card-fill: color-mix(in srgb, var(--theme-background) 55%, transparent);
+  --card-fill-hover: color-mix(in srgb, var(--theme-background) 72%, transparent);
+  --card-edge: color-mix(in srgb, var(--theme-border-soft) 70%, transparent);
+  --card-sheen: color-mix(in srgb, var(--palette-surface-50) 60%, transparent);
+  --card-glow: color-mix(in srgb, var(--palette-accent-200) 18%, transparent);
+  --card-rim: color-mix(in srgb, var(--palette-accent-500) 70%, transparent);
+  position: relative;
+  isolation: isolate;
+  background-color: var(--card-fill);
+  border-color: var(--card-edge);
+  box-shadow: inset 0 1px 0 var(--card-sheen);
+  backdrop-filter: blur(14px) saturate(140%);
+  transition: background-color 300ms ease;
+}
+
+.dark .home-main:has(> .home-spotlight) .home-spot-card {
+  --card-fill: color-mix(in srgb, var(--theme-background) 45%, transparent);
+  --card-fill-hover: color-mix(in srgb, var(--theme-background) 60%, transparent);
+  --card-sheen: color-mix(in srgb, var(--palette-surface-50) 6%, transparent);
+  --card-glow: color-mix(in srgb, var(--palette-accent-400) 9%, transparent);
+  --card-rim: color-mix(in srgb, var(--palette-accent-300) 60%, transparent);
+}
+
+.home-main:has(> .home-spotlight) .home-spot-card:hover {
+  background-color: var(--card-fill-hover);
+}
+
+/* Spotlight on the glass: a soft highlight inside the card and a rim on the border near the cursor. */
+.home-main[data-spotlight] .home-spot-card::before,
+.home-main[data-spotlight] .home-spot-card::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.home-main[data-spotlight] .home-spot-card::before {
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(360px circle at var(--card-x) var(--card-y), var(--card-glow), transparent 70%);
+}
+
+/* Border-only layer: the gradient is masked to the 1px ring around the card. */
+.home-main[data-spotlight] .home-spot-card::after {
+  inset: -1px;
+  padding: 1px;
+  background: radial-gradient(240px circle at var(--card-x) var(--card-y), var(--card-rim), transparent 70%);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.home-main[data-spotlight='on'] .home-spot-card::before,
+.home-main[data-spotlight='on'] .home-spot-card::after {
+  opacity: 1;
+}
+
 #nd-page, #nd-toc {
   padding-top: calc(var(--spacing) * 16);
 }

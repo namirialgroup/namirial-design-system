@@ -1,4 +1,5 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import { NamirialLogo } from '@/components/namirial-logo';
 import { VersionedNavLinks } from '@/components/version-nav';
 import { appName, gitConfig } from './shared';
 
@@ -13,8 +14,13 @@ const mainSections = [
 export function baseOptions(): BaseLayoutProps {
   return {
     nav: {
-      // JSX supported
-      title: appName,
+      // Text title on v1, logo on v2 (switched in fumadocs-theme.css); the logo's aria-label is appName.
+      title: (
+        <>
+          <span className="docs-title-text">{appName}</span>
+          <NamirialLogo />
+        </>
+      ),
       enabled: true,
       // transparentMode: 'top',
     },

@@ -60,6 +60,35 @@ html:has([data-docs-version='v2']) {
 }
 
 /*
+ * Header title, per version: v2 pages show the Namirial Mojito logo (components/namirial-logo.tsx),
+ * the other versions keep the text title. Same `data-docs-version` marker as the v2 tokens, so the
+ * logo can read them directly (wordmarks accent-950 / accent-50, divider border-soft).
+ */
+.nm-logo {
+  display: none;
+}
+
+html:has([data-docs-version='v2']) .nm-logo {
+  display: inline-flex;
+}
+
+html:has([data-docs-version='v2']) .docs-title-text {
+  display: none;
+}
+
+.nm-logo__text {
+  fill: var(--palette-accent-950);
+}
+
+.dark .nm-logo__text {
+  fill: var(--palette-accent-50);
+}
+
+.nm-logo__divider {
+  stroke: var(--theme-border-soft);
+}
+
+/*
  * Fumadocs' typography reads var(--radius-lg) directly on prose tables (not through a utility, so
  * `theme(inline)` in global.css does not cover it). The v2 primitives define --radius-lg with the
  * Figma value (20px): pin Tailwind's value so the docs chrome is the same in v1 and v2.

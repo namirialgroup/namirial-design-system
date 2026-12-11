@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
+import { HomeSpotlight } from '@/components/home-spotlight';
 import { defaultDocsRoute, defaultVersion } from '@/lib/shared';
 
 export const metadata: Metadata = {
@@ -20,6 +21,8 @@ const bgDir = `${basePath}/img/${defaultVersion}`;
 const bgVars = {
   '--home-bg-light': `url(${bgDir}/background-light${bgSuffix}.svg)`,
   '--home-bg-dark': `url(${bgDir}/background-dark${bgSuffix}.svg)`,
+  // Spotlight easter eggs (v2 home), used as CSS masks in global.css.
+  '--home-egg-mojito': `url(${basePath}/img/home/namirial-mojito.svg)`,
 } as CSSProperties;
 
 // Home links point to the default version (see `defaultVersion` in lib/shared.ts).
@@ -49,13 +52,22 @@ const sections = [
 export default function HomePage() {
   return (
     <main
-      className="with-bg flex flex-1 flex-col items-center px-4 py-24 text-center"
+      className="with-bg home-main relative flex flex-1 flex-col items-center overflow-hidden px-4 py-24 text-center"
       style={bgVars}
       // The home page uses the default version's tokens (see postcss/docs-css.mjs).
       data-docs-version={defaultVersion}
     >
+      {/* Cursor spotlight and the easter eggs it reveals: v2 home only. */}
+      {defaultVersion === 'v2' && (
+        <>
+          <HomeSpotlight />
+          <div className="home-eggs" aria-hidden="true">
+            <span className="home-egg home-egg--mojito" />
+          </div>
+        </>
+      )}
       <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-fd-primary">
-        Guidelines for
+        Recipe for Mojito
       </p>
       <h1 className="mb-4 max-w-3xl text-4xl font-bold tracking-tight md:text-5xl">
         The Namirial Design System
@@ -81,7 +93,7 @@ export default function HomePage() {
           <Link
             key={s.href}
             href={s.href}
-            className="rounded-xl border border-fd-border bg-fd-card p-5 transition-colors hover:bg-fd-accent"
+            className="home-spot-card rounded-xl border border-fd-border bg-fd-card p-5 transition-colors hover:bg-fd-accent"
           >
             <h2 className="mb-1 text-lg font-semibold">{s.title}</h2>
             <p className="text-sm text-fd-muted-foreground">{s.description}</p>
