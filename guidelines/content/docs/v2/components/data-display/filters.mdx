@@ -1,16 +1,234 @@
 ---
 title: Filters
-description: Under development
+description: Let the user narrow a list or a table by choosing values in a row of filters.
 ---
 
-<Callout type="info">
-  Documentation for this component is currently under development. Please refer to Figma for the time being.
-</Callout>
+import { Ic } from '@/components/nm/icon';
 
-<iframe
-  style={{ border: "1px solid rgba(0, 0, 0, 0.1)" }}
-  width="100%"
-  height="500"
-  src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2F6TgR5olezPffDl3hSnApRR%2FNamirial-Design-Guidelines%3Fnode-id%3D18569-11747%26t%3DA4iJ2DseFw8ujuVP-1"
-  allowFullScreen
-/>
+<p className="eyebrow">Components · Data display</p>
+
+<p className="lede">Filters narrow a list or a table. Each filter is a <strong>button with a dropdown</strong> where the user chooses one or more values. The filters sit in a row, followed by an <strong>Add filter</strong> button and, when at least one filter is applied, a <strong>Reset</strong> button.</p>
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',flexDirection:'column',gap:'20px',alignItems:'flex-start'}}><div className="flt-row"><span className="flt is-applied is-first">Filter name<span className="flt__value"><span className="nm-tag nm-tag--primary"><span className="nm-tag__label">Tag</span></span><span className="nm-badge nm-badge--primary">+1</span></span><Ic n="chevron-down" s={16} /></span><span className="flt">Filter name<Ic n="chevron-down" s={16} /></span><span className="flt is-last">Filter name<Ic n="chevron-down" s={16} /></span><span className="nm-button nm-button--secondary nm-button--sm"><Ic n="sliders-horizontal" s={16} />Add filter</span><span className="nm-button nm-button--ghost nm-button--primary nm-button--sm">Reset</span></div></div></div>
+
+<section className="block" id="overview">
+
+## Overview
+
+### When to use
+
+- To let the user reduce a long list or table to the records they need, by one or more attributes.
+- When the available filters are known in advance, or the user can add the ones they need.
+
+### When not to use
+
+- To search for free text: use the Search field.
+- To sort the records: use the sort button in the header of the [Table](/docs/v2/components/data-display/table).
+- To switch between views or sections: use [Tabs](/docs/v2/components/navigation/tabs).
+
+</section>
+
+<section className="block" id="anatomy">
+
+## Anatomy
+
+The pattern is a list made of three parts, always in this order:
+
+1. one or more **filters**;
+2. the **Add filter** button, a secondary [Button](/docs/v2/components/actions/button) at size sm with a leading icon;
+3. the **Reset** button, a ghost Button at size sm, shown **only when at least one filter is applied**.
+
+Add filter and Reset are at the **end** of the list of filters, so a new filter is added before them.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',flexDirection:'column',gap:'20px',alignItems:'flex-start'}}><div className="flt-row"><span className="flt is-applied is-first">Filter name<span className="flt__value"><span className="nm-tag nm-tag--primary"><span className="nm-tag__label">Tag</span></span><span className="nm-badge nm-badge--primary">+1</span></span><Ic n="chevron-down" s={16} /></span><span className="flt">Filter name<Ic n="chevron-down" s={16} /></span><span className="flt is-last">Filter name<Ic n="chevron-down" s={16} /></span><span className="nm-button nm-button--secondary nm-button--sm"><Ic n="sliders-horizontal" s={16} />Add filter</span><span className="nm-button nm-button--ghost nm-button--primary nm-button--sm">Reset</span></div></div></div>
+
+### Spacing
+
+The filters have a **2px gap** between them: they are not attached to each other. When the list wraps onto more lines, the gap between one line and the next is **4px**. Add filter and Reset follow the filters in the same list, and wrap with them.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',flexDirection:'column',gap:'20px',alignItems:'flex-start'}}><div className="flt-row" style={{maxWidth:'380px'}}><span className="flt is-first">Filter name<Ic n="chevron-down" s={16} /></span><span className="flt">Filter name<Ic n="chevron-down" s={16} /></span><span className="flt">Filter name<Ic n="chevron-down" s={16} /></span><span className="flt">Filter name<Ic n="chevron-down" s={16} /></span><span className="flt">Filter name<Ic n="chevron-down" s={16} /></span><span className="flt">Filter name<Ic n="chevron-down" s={16} /></span><span className="flt is-last">Filter name<Ic n="chevron-down" s={16} /></span><span className="nm-button nm-button--secondary nm-button--sm"><Ic n="sliders-horizontal" s={16} />Add filter</span></div></div></div>
+
+</section>
+
+<section className="block" id="filter">
+
+## Filter
+
+A filter is a `32px` high button, with `8px` of horizontal padding and a `6px` gap between its parts: the **name** (`14px` Regular), the optional **selected value**, and a **chevron** (`16px`). It has a `1px` border and the secondary button colors.
+
+The chevron points **down** when the dropdown is closed and **up** when it is open.
+
+### Applied and not applied
+
+A filter that has no value chosen is **not applied** and shows only its name. When the user chooses a value, the filter is **applied** and changes its appearance:
+
+- **single choice**: the chosen value is shown as a [Tag](/docs/v2/components/data-display/tag), with the **primary** intent and the default (small) size;
+- **multiple choices**: the first value is a Tag, as above, and the number of the other values is a [Badge](/docs/v2/components/data-display/badge) with the **primary** intent, for example "+1".
+
+### States
+
+Each filter has three states: **default**, **hover** and **active**, which is when its dropdown is open. They apply to the not applied, single choice and multiple choices filters.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',flexDirection:'column',gap:'20px',alignItems:'flex-start'}}><div className="flt-matrix"><span /><span>Not applied</span><span>Single choice</span><span>Multiple choices</span><span>Default</span><span className="flt is-solo">Filter name<Ic n="chevron-down" s={16} /></span><span className="flt is-applied is-solo">Filter name<span className="flt__value"><span className="nm-tag nm-tag--primary"><span className="nm-tag__label">Tag</span></span></span><Ic n="chevron-down" s={16} /></span><span className="flt is-applied is-solo">Filter name<span className="flt__value"><span className="nm-tag nm-tag--primary"><span className="nm-tag__label">Tag</span></span><span className="nm-badge nm-badge--primary">+1</span></span><Ic n="chevron-down" s={16} /></span><span>Hover</span><span className="flt is-hover is-solo">Filter name<Ic n="chevron-down" s={16} /></span><span className="flt is-hover is-applied is-solo">Filter name<span className="flt__value"><span className="nm-tag nm-tag--primary"><span className="nm-tag__label">Tag</span></span></span><Ic n="chevron-down" s={16} /></span><span className="flt is-hover is-applied is-solo">Filter name<span className="flt__value"><span className="nm-tag nm-tag--primary"><span className="nm-tag__label">Tag</span></span><span className="nm-badge nm-badge--primary">+1</span></span><Ic n="chevron-down" s={16} /></span><span>Active</span><span className="flt is-open is-solo">Filter name<Ic n="chevron-up" s={16} /></span><span className="flt is-open is-applied is-solo">Filter name<span className="flt__value"><span className="nm-tag nm-tag--primary"><span className="nm-tag__label">Tag</span></span></span><Ic n="chevron-up" s={16} /></span><span className="flt is-open is-applied is-solo">Filter name<span className="flt__value"><span className="nm-tag nm-tag--primary"><span className="nm-tag__label">Tag</span></span><span className="nm-badge nm-badge--primary">+1</span></span><Ic n="chevron-up" s={16} /></span></div></div></div>
+
+| State | Fill |
+|-------|------|
+| Default, not applied | `--nm-button-secondary-default-bg` |
+| Default, applied | `--nm-button-secondary-active-bg` |
+| Hover | `--nm-button-secondary-hover-bg` |
+| Active (dropdown open) | `--nm-button-secondary-active-bg` |
+
+The border is `--nm-button-secondary-default-border` in all the states, and the text is `--nm-button-secondary-fg`. Focus is only the [focus ring](/docs/v2/accessibility#focus-ring).
+
+### Position in the list
+
+The corners depend on the position. The **outer** corners, on the left of the first filter and on the right of the last one, have a `10px` radius (`--radius-xs`). The corners facing another filter have a `2px` radius (`--radius-5xs`). A filter alone has all the corners at `10px`.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',flexDirection:'column',gap:'20px',alignItems:'flex-start'}}><div className="flt-row"><span className="flt is-solo">Filter name<Ic n="chevron-down" s={16} /></span></div><div className="flt-row"><span className="flt is-first">Filter name<Ic n="chevron-down" s={16} /></span><span className="flt">Filter name<Ic n="chevron-down" s={16} /></span><span className="flt is-last">Filter name<Ic n="chevron-down" s={16} /></span></div></div></div>
+
+</section>
+
+<section className="block" id="dropdown">
+
+## Filter dropdown
+
+Clicking a filter opens a dropdown below it, where the user chooses the value.
+
+For a list of values, use a [Dropdown](/docs/v2/components/actions/dropdown): single select for a single choice filter, multi select (a checkbox for each item) for a multiple choices filter.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',flexDirection:'column',gap:'20px',alignItems:'flex-start'}}><div className="flt-col" style={{paddingBottom:'84px'}}><div className="flt-row"><span className="flt-anchor"><span className="flt is-open is-first">Filter name<Ic n="chevron-up" s={16} /></span><span className="flt-pop"><div className="nm-dropdown" role="listbox" style={{width:'200px'}}><div className="nm-dropdown__item is-selected" role="option" aria-selected="true"><span className="nm-dropdown__item-label">Sub-item</span></div><div className="nm-dropdown__item" role="option"><span className="nm-dropdown__item-label">Other item</span></div></div></span></span><span className="flt">Filter name<Ic n="chevron-down" s={16} /></span><span className="flt is-last">Filter name<Ic n="chevron-down" s={16} /></span><span className="nm-button nm-button--secondary nm-button--sm"><Ic n="sliders-horizontal" s={16} />Add filter</span></div></div></div></div>
+
+### Dropdown with a custom content
+
+The filter dropdown can also hold other content, such as a calendar, a checkbox field or an input. It has a **body** with `8px` of padding, where the content goes, and a **footer** `48px` high with a **Clear selection** ghost button on the left and a **selection count** ("2 of 5", `12px`) on the right.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',flexDirection:'column',gap:'20px',alignItems:'flex-start'}}><div className="flt-panel"><div className="flt-panel__body"><div style={{minHeight:'120px',display:'flex',alignItems:'center',justifyContent:'center',textAlign:'center',fontSize:'12px'}}>Any filter content: checkbox field, input, calendar…</div></div><div className="flt-panel__footer"><span className="nm-button nm-button--ghost nm-button--primary nm-button--sm">Clear selection</span><span className="flt-panel__count">2 of 5</span></div></div></div></div>
+
+### Date filter
+
+A date filter shows quick ranges as secondary buttons at size sm: Yesterday, Last week, Last month, Last 6 months, Last 12 months, Current year and Custom range. The chosen one has a check icon and the active fill. There are two versions:
+
+- **Synthetic**: only the quick ranges.
+- **Detailed**: the quick ranges, a separator, the **From** and **To** date fields and a calendar to choose the range.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',flexDirection:'column',gap:'20px',alignItems:'flex-start'}}><div className="flt-panel"><div className="flt-panel__body"><div className="flt-quick"><span className="nm-button nm-button--secondary nm-button--sm is-selected"><Ic n="check" s={16} />Yesterday</span><span className="nm-button nm-button--secondary nm-button--sm">Last week</span><span className="nm-button nm-button--secondary nm-button--sm">Last month</span><span className="nm-button nm-button--secondary nm-button--sm">Last 6 months</span><span className="nm-button nm-button--secondary nm-button--sm">Last 12 months</span><span className="nm-button nm-button--secondary nm-button--sm">Current year</span><span className="nm-button nm-button--secondary nm-button--sm">Custom range</span></div></div><div className="flt-panel__footer"><span className="nm-button nm-button--ghost nm-button--primary nm-button--sm">Clear selection</span><span className="flt-panel__count">1 of 7</span></div></div></div></div>
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',flexDirection:'column',gap:'20px',alignItems:'flex-start'}}><div className="flt-panel"><div className="flt-panel__body"><div className="flt-quick"><span className="nm-button nm-button--secondary nm-button--sm">Yesterday</span><span className="nm-button nm-button--secondary nm-button--sm">Last week</span><span className="nm-button nm-button--secondary nm-button--sm">Last month</span><span className="nm-button nm-button--secondary nm-button--sm">Last 6 months</span><span className="nm-button nm-button--secondary nm-button--sm">Last 12 months</span><span className="nm-button nm-button--secondary nm-button--sm">Current year</span><span className="nm-button nm-button--secondary nm-button--sm is-selected"><Ic n="check" s={16} />Custom range</span></div><hr className="nm-dropdown__separator" /><div style={{display:'flex',gap:'16px',marginTop:'12px'}}><div className="nm-input nm-input--sm" style={{flex:1}}><label className="nm-input__label">From</label><div className="nm-input__container"><input className="nm-input__field" placeholder="dd/mm/yy" tabIndex={-1} /><span className="nm-input__icon-trailing"><Ic n="calendar" s={16} /></span></div></div><div className="nm-input nm-input--sm" style={{flex:1}}><label className="nm-input__label">To</label><div className="nm-input__container"><input className="nm-input__field" placeholder="dd/mm/yy" tabIndex={-1} /><span className="nm-input__icon-trailing"><Ic n="calendar" s={16} /></span></div></div></div><div className="flt-cal" style={{marginTop:'8px'}}><span className="is-dim">S</span><span className="is-dim">M</span><span className="is-dim">T</span><span className="is-dim">W</span><span className="is-dim">T</span><span className="is-dim">F</span><span className="is-dim">S</span><span>15</span><span>16</span><span className="is-day">17</span><span>18</span><span className="is-day">19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span></div></div><div className="flt-panel__footer"><span className="nm-button nm-button--ghost nm-button--primary nm-button--sm">Clear selection</span><span className="flt-panel__count">1 of 7</span></div></div></div></div>
+
+</section>
+
+<section className="block" id="behavior">
+
+## How the pattern works
+
+The pattern can start in two ways. In both, the **Add filter** button opens a dropdown with the filters that the user can still apply, and **Reset** is shown only when at least one filter is applied. Reset takes the pattern back to its initial state.
+
+### Starting without default filters
+
+<div className="flt-step"><p className="flt-step__text">To start without any filter, only the **Add filter** button is shown.</p><div className="hero-stage"><div style={{pointerEvents:'none'}}><div className="flt-row"><span className="nm-button nm-button--secondary nm-button--sm"><Ic n="sliders-horizontal" s={16} />Add filter</span></div></div></div></div>
+
+<div className="flt-step"><p className="flt-step__text">Clicking **Add filter** opens a dropdown with the filters that can be applied.</p><div className="hero-stage"><div style={{pointerEvents:'none'}}><div className="flt-col" style={{paddingBottom:'120px'}}><div className="flt-row"><span className="flt-anchor is-add"><span className="nm-button nm-button--secondary nm-button--sm is-pressed"><Ic n="sliders-horizontal" s={16} />Add filter</span><span className="flt-pop"><div className="nm-dropdown" role="listbox" style={{width:'200px'}}><div className="nm-dropdown__item" role="option"><span className="nm-dropdown__item-label">Status</span></div><div className="nm-dropdown__item" role="option"><span className="nm-dropdown__item-label">Date</span></div><div className="nm-dropdown__item" role="option"><span className="nm-dropdown__item-label">Owner</span></div></div></span></span></div></div></div></div></div>
+
+<div className="flt-step"><p className="flt-step__text">Clicking the filter to apply adds it **at the end** of the list, in about the position of the Add filter button, which slides to the right. The filter opens its own dropdown.</p><div className="hero-stage"><div style={{pointerEvents:'none'}}><div className="flt-col" style={{paddingBottom:'84px'}}><div className="flt-row"><span className="flt-anchor"><span className="flt is-open is-solo">Filter name<Ic n="chevron-up" s={16} /></span><span className="flt-pop"><div className="nm-dropdown" role="listbox" style={{width:'200px'}}><div className="nm-dropdown__item is-selected" role="option" aria-selected="true"><span className="nm-dropdown__item-label">Sub-item</span></div><div className="nm-dropdown__item" role="option"><span className="nm-dropdown__item-label">Other item</span></div></div></span></span><span className="nm-button nm-button--secondary nm-button--sm"><Ic n="sliders-horizontal" s={16} />Add filter</span></div></div></div></div></div>
+
+<div className="flt-step"><p className="flt-step__text">Clicking outside without choosing a value leaves the filter as a not applied filter. There is no Reset, because no filter is applied.</p><div className="hero-stage"><div style={{pointerEvents:'none'}}><div className="flt-row"><span className="flt is-solo">Filter name<Ic n="chevron-down" s={16} /></span><span className="nm-button nm-button--secondary nm-button--sm"><Ic n="sliders-horizontal" s={16} />Add filter</span></div></div></div></div>
+
+<div className="flt-step"><p className="flt-step__text">After the choice, the filter changes its appearance and the **Reset** button appears.</p><div className="hero-stage"><div style={{pointerEvents:'none'}}><div className="flt-row"><span className="flt is-applied is-solo">Filter name<span className="flt__value"><span className="nm-tag nm-tag--primary"><span className="nm-tag__label">Tag</span></span><span className="nm-badge nm-badge--primary">+1</span></span><Ic n="chevron-down" s={16} /></span><span className="nm-button nm-button--secondary nm-button--sm"><Ic n="sliders-horizontal" s={16} />Add filter</span><span className="nm-button nm-button--ghost nm-button--primary nm-button--sm">Reset</span></div></div></div></div>
+
+**Reset** returns the pattern to its initial state, with only the Add filter button.
+
+### Starting with default filters
+
+<div className="flt-step"><p className="flt-step__text">The **Add filter** button follows the default filters.</p><div className="hero-stage"><div style={{pointerEvents:'none'}}><div className="flt-row"><span className="flt is-first">Filter name<Ic n="chevron-down" s={16} /></span><span className="flt">Filter name<Ic n="chevron-down" s={16} /></span><span className="flt is-last">Filter name<Ic n="chevron-down" s={16} /></span><span className="nm-button nm-button--secondary nm-button--sm"><Ic n="sliders-horizontal" s={16} />Add filter</span></div></div></div></div>
+
+<div className="flt-step"><p className="flt-step__text">Clicking a default filter opens the dropdown of that filter.</p><div className="hero-stage"><div style={{pointerEvents:'none'}}><div className="flt-col" style={{paddingBottom:'84px'}}><div className="flt-row"><span className="flt-anchor"><span className="flt is-open is-first">Filter name<Ic n="chevron-up" s={16} /></span><span className="flt-pop"><div className="nm-dropdown" role="listbox" style={{width:'200px'}}><div className="nm-dropdown__item is-selected" role="option" aria-selected="true"><span className="nm-dropdown__item-label">Sub-item</span></div><div className="nm-dropdown__item" role="option"><span className="nm-dropdown__item-label">Other item</span></div></div></span></span><span className="flt">Filter name<Ic n="chevron-down" s={16} /></span><span className="flt is-last">Filter name<Ic n="chevron-down" s={16} /></span><span className="nm-button nm-button--secondary nm-button--sm"><Ic n="sliders-horizontal" s={16} />Add filter</span></div></div></div></div></div>
+
+<div className="flt-step"><p className="flt-step__text">After the choice, the filter changes its appearance and the **Reset** button appears.</p><div className="hero-stage"><div style={{pointerEvents:'none'}}><div className="flt-row"><span className="flt is-applied is-first">Filter name<span className="flt__value"><span className="nm-tag nm-tag--primary"><span className="nm-tag__label">Tag</span></span><span className="nm-badge nm-badge--primary">+1</span></span><Ic n="chevron-down" s={16} /></span><span className="flt">Filter name<Ic n="chevron-down" s={16} /></span><span className="flt is-last">Filter name<Ic n="chevron-down" s={16} /></span><span className="nm-button nm-button--secondary nm-button--sm"><Ic n="sliders-horizontal" s={16} />Add filter</span><span className="nm-button nm-button--ghost nm-button--primary nm-button--sm">Reset</span></div></div></div></div>
+
+<div className="flt-step"><p className="flt-step__text">Clicking **Add filter** again opens the dropdown with the filters that can still be applied.</p><div className="hero-stage"><div style={{pointerEvents:'none'}}><div className="flt-col" style={{paddingBottom:'120px'}}><div className="flt-row"><span className="flt is-applied is-first">Filter name<span className="flt__value"><span className="nm-tag nm-tag--primary"><span className="nm-tag__label">Tag</span></span><span className="nm-badge nm-badge--primary">+1</span></span><Ic n="chevron-down" s={16} /></span><span className="flt">Filter name<Ic n="chevron-down" s={16} /></span><span className="flt is-last">Filter name<Ic n="chevron-down" s={16} /></span><span className="flt-anchor is-add"><span className="nm-button nm-button--secondary nm-button--sm is-pressed"><Ic n="sliders-horizontal" s={16} />Add filter</span><span className="flt-pop"><div className="nm-dropdown" role="listbox" style={{width:'200px'}}><div className="nm-dropdown__item" role="option"><span className="nm-dropdown__item-label">Status</span></div><div className="nm-dropdown__item" role="option"><span className="nm-dropdown__item-label">Date</span></div><div className="nm-dropdown__item" role="option"><span className="nm-dropdown__item-label">Owner</span></div></div></span></span><span className="nm-button nm-button--ghost nm-button--primary nm-button--sm">Reset</span></div></div></div></div></div>
+
+<div className="flt-step"><p className="flt-step__text">The chosen filter is added as the last one, in about the position of Add filter, and opens its dropdown.</p><div className="hero-stage"><div style={{pointerEvents:'none'}}><div className="flt-col" style={{paddingBottom:'84px'}}><div className="flt-row"><span className="flt is-applied is-first">Filter name<span className="flt__value"><span className="nm-tag nm-tag--primary"><span className="nm-tag__label">Tag</span></span><span className="nm-badge nm-badge--primary">+1</span></span><Ic n="chevron-down" s={16} /></span><span className="flt">Filter name<Ic n="chevron-down" s={16} /></span><span className="flt">Filter name<Ic n="chevron-down" s={16} /></span><span className="flt-anchor"><span className="flt is-open is-last">Filter name<Ic n="chevron-up" s={16} /></span><span className="flt-pop"><div className="nm-dropdown" role="listbox" style={{width:'200px'}}><div className="nm-dropdown__item is-selected" role="option" aria-selected="true"><span className="nm-dropdown__item-label">Sub-item</span></div><div className="nm-dropdown__item" role="option"><span className="nm-dropdown__item-label">Other item</span></div></div></span></span><span className="nm-button nm-button--secondary nm-button--sm"><Ic n="sliders-horizontal" s={16} />Add filter</span><span className="nm-button nm-button--ghost nm-button--primary nm-button--sm">Reset</span></div></div></div></div></div>
+
+**Reset** returns the pattern to its initial state, with only the default filters and the Add filter button.
+
+</section>
+
+<section className="block" id="dark">
+
+## Light & dark theme
+
+The filters use the secondary button, tag and badge tokens, so they switch with the theme.
+
+<div className="theme-pair">
+<div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',flexDirection:'column',alignItems:'flex-start'}}><div className="flt-row"><span className="flt is-applied is-first">Filter name<span className="flt__value"><span className="nm-tag nm-tag--primary"><span className="nm-tag__label">Tag</span></span><span className="nm-badge nm-badge--primary">+1</span></span><Ic n="chevron-down" s={16} /></span><span className="flt">Filter name<Ic n="chevron-down" s={16} /></span><span className="flt is-open is-last">Filter name<Ic n="chevron-up" s={16} /></span><span className="nm-button nm-button--secondary nm-button--sm"><Ic n="sliders-horizontal" s={16} />Add filter</span><span className="nm-button nm-button--ghost nm-button--primary nm-button--sm">Reset</span></div></div></div>
+<div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',flexDirection:'column',alignItems:'flex-start'}}><div className="flt-row"><span className="flt is-applied is-first">Filter name<span className="flt__value"><span className="nm-tag nm-tag--primary"><span className="nm-tag__label">Tag</span></span><span className="nm-badge nm-badge--primary">+1</span></span><Ic n="chevron-down" s={16} /></span><span className="flt">Filter name<Ic n="chevron-down" s={16} /></span><span className="flt is-open is-last">Filter name<Ic n="chevron-up" s={16} /></span><span className="nm-button nm-button--secondary nm-button--sm"><Ic n="sliders-horizontal" s={16} />Add filter</span><span className="nm-button nm-button--ghost nm-button--primary nm-button--sm">Reset</span></div></div></div>
+</div>
+
+</section>
+
+<section className="block" id="dodont">
+
+## Do & don't
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{pointerEvents:'none'}}><div className="flt-row"><span className="flt is-applied is-first">Filter name<span className="flt__value"><span className="nm-tag nm-tag--primary"><span className="nm-tag__label">Tag</span></span><span className="nm-badge nm-badge--primary">+1</span></span><Ic n="chevron-down" s={16} /></span><span className="flt is-last">Filter name<Ic n="chevron-down" s={16} /></span><span className="nm-button nm-button--secondary nm-button--sm"><Ic n="sliders-horizontal" s={16} />Add filter</span><span className="nm-button nm-button--ghost nm-button--primary nm-button--sm">Reset</span></div></div><div className="desc">Put Add filter after the filters, and Reset last.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{pointerEvents:'none'}}><div className="flt-row"><span className="nm-button nm-button--secondary nm-button--sm"><Ic n="sliders-horizontal" s={16} />Add filter</span><span className="flt is-applied is-first">Filter name<span className="flt__value"><span className="nm-tag nm-tag--primary"><span className="nm-tag__label">Tag</span></span><span className="nm-badge nm-badge--primary">+1</span></span><Ic n="chevron-down" s={16} /></span><span className="flt is-last">Filter name<Ic n="chevron-down" s={16} /></span><span className="nm-button nm-button--ghost nm-button--primary nm-button--sm">Reset</span></div></div><div className="desc">Don't put Add filter before the filters.</div></div>
+</div>
+
+</section>
+
+<section className="block" id="accessibility">
+
+## Accessibility
+
+These roles come from the standard patterns for a button that opens a list. They are not drawn in Figma.
+
+- The filters are in a `role="group"` with an `aria-label` such as "Filters". Each filter is a real `<button>` with `aria-haspopup="listbox"`, `aria-expanded` (`"true"` when its dropdown is open) and `aria-controls` with the id of the dropdown. The Add filter button has `aria-haspopup="listbox"` and `aria-expanded` too.
+- The dropdown is a `role="listbox"` with `role="option"` items and `aria-selected` (with `aria-multiselectable="true"` for multiple choices). See the [Dropdown](/docs/v2/components/actions/dropdown) page for the keyboard.
+- The chosen value is part of the name of the button, so the screen reader reads "Filter name, Tag". The Badge "+1" needs a text that says what it counts, such as "and 1 more".
+- The icons (chevron, Add filter icon) are `aria-hidden="true"`.
+- When the user adds a filter, move the focus to its dropdown. When a dropdown closes, return the focus to its filter. After Reset, move the focus to the Add filter button.
+- The change of the list after a choice is announced in an `aria-live="polite"` region, for example "12 results". The count in the footer of a custom dropdown ("2 of 5") can be read with `aria-live="polite"` as well.
+- Keyboard: Tab and Shift+Tab move between the filters and the buttons. Enter or Space open the dropdown. Escape closes it.
+- A filter never uses a disabled state.
+
+</section>
+
+<section className="block" id="tokens">
+
+## Token reference
+
+<table className="tokens-table">
+<thead><tr><th>Token</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td className="tok">--nm-button-secondary-default-bg</td><td>Filter fill, default</td></tr>
+<tr><td className="tok">--nm-button-secondary-hover-bg</td><td>Filter fill, hover</td></tr>
+<tr><td className="tok">--nm-button-secondary-active-bg</td><td>Filter fill, active and applied</td></tr>
+<tr><td className="tok">--nm-button-secondary-default-border</td><td>Filter border</td></tr>
+<tr><td className="tok">--nm-button-secondary-fg</td><td>Name and chevron</td></tr>
+<tr><td className="tok">--nm-dropdown-*</td><td>Filter dropdown</td></tr>
+</tbody>
+</table>
+
+</section>
+
+<section className="block" id="code-usage">
+
+## Implementation
+
+Filters are not available as ready-made classes in `namirial-theme.css` yet: compose them from the secondary Button tokens, a [Tag](/docs/v2/components/data-display/tag), a [Badge](/docs/v2/components/data-display/badge) and a [Dropdown](/docs/v2/components/actions/dropdown).
+
+```html
+<link rel="stylesheet" href="namirial-theme.css">
+
+<div role="group" aria-label="Filters">
+  <button type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="filter-status">
+    Status
+  </button>
+  <button type="button" class="nm-button nm-button--secondary nm-button--sm" aria-haspopup="listbox" aria-expanded="false">Add filter</button>
+  <!-- only when at least one filter is applied -->
+  <button type="button" class="nm-button nm-button--ghost nm-button--primary nm-button--sm">Reset</button>
+</div>
+```
+
+</section>

@@ -1,16 +1,284 @@
 ---
 title: Table
-description: Under development
+description: Show structured records in rows and columns, with sorting, selection, row actions and pagination.
 ---
 
-<Callout type="info">
-  Documentation for this component is currently under development. Please refer to Figma for the time being.
-</Callout>
+import { Ic } from '@/components/nm/icon';
+import { IndeterminateCheckbox } from '@/components/nm/indeterminate-checkbox';
 
-<iframe
-  style={{ border: "1px solid rgba(0, 0, 0, 0.1)" }}
-  width="100%"
-  height="500"
-  src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2F6TgR5olezPffDl3hSnApRR%2FNamirial-Design-Guidelines%3Fnode-id%3D18569-11927%26t%3DA4iJ2DseFw8ujuVP-1"
-  allowFullScreen
-/>
+<p className="eyebrow">Components · Data display</p>
+
+<p className="lede">A table shows <strong>structured records</strong> in rows and columns, so the user can scan, compare, sort and act on them. Each row is one record, each column one attribute.</p>
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%'}}><div className="tbl-wrap"><table className="tbl"><caption className="sr-only">Envelopes</caption><thead><tr><th scope="col"><span className="tbl__sort">Name<button type="button" className="tbl__sort-btn" tabIndex={-1} aria-label="Sort by name"><Ic n="chevrons-up-down" s={16} /></button></span></th><th scope="col">Status</th><th scope="col"><span className="tbl__sort">Date<button type="button" className="tbl__sort-btn is-active" tabIndex={-1} aria-label="Sort by date"><Ic n="chevron-down" s={16} /></button></span></th><th scope="col">Tag</th><th scope="col" className="tbl__actions"><span className="tbl__sort">Actions <button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Actions menu"><Ic n="more-vertical" s={16} /></button></span></th></tr></thead><tbody><tr><td><span className="tbl__main">NDA Rossi</span><span className="tbl__sec">Sent by Anna</span></td><td><span className="tbl__status tbl__status--positive"><Ic n="check-circle" s={16} />Completed</span></td><td>12 Mar 2026</td><td><span className="nm-tag nm-tag--info"><span className="nm-tag__label">Legal</span></span></td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr><tr><td><span className="tbl__main">Contract Verdi</span><span className="tbl__sec">Sent by Marco</span></td><td><span className="tbl__status tbl__status--accent"><Ic n="clock" s={16} />Waiting</span></td><td>10 Mar 2026</td><td><span className="nm-tag nm-tag--accent"><span className="nm-tag__label">Sales</span></span></td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr><tr><td><span className="tbl__main">Offer Bianchi</span><span className="tbl__sec">Sent by Anna</span></td><td><span className="tbl__status tbl__status--warning"><Ic n="alert-triangle" s={16} />Expiring</span></td><td>08 Mar 2026</td><td>-</td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr><tr><td><span className="tbl__main">Renewal Neri</span><span className="tbl__sec">Sent by Luca</span></td><td><span className="tbl__status tbl__status--negative"><Ic n="x-circle" s={16} />Declined</span></td><td>02 Mar 2026</td><td><span className="nm-tag nm-tag--secondary"><span className="nm-tag__label">HR</span></span></td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr></tbody></table></div></div></div>
+
+<section className="block" id="overview">
+
+## Overview
+
+### When to use
+
+- To show many records with the same attributes, such as envelopes, documents or users.
+- When the user needs to compare values across rows, sort by a column, select several rows, or act on a single row.
+
+### When not to use
+
+- For a short list of items with one main text and no comparison: use the [List](/docs/v2/components/data-display/list).
+- For hierarchical data: use the [Tree view](/docs/v2/components/data-display/tree-view).
+- For layout: a table is for data, never for positioning content.
+
+</section>
+
+<section className="block" id="anatomy">
+
+## Anatomy
+
+The table is a container with **rounded outer corners** (`--radius-xl`, 24px) and a `1px` border. Inside, a **header** row and the **rows** have square corners. Header and rows are `56px` high, and each row has a line below it. Cells have `16px` horizontal padding (`--spacing-md`).
+
+The **header** has its own fill and a `16px` SemiBold label. In a cell, the **main text** is `14px` SemiBold and the **secondary text** is `12px` Regular.
+
+| Part | Fill | Border |
+|------|------|--------|
+| Container | none | `1px`, table border color |
+| Header | table header color | none |
+| Row | `--theme-background` | `1px` line below, table border color |
+
+Light: header surface-200, subtitle row surface-100, border surface-300. Dark: header surface-800, subtitle row surface-800, border surface-700.
+
+</section>
+
+<section className="block" id="cells">
+
+## Cells
+
+A table is built by choosing the size and number of columns, writing the headers and filling the rows. There are six kinds of cell.
+
+| Cell | Content |
+|------|---------|
+| Normal | Optional main text, secondary text, tag and status icon |
+| Header | Label, with optional sorting |
+| Actions header | The label "Actions" with the vertical three-dot menu |
+| Actions | One of four variants: icon only, a single button, a button with the vertical three-dot menu, the menu only |
+| Subtitle row | Optional row, `32px` high, `12px` SemiBold, to group the rows below it under a title |
+| Checkbox | A `56px` column for multiple selection |
+
+Content rules:
+
+- An empty cell shows `-`.
+- A tag can be alone or next to the text.
+- A status is an icon plus a text, never color alone. Positive, warning and negative take the semantic theme colors, and "Waiting" takes the accent (`--callout-accent-additional`).
+- The text can contain links, such as "+4 more".
+- Buttons in the rows are secondary [Buttons](/docs/v2/components/actions/button) at size sm (32px).
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%'}}><div className="tbl-wrap"><table className="tbl"><caption className="sr-only">Envelopes</caption><thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Date</th><th scope="col">Tag</th><th scope="col" className="tbl__actions"><span className="tbl__sort">Actions <button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Actions menu"><Ic n="more-vertical" s={16} /></button></span></th></tr></thead><tbody><tr className="tbl__sub"><td colSpan={5}>Today</td></tr><tr><td><span className="tbl__main">NDA Rossi</span><span className="tbl__sec">Sent by Anna</span></td><td><span className="tbl__status tbl__status--positive"><Ic n="check-circle" s={16} />Completed</span></td><td>12 Mar 2026</td><td><span className="nm-tag nm-tag--info"><span className="nm-tag__label">Legal</span></span></td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr><tr><td><span className="tbl__main">Contract Verdi</span><span className="tbl__sec">Sent by Marco</span></td><td><span className="tbl__status tbl__status--accent"><Ic n="clock" s={16} />Waiting</span></td><td>10 Mar 2026</td><td><span className="nm-tag nm-tag--accent"><span className="nm-tag__label">Sales</span></span></td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr><tr className="tbl__sub"><td colSpan={5}>Earlier</td></tr><tr><td><span className="tbl__main">Offer Bianchi</span><span className="tbl__sec">Sent by Anna</span></td><td><span className="tbl__status tbl__status--warning"><Ic n="alert-triangle" s={16} />Expiring</span></td><td>08 Mar 2026</td><td>-</td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr><tr><td><span className="tbl__main">Renewal Neri</span><span className="tbl__sec">Sent by Luca</span></td><td><span className="tbl__status tbl__status--negative"><Ic n="x-circle" s={16} />Declined</span></td><td>02 Mar 2026</td><td><span className="nm-tag nm-tag--secondary"><span className="nm-tag__label">HR</span></span></td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr></tbody></table></div></div></div>
+
+</section>
+
+<section className="block" id="rows">
+
+## Row states
+
+| State | Fill | Notes |
+|-------|------|-------|
+| Default | `--theme-background` | |
+| Hover | table row hover color (surface-200 light, surface-800 dark) | A `4×4` indicator at the left, centered in height, about `6px` from the edge |
+| Locked | table locked color (surface-100 light, surface-900 dark) | A lock replaces the actions. A [Tooltip](/docs/v2/components/messaging/tooltip) on the lock says why the row is locked |
+
+Use the hover only for rows that lead to a detail page. In dark mode the locked fill is the same as a normal row, so the row is recognized by the lock only.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%'}}><div className="tbl-wrap"><table className="tbl"><caption className="sr-only">Envelopes</caption><thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Date</th><th scope="col">Tag</th><th scope="col" className="tbl__actions"><span className="tbl__sort">Actions <button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Actions menu"><Ic n="more-vertical" s={16} /></button></span></th></tr></thead><tbody><tr><td><span className="tbl__main">NDA Rossi</span><span className="tbl__sec">Sent by Anna</span></td><td><span className="tbl__status tbl__status--positive"><Ic n="check-circle" s={16} />Completed</span></td><td>12 Mar 2026</td><td><span className="nm-tag nm-tag--info"><span className="nm-tag__label">Legal</span></span></td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr><tr className="is-hover"><td><span className="tbl__main">Contract Verdi</span><span className="tbl__sec">Sent by Marco</span></td><td><span className="tbl__status tbl__status--accent"><Ic n="clock" s={16} />Waiting</span></td><td>10 Mar 2026</td><td><span className="nm-tag nm-tag--accent"><span className="nm-tag__label">Sales</span></span></td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr><tr><td><span className="tbl__main">Offer Bianchi</span><span className="tbl__sec">Sent by Anna</span></td><td><span className="tbl__status tbl__status--warning"><Ic n="alert-triangle" s={16} />Expiring</span></td><td>08 Mar 2026</td><td>-</td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr><tr className="is-locked"><td><span className="tbl__main">Renewal Neri</span><span className="tbl__sec">Sent by Luca</span></td><td><span className="tbl__status tbl__status--negative"><Ic n="x-circle" s={16} />Declined</span></td><td>02 Mar 2026</td><td><span className="nm-tag nm-tag--secondary"><span className="nm-tag__label">HR</span></span></td><td className="tbl__actions"><Ic n="lock" s={16} /></td></tr></tbody></table></div></div></div>
+
+The second row is hovered and the last one is locked.
+
+</section>
+
+<section className="block" id="sorting">
+
+## Sorting
+
+A sortable column has a sort button in its header, next to the label. It has three states: **unsorted**, **ascending** and **descending**. The button has no background in any state. Clicking the button, or pressing Enter when it has focus, moves to the next state.
+
+- Only one column is sorted at a time. Sorting another column makes it the active one and the others go back to unsorted.
+- A [Tooltip](/docs/v2/components/messaging/tooltip) above the button names the current state: "Unsorted", "Sorted ascending order", "Sorted oldest" and similar.
+- The default order is by date, newest first.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%'}}><div style={{padding:'56px 0 96px'}}><div className="tbl-wrap tbl-wrap--open"><table className="tbl"><caption className="sr-only">Envelopes</caption><thead><tr><th scope="col"><span className="tbl__sort">Envelope<span className="tbl__anchor"><button type="button" className="tbl__sort-btn" tabIndex={-1} aria-label="Sort by envelope"><Ic n="chevrons-up-down" s={16} /></button></span></span></th><th scope="col"><span className="tbl__sort">Last update<span className="tbl__anchor"><button type="button" className="tbl__sort-btn" tabIndex={-1} aria-label="Sort by last update"><Ic n="chevron-up" s={16} /></button><span className="nm-tooltip nm-tooltip--top tbl__tip" role="tooltip"><span className="nm-tooltip__text">Sorted oldest</span></span></span></span></th><th scope="col" className="tbl__actions"><span className="tbl__sort">Actions <span className="tbl__anchor"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm is-pressed" tabIndex={-1} aria-label="Actions menu" aria-expanded="true"><Ic n="more-vertical" s={16} /></button><div className="nm-dropdown tbl__menu" role="menu"><div className="nm-dropdown__item is-selected" role="menuitem"><span className="nm-dropdown__item-label">Sort A-Z</span></div><div className="nm-dropdown__item" role="menuitem"><span className="nm-dropdown__item-label">Refresh list…</span></div></div></span></span></th></tr></thead></table></div></div></div></div>
+
+### Sorting options
+
+The icon depends on the type of column: **letters** for text, **digits** for numbers, and **chevrons** for dates (chevron down is newest first, chevron up is oldest first). Text and number columns can also use the chevrons instead of letters and digits (chevron down for ascending, chevron up for descending). Unsorted always shows the up and down chevrons. The tooltip names the state.
+
+<h4>Text</h4><table className="tokens-table"><thead><tr><th>State</th><th>Icon</th><th>Tooltip</th></tr></thead><tbody><tr><td>Unsorted</td><td><span className="tbl__sort"><span className="tbl__sort-btn"><Ic n="chevrons-up-down" s={16} /></span></span></td><td>Unsorted</td></tr><tr><td>Ascending</td><td><span className="tbl__sort"><span className="tbl__sort-btn"><Ic n="arrow-down-a-z" s={16} /></span></span></td><td>Sorted envelope name (A-Z)</td></tr><tr><td>Descending</td><td><span className="tbl__sort"><span className="tbl__sort-btn"><Ic n="arrow-up-z-a" s={16} /></span></span></td><td>Sorted envelope name (Z-A)</td></tr><tr><td>Ascending, chevron</td><td><span className="tbl__sort"><span className="tbl__sort-btn"><Ic n="chevron-down" s={16} /></span></span></td><td>Sorted envelope name (A-Z)</td></tr><tr><td>Descending, chevron</td><td><span className="tbl__sort"><span className="tbl__sort-btn"><Ic n="chevron-up" s={16} /></span></span></td><td>Sorted envelope name (Z-A)</td></tr></tbody></table><h4>Number</h4><table className="tokens-table"><thead><tr><th>State</th><th>Icon</th><th>Tooltip</th></tr></thead><tbody><tr><td>Unsorted</td><td><span className="tbl__sort"><span className="tbl__sort-btn"><Ic n="chevrons-up-down" s={16} /></span></span></td><td>Unsorted</td></tr><tr><td>Ascending</td><td><span className="tbl__sort"><span className="tbl__sort-btn"><Ic n="arrow-down-0-1" s={16} /></span></span></td><td>Sorted ascending order</td></tr><tr><td>Descending</td><td><span className="tbl__sort"><span className="tbl__sort-btn"><Ic n="arrow-up-1-0" s={16} /></span></span></td><td>Sorted descending order</td></tr><tr><td>Ascending, chevron</td><td><span className="tbl__sort"><span className="tbl__sort-btn"><Ic n="chevron-down" s={16} /></span></span></td><td>Sorted ascending order</td></tr><tr><td>Descending, chevron</td><td><span className="tbl__sort"><span className="tbl__sort-btn"><Ic n="chevron-up" s={16} /></span></span></td><td>Sorted descending order</td></tr></tbody></table><h4>Date</h4><table className="tokens-table"><thead><tr><th>State</th><th>Icon</th><th>Tooltip</th></tr></thead><tbody><tr><td>Unsorted</td><td><span className="tbl__sort"><span className="tbl__sort-btn"><Ic n="chevrons-up-down" s={16} /></span></span></td><td>Unsorted</td></tr><tr><td>Newest first</td><td><span className="tbl__sort"><span className="tbl__sort-btn"><Ic n="chevron-down" s={16} /></span></span></td><td>Sorted newest</td></tr><tr><td>Oldest first</td><td><span className="tbl__sort"><span className="tbl__sort-btn"><Ic n="chevron-up" s={16} /></span></span></td><td>Sorted oldest</td></tr></tbody></table>
+
+The **Actions** header has a vertical three-dot menu that opens a [Dropdown](/docs/v2/components/actions/dropdown) below it, with the table-level actions, such as sorting by text or refreshing the list.
+
+</section>
+
+<section className="block" id="selection">
+
+## Multiple selection
+
+Add a checkbox column. Each row has a [checkbox](/docs/v2/components/form/checkbox) and the header has one that is **mixed** when only some rows are selected. Selected rows keep the same fill: they are recognized by the checkbox.
+
+When at least one row is selected, a `64px` bar appears at the top of the **same container**, above the header. It has a ghost [Button](/docs/v2/components/actions/button) with a close icon and the text "2 envelopes selected" (SemiBold 14px), and the bulk actions in a [Button Group](/docs/v2/components/actions/button-group) of text-only secondary buttons. The checked checkboxes use the checked color.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%'}}><div className="tbl-wrap"><div className="tbl-bar"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--sm" tabIndex={-1}><Ic n="x" s={16} />2 envelopes selected</button><div className="nm-button-group" role="group" aria-label="Bulk actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Action 1</button><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Action 2</button><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Action 3</button></div></div><table className="tbl tbl--sel"><caption className="sr-only">Envelopes</caption><thead><tr><th scope="col" className="tbl__check"><IndeterminateCheckbox className="nm-checkbox nm-checkbox--sm" /></th><th scope="col"><span className="tbl__sort">Name<button type="button" className="tbl__sort-btn" tabIndex={-1} aria-label="Sort by name"><Ic n="chevrons-up-down" s={16} /></button></span></th><th scope="col">Status</th><th scope="col">Date</th><th scope="col">Tag</th><th scope="col" className="tbl__actions"><span className="tbl__sort">Actions <button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Actions menu"><Ic n="more-vertical" s={16} /></button></span></th></tr></thead><tbody><tr><td className="tbl__check"><input type="checkbox" className="nm-checkbox nm-checkbox--sm" aria-label="Select row" tabIndex={-1} /></td><td><span className="tbl__main">NDA Rossi</span><span className="tbl__sec">Sent by Anna</span></td><td><span className="tbl__status tbl__status--positive"><Ic n="check-circle" s={16} />Completed</span></td><td>12 Mar 2026</td><td><span className="nm-tag nm-tag--info"><span className="nm-tag__label">Legal</span></span></td><td className="tbl__actions"><span className="tbl__cell"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}><Ic n="square-pen" />Edit</button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Row actions"><Ic n="more-vertical" s={16} /></button></span></td></tr><tr><td className="tbl__check"><input type="checkbox" className="nm-checkbox nm-checkbox--sm" aria-label="Select row" tabIndex={-1} /></td><td><span className="tbl__main">Contract Verdi</span><span className="tbl__sec">Sent by Marco</span></td><td><span className="tbl__status tbl__status--accent"><Ic n="clock" s={16} />Waiting</span></td><td>10 Mar 2026</td><td><span className="nm-tag nm-tag--accent"><span className="nm-tag__label">Sales</span></span></td><td className="tbl__actions"><span className="tbl__cell"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}><Ic n="square-pen" />Edit</button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Row actions"><Ic n="more-vertical" s={16} /></button></span></td></tr><tr><td className="tbl__check"><input type="checkbox" className="nm-checkbox nm-checkbox--sm" aria-label="Select row" tabIndex={-1} defaultChecked /></td><td><span className="tbl__main">Offer Bianchi</span><span className="tbl__sec">Sent by Anna</span></td><td><span className="tbl__status tbl__status--warning"><Ic n="alert-triangle" s={16} />Expiring</span></td><td>08 Mar 2026</td><td>-</td><td className="tbl__actions"><span className="tbl__cell"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}><Ic n="square-pen" />Edit</button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Row actions"><Ic n="more-vertical" s={16} /></button></span></td></tr><tr><td className="tbl__check"><input type="checkbox" className="nm-checkbox nm-checkbox--sm" aria-label="Select row" tabIndex={-1} defaultChecked /></td><td><span className="tbl__main">Renewal Neri</span><span className="tbl__sec">Sent by Luca</span></td><td><span className="tbl__status tbl__status--negative"><Ic n="x-circle" s={16} />Declined</span></td><td>02 Mar 2026</td><td><span className="nm-tag nm-tag--secondary"><span className="nm-tag__label">HR</span></span></td><td className="tbl__actions"><span className="tbl__cell"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}><Ic n="square-pen" />Edit</button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Row actions"><Ic n="more-vertical" s={16} /></button></span></td></tr></tbody></table></div></div></div>
+
+</section>
+
+<section className="block" id="empty">
+
+## Empty states
+
+The header stays. Below it, a centered illustration with a message.
+
+- **No data**: "No items here yet!".
+- **No search results**: a short message and a hint on what to change.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%'}}><div className="tbl-wrap"><table className="tbl"><caption className="sr-only">Envelopes</caption><thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Date</th><th scope="col">Tag</th><th scope="col" className="tbl__actions"><span className="tbl__sort">Actions <button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Actions menu"><Ic n="more-vertical" s={16} /></button></span></th></tr></thead></table><div className="tbl-empty"><div className="tbl-empty__art" aria-hidden="true">illustration</div><strong>No items here yet!</strong></div></div></div></div>
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%'}}><div className="tbl-wrap"><table className="tbl"><caption className="sr-only">Envelopes</caption><thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Date</th><th scope="col">Tag</th><th scope="col" className="tbl__actions"><span className="tbl__sort">Actions <button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Actions menu"><Ic n="more-vertical" s={16} /></button></span></th></tr></thead></table><div className="tbl-empty"><div className="tbl-empty__art" aria-hidden="true">illustration</div><strong>No search results</strong><span>Try different keywords or remove some filters.</span></div></div></div></div>
+
+</section>
+
+<section className="block" id="scroll">
+
+## Fixed column
+
+When the table is wider than its container it scrolls horizontally. The **first column stays fixed** and the others scroll. The sort buttons and the actions column work the same way.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%'}}><div className="tbl-wrap tbl-scroll"><table className="tbl"><caption className="sr-only">Envelopes</caption><thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Date</th><th scope="col">Tag</th><th scope="col">Owner</th><th scope="col">Department</th><th scope="col">Region</th><th scope="col" className="tbl__actions"><span className="tbl__sort">Actions <button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Actions menu"><Ic n="more-vertical" s={16} /></button></span></th></tr></thead><tbody><tr><td><span className="tbl__main">NDA Rossi</span><span className="tbl__sec">Sent by Anna</span></td><td><span className="tbl__status tbl__status--positive"><Ic n="check-circle" s={16} />Completed</span></td><td>12 Mar 2026</td><td><span className="nm-tag nm-tag--info"><span className="nm-tag__label">Legal</span></span></td><td>Anna Pallotti</td><td>Legal operations</td><td>Italy</td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr><tr><td><span className="tbl__main">Contract Verdi</span><span className="tbl__sec">Sent by Marco</span></td><td><span className="tbl__status tbl__status--accent"><Ic n="clock" s={16} />Waiting</span></td><td>10 Mar 2026</td><td><span className="nm-tag nm-tag--accent"><span className="nm-tag__label">Sales</span></span></td><td>Anna Pallotti</td><td>Legal operations</td><td>Italy</td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr><tr><td><span className="tbl__main">Offer Bianchi</span><span className="tbl__sec">Sent by Anna</span></td><td><span className="tbl__status tbl__status--warning"><Ic n="alert-triangle" s={16} />Expiring</span></td><td>08 Mar 2026</td><td>-</td><td>Anna Pallotti</td><td>Legal operations</td><td>Italy</td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr></tbody></table></div></div></div>
+
+</section>
+
+<section className="block" id="pagination">
+
+## Pagination
+
+Below the table, the **count** ("1-4 of 250 items") is on the left and the [Pager](/docs/v2/components/navigation/pager) on the right, with the previous and next arrows.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%'}}><div className="tbl-wrap"><table className="tbl"><caption className="sr-only">Envelopes</caption><thead><tr><th scope="col"><span className="tbl__sort">Name<button type="button" className="tbl__sort-btn" tabIndex={-1} aria-label="Sort by name"><Ic n="chevrons-up-down" s={16} /></button></span></th><th scope="col">Status</th><th scope="col"><span className="tbl__sort">Date<button type="button" className="tbl__sort-btn is-active" tabIndex={-1} aria-label="Sort by date"><Ic n="chevron-down" s={16} /></button></span></th><th scope="col">Tag</th><th scope="col" className="tbl__actions"><span className="tbl__sort">Actions <button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Actions menu"><Ic n="more-vertical" s={16} /></button></span></th></tr></thead><tbody><tr><td><span className="tbl__main">NDA Rossi</span><span className="tbl__sec">Sent by Anna</span></td><td><span className="tbl__status tbl__status--positive"><Ic n="check-circle" s={16} />Completed</span></td><td>12 Mar 2026</td><td><span className="nm-tag nm-tag--info"><span className="nm-tag__label">Legal</span></span></td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr><tr><td><span className="tbl__main">Contract Verdi</span><span className="tbl__sec">Sent by Marco</span></td><td><span className="tbl__status tbl__status--accent"><Ic n="clock" s={16} />Waiting</span></td><td>10 Mar 2026</td><td><span className="nm-tag nm-tag--accent"><span className="nm-tag__label">Sales</span></span></td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr><tr><td><span className="tbl__main">Offer Bianchi</span><span className="tbl__sec">Sent by Anna</span></td><td><span className="tbl__status tbl__status--warning"><Ic n="alert-triangle" s={16} />Expiring</span></td><td>08 Mar 2026</td><td>-</td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr><tr><td><span className="tbl__main">Renewal Neri</span><span className="tbl__sec">Sent by Luca</span></td><td><span className="tbl__status tbl__status--negative"><Ic n="x-circle" s={16} />Declined</span></td><td>02 Mar 2026</td><td><span className="nm-tag nm-tag--secondary"><span className="nm-tag__label">HR</span></span></td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr></tbody></table></div><div className="tbl-foot"><span>1-4 of 250 items</span><div className="pager pager--sm"><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Previous page"><Ic n="chevron-left" s={16} /></button></div><div className="pager__pages"><button type="button" className="pager__page is-selected" tabIndex={-1}>1</button><button type="button" className="pager__page" tabIndex={-1}>2</button><button type="button" className="pager__page" tabIndex={-1}>3</button></div><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Next page"><Ic n="chevron-right" s={16} /></button></div></div></div></div></div>
+
+</section>
+
+<section className="block" id="dark">
+
+## Light & dark theme
+
+The table colors switch with the theme.
+
+<div className="theme-pair">
+<div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',flexDirection:'column',alignItems:'stretch'}}><div className="tbl-wrap"><table className="tbl tbl--compact"><caption className="sr-only">Envelopes</caption><thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Date</th><th scope="col">Tag</th><th scope="col" className="tbl__actions"><span className="tbl__sort">Actions <button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Actions menu"><Ic n="more-vertical" s={16} /></button></span></th></tr></thead><tbody><tr><td><span className="tbl__main">NDA Rossi</span><span className="tbl__sec">Sent by Anna</span></td><td><span className="tbl__status tbl__status--positive"><Ic n="check-circle" s={16} />Completed</span></td><td>12 Mar 2026</td><td><span className="nm-tag nm-tag--info"><span className="nm-tag__label">Legal</span></span></td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr><tr className="is-hover"><td><span className="tbl__main">Contract Verdi</span><span className="tbl__sec">Sent by Marco</span></td><td><span className="tbl__status tbl__status--accent"><Ic n="clock" s={16} />Waiting</span></td><td>10 Mar 2026</td><td><span className="nm-tag nm-tag--accent"><span className="nm-tag__label">Sales</span></span></td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr><tr><td><span className="tbl__main">Offer Bianchi</span><span className="tbl__sec">Sent by Anna</span></td><td><span className="tbl__status tbl__status--warning"><Ic n="alert-triangle" s={16} />Expiring</span></td><td>08 Mar 2026</td><td>-</td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr><tr className="is-locked"><td><span className="tbl__main">Renewal Neri</span><span className="tbl__sec">Sent by Luca</span></td><td><span className="tbl__status tbl__status--negative"><Ic n="x-circle" s={16} />Declined</span></td><td>02 Mar 2026</td><td><span className="nm-tag nm-tag--secondary"><span className="nm-tag__label">HR</span></span></td><td className="tbl__actions"><Ic n="lock" s={16} /></td></tr></tbody></table></div></div></div>
+<div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',flexDirection:'column',alignItems:'stretch'}}><div className="tbl-wrap"><table className="tbl tbl--compact"><caption className="sr-only">Envelopes</caption><thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Date</th><th scope="col">Tag</th><th scope="col" className="tbl__actions"><span className="tbl__sort">Actions <button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Actions menu"><Ic n="more-vertical" s={16} /></button></span></th></tr></thead><tbody><tr><td><span className="tbl__main">NDA Rossi</span><span className="tbl__sec">Sent by Anna</span></td><td><span className="tbl__status tbl__status--positive"><Ic n="check-circle" s={16} />Completed</span></td><td>12 Mar 2026</td><td><span className="nm-tag nm-tag--info"><span className="nm-tag__label">Legal</span></span></td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr><tr className="is-hover"><td><span className="tbl__main">Contract Verdi</span><span className="tbl__sec">Sent by Marco</span></td><td><span className="tbl__status tbl__status--accent"><Ic n="clock" s={16} />Waiting</span></td><td>10 Mar 2026</td><td><span className="nm-tag nm-tag--accent"><span className="nm-tag__label">Sales</span></span></td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr><tr><td><span className="tbl__main">Offer Bianchi</span><span className="tbl__sec">Sent by Anna</span></td><td><span className="tbl__status tbl__status--warning"><Ic n="alert-triangle" s={16} />Expiring</span></td><td>08 Mar 2026</td><td>-</td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr><tr className="is-locked"><td><span className="tbl__main">Renewal Neri</span><span className="tbl__sec">Sent by Luca</span></td><td><span className="tbl__status tbl__status--negative"><Ic n="x-circle" s={16} />Declined</span></td><td>02 Mar 2026</td><td><span className="nm-tag nm-tag--secondary"><span className="nm-tag__label">HR</span></span></td><td className="tbl__actions"><Ic n="lock" s={16} /></td></tr></tbody></table></div></div></div>
+</div>
+
+</section>
+
+<section className="block" id="dodont">
+
+## Do & don't
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{pointerEvents:'none'}}><div className="tbl-wrap"><table className="tbl tbl--compact"><caption className="sr-only">Envelopes</caption><thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Date</th><th scope="col">Tag</th><th scope="col" className="tbl__actions"><span className="tbl__sort">Actions <button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Actions menu"><Ic n="more-vertical" s={16} /></button></span></th></tr></thead><tbody><tr><td><span className="tbl__main">NDA Rossi</span><span className="tbl__sec">Sent by Anna</span></td><td><span className="tbl__status tbl__status--positive"><Ic n="check-circle" s={16} />Completed</span></td><td>12 Mar 2026</td><td><span className="nm-tag nm-tag--info"><span className="nm-tag__label">Legal</span></span></td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr><tr><td><span className="tbl__main">Contract Verdi</span><span className="tbl__sec">Sent by Marco</span></td><td><span className="tbl__status tbl__status--accent"><Ic n="clock" s={16} />Waiting</span></td><td>10 Mar 2026</td><td><span className="nm-tag nm-tag--accent"><span className="nm-tag__label">Sales</span></span></td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr></tbody></table></div></div><div className="desc">Keep one value per cell and use '-' for an empty one.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{pointerEvents:'none'}}><div className="tbl-wrap"><table className="tbl tbl--compact"><caption className="sr-only">Envelopes</caption><thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Date</th><th scope="col">Tag</th><th scope="col" className="tbl__actions"><span className="tbl__sort">Actions <button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Actions menu"><Ic n="more-vertical" s={16} /></button></span></th></tr></thead><tbody><tr className="is-hover"><td><span className="tbl__main">NDA Rossi</span><span className="tbl__sec">Sent by Anna</span></td><td><span className="tbl__status tbl__status--positive"><Ic n="check-circle" s={16} />Completed</span></td><td>12 Mar 2026</td><td><span className="nm-tag nm-tag--info"><span className="nm-tag__label">Legal</span></span></td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr><tr className="is-hover"><td><span className="tbl__main">Contract Verdi</span><span className="tbl__sec">Sent by Marco</span></td><td><span className="tbl__status tbl__status--accent"><Ic n="clock" s={16} />Waiting</span></td><td>10 Mar 2026</td><td><span className="nm-tag nm-tag--accent"><span className="nm-tag__label">Sales</span></span></td><td className="tbl__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></td></tr></tbody></table></div></div><div className="desc">Don't show the hover on more than one row, or on rows that lead nowhere.</div></div>
+</div>
+
+</section>
+
+<section className="block" id="accessibility">
+
+## Accessibility
+
+### Structure
+
+- Use a real `<table>`, not `div`s, with `<thead>`, `<tbody>` and `<th scope="col">` header cells: the screen reader announces the column of every cell.
+- Give the table a name with a `<caption>` (it can be visually hidden) or `aria-label`, so the user hears "Envelopes table" and not just "table".
+- If a column identifies the row (the envelope name), its cell can be `<th scope="row">`: every other cell is then read together with the row name.
+- A subtitle row is one `<th>` that spans all the columns (`colspan` equal to the number of columns). If each group is a `<tbody>`, give it `aria-labelledby` with the id of that cell, so the group has a name.
+
+### Sorting
+
+- The sorted column has `aria-sort="ascending"` or `"descending"` on its `<th>`. The other sortable columns have `"none"`. The screen reader says "sorted ascending" without the need to see the icon.
+- Inside the `<th>` there is a `<button>` with the column name: it is the element that Enter activates. The sort icons are `aria-hidden`, because `aria-sort` already says the state.
+
+### Icon-only buttons
+
+- The three-dot menu and the trash icon have no text, so they need an `aria-label`. For row actions the name includes the row, for example "Actions for NDA Rossi", otherwise every row would sound the same.
+
+### Selection
+
+- Every checkbox has a label ("Select NDA Rossi") and the one in the header is "Select all". When only some rows are selected the header checkbox has `aria-checked="mixed"`.
+- The text "2 envelopes selected" is in an `aria-live="polite"` region: it changes by itself, and the screen reader announces it without interrupting.
+
+### Row that leads to a detail
+
+- Hover does not exist for keyboard users. The row must have a real link in its main cell, and not be clickable only as a whole row.
+
+### Locked row
+
+- The lock icon has an equivalent text ("Locked"). The reason, which in the design is in the tooltip, is linked with `aria-describedby`, and the lock must be able to take focus, otherwise people who do not use a mouse cannot read the reason. In dark mode this matters even more, because the locked row has the same fill as the other rows.
+
+### Empty states
+
+- When the message appears after a filter ("No search results") it has `role="status"`, so the screen reader says that the search returned nothing. Without it, someone who cannot see the screen would not know why the table changed.
+
+### Status in cells
+
+- A status is already icon plus text, so nothing else is needed: color alone is never enough.
+
+### Keyboard
+
+- Tab and Shift+Tab move between links, buttons and checkboxes in order. Roving focus is not needed, because the table is not an interactive grid to navigate with the arrow keys.
+- A table that scrolls horizontally is in a focusable container (`tabindex="0"`, `role="region"`, with an `aria-label`) so keyboard users can scroll it.
+- The table uses the native table pattern and not `role="grid"`, which is for editable cells navigated with the arrow keys. If cells become editable in a product, this choice changes.
+
+</section>
+
+<section className="block" id="tokens">
+
+## Token reference
+
+The theme has no table tokens yet. The demos use these semantic colors.
+
+<table className="tokens-table">
+<thead><tr><th>Part</th><th>Light</th><th>Dark</th></tr></thead>
+<tbody>
+<tr><td className="tok">header</td><td>surface-200</td><td>surface-800</td></tr>
+<tr><td className="tok">subtitle row</td><td>surface-100</td><td>surface-800</td></tr>
+<tr><td className="tok">border</td><td>surface-300</td><td>surface-700</td></tr>
+<tr><td className="tok">row hover</td><td>surface-200</td><td>surface-800</td></tr>
+<tr><td className="tok">row locked</td><td>surface-100</td><td>surface-900</td></tr>
+<tr><td className="tok">--theme-background</td><td colSpan={2}>Rows</td></tr>
+<tr><td className="tok">--callout-accent-additional</td><td colSpan={2}>"Waiting" status</td></tr>
+</tbody>
+</table>
+
+</section>
+
+<section className="block" id="code-usage">
+
+## Implementation
+
+The table is not available as ready-made classes in `namirial-theme.css` yet: compose it from the tokens above.
+
+```html
+<link rel="stylesheet" href="namirial-theme.css">
+
+<table>
+  <caption class="sr-only">Envelopes</caption>
+  <thead>
+    <tr>
+      <th scope="col">Name</th>
+      <th scope="col" aria-sort="descending">
+        Date <button type="button" aria-label="Sort by date">…</button>
+      </th>
+      <th scope="col">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>NDA Rossi</td><td>12 Mar 2026</td><td><button class="nm-button nm-button--secondary nm-button--sm">Open</button></td></tr>
+  </tbody>
+</table>
+```
+
+</section>

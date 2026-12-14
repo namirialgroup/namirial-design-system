@@ -1,16 +1,145 @@
 ---
 title: Tabs
-description: Under development
+description: Switch between sibling views of the same page with a row of tabs.
 ---
 
-<Callout type="info">
-  Documentation for this component is currently under development. Please refer to Figma for the time being.
-</Callout>
+import { Ic } from '@/components/nm/icon';
 
-<iframe
-  style={{ border: "1px solid rgba(0, 0, 0, 0.1)" }}
-  width="100%"
-  height="500"
-  src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2F6TgR5olezPffDl3hSnApRR%2FNamirial-Design-Guidelines%3Fnode-id%3D18574-14091%26t%3DA4iJ2DseFw8ujuVP-1"
-  allowFullScreen
-/>
+<p className="eyebrow">Components · Navigation</p>
+
+<p className="lede">Tabs switch between <strong>sibling views of the same page</strong>. They sit side by side on one row, and exactly one tab is selected at any time.</p>
+
+<div className="hero-stage">
+<div className="tabs" style={{pointerEvents:'none'}}><div className="tabs__tab is-selected"><span className="tabs__inner"><span className="tabs__indicator" /><span className="tabs__icon"><Ic n="layout-dashboard" s={24} /></span><span>Overview</span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span className="tabs__icon"><Ic n="activity" s={24} /></span><span>Activity</span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span className="tabs__icon"><Ic n="file-text" s={24} /></span><span>Documents</span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span className="tabs__icon"><Ic n="users" s={24} /></span><span>Members</span></span></div><div className="tabs__tab is-hover"><span className="tabs__inner"><span className="tabs__indicator" /><span className="tabs__icon"><Ic n="settings" s={24} /></span><span>Settings</span></span></div></div>
+</div>
+
+<section className="block" id="overview">
+
+## Overview
+
+### When to use
+
+- To split the content of one page into sibling views that the user switches between, such as Overview, Activity and Settings of one record.
+- When the views share the same context and the user does not need to see them at the same time.
+
+### When not to use
+
+- To move between the main areas of the product: use the [Sidenav](/docs/v2/components/navigation/sidenav).
+- To go to different pages, each with its own URL: use links in a navigation, not tabs.
+- To page through a long list: use the [Pager](/docs/v2/components/navigation/pager).
+
+</section>
+
+<section className="block" id="tab-item">
+
+## Tab item
+
+A row `44px` high. The content, in order: an optional `24px` **icon** and the **label** (16px). Horizontal padding `--spacing-2xs` (6px), gap `--spacing-xs` (8px), and a `12px` right padding after the content. The items sit side by side with **no gap**, on one row.
+
+The **top corners** are rounded with `--radius-lg` (20px) and the **bottom corners** are square. Every tab has a **bottom border** of `--border-bold` (2px).
+
+### Variants
+
+Three variants: **icon and label**, **label only**, and **icon only** (`60px` wide).
+
+<div className="hero-stage">
+<div className="tabs-stack">
+<div className="tabs" style={{pointerEvents:'none'}}><div className="tabs__tab is-selected"><span className="tabs__inner"><span className="tabs__indicator" /><span className="tabs__icon"><Ic n="layout-dashboard" s={24} /></span><span>Overview</span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span className="tabs__icon"><Ic n="activity" s={24} /></span><span>Activity</span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span className="tabs__icon"><Ic n="file-text" s={24} /></span><span>Documents</span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span className="tabs__icon"><Ic n="users" s={24} /></span><span>Members</span></span></div><div className="tabs__tab is-hover"><span className="tabs__inner"><span className="tabs__indicator" /><span className="tabs__icon"><Ic n="settings" s={24} /></span><span>Settings</span></span></div></div>
+<div className="tabs" style={{pointerEvents:'none'}}><div className="tabs__tab is-selected"><span className="tabs__inner"><span className="tabs__indicator" /><span>Overview</span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span>Activity</span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span>Documents</span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span>Members</span></span></div><div className="tabs__tab is-hover"><span className="tabs__inner"><span className="tabs__indicator" /><span>Settings</span></span></div></div>
+<div className="tabs" style={{pointerEvents:'none'}}><div className="tabs__tab is-selected"><span className="tabs__inner"><span className="tabs__indicator" /><span className="tabs__icon"><Ic n="layout-dashboard" s={24} /></span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span className="tabs__icon"><Ic n="activity" s={24} /></span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span className="tabs__icon"><Ic n="file-text" s={24} /></span></span></div><div className="tabs__tab is-hover"><span className="tabs__inner"><span className="tabs__indicator" /><span className="tabs__icon"><Ic n="users" s={24} /></span></span></div></div>
+</div>
+</div>
+
+### States
+
+<div className="hero-stage">
+<div className="tabs" style={{pointerEvents:'none'}}><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span>Default</span></span></div><div className="tabs__tab is-hover"><span className="tabs__inner"><span className="tabs__indicator" /><span>Hover</span></span></div><div className="tabs__tab is-selected"><span className="tabs__inner"><span className="tabs__indicator" /><span>Selected</span></span></div></div>
+</div>
+
+| State | Fill | Bottom border | Label and icon |
+|-------|------|---------------|----------------|
+| Default | none | `--theme-border` | `--theme-foreground`, label Regular |
+| Hover | `--nm-dropdown-item-hover-bg` | same color as the fill | `--theme-foreground`, label SemiBold, 4×4 indicator (radius 2px) at the left |
+| Selected | `--nm-dropdown-item-active-bg` | `--nm-dropdown-item-active-fg` | `--nm-dropdown-item-active-fg`, label Bold |
+
+Exactly **one** tab is selected, and only one is hovered. The selected tab is told apart by the fill, the bottom border and the Bold label together, never by color alone. Focus is only the [focus ring](/docs/v2/accessibility#focus-ring).
+
+</section>
+
+<section className="block" id="dark">
+
+## Light & dark theme
+
+Every color comes from a theme or dropdown-item token, so the row switches with the theme. No override is needed.
+
+<div className="theme-pair">
+<div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none'}}><div className="tabs" style={{pointerEvents:'none'}}><div className="tabs__tab is-selected"><span className="tabs__inner"><span className="tabs__indicator" /><span>Overview</span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span>Activity</span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span>Documents</span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span>Members</span></span></div><div className="tabs__tab is-hover"><span className="tabs__inner"><span className="tabs__indicator" /><span>Settings</span></span></div></div></div></div>
+<div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none'}}><div className="tabs" style={{pointerEvents:'none'}}><div className="tabs__tab is-selected"><span className="tabs__inner"><span className="tabs__indicator" /><span>Overview</span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span>Activity</span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span>Documents</span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span>Members</span></span></div><div className="tabs__tab is-hover"><span className="tabs__inner"><span className="tabs__indicator" /><span>Settings</span></span></div></div></div></div>
+</div>
+
+</section>
+
+<section className="block" id="dodont">
+
+## Do & don't
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{pointerEvents:'none'}}><div className="tabs" style={{pointerEvents:'none'}}><div className="tabs__tab is-selected"><span className="tabs__inner"><span className="tabs__indicator" /><span>Overview</span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span>Activity</span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span>Documents</span></span></div></div></div><div className="desc">Select exactly one tab: it shows which view the user is in.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{pointerEvents:'none'}}><div className="tabs" style={{pointerEvents:'none'}}><div className="tabs__tab is-selected"><span className="tabs__inner"><span className="tabs__indicator" /><span>Overview</span></span></div><div className="tabs__tab is-selected"><span className="tabs__inner"><span className="tabs__indicator" /><span>Activity</span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span>Documents</span></span></div></div></div><div className="desc">Don't select more than one tab at a time.</div></div>
+</div>
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{pointerEvents:'none'}}><div className="tabs" style={{pointerEvents:'none'}}><div className="tabs__tab is-selected"><span className="tabs__inner"><span className="tabs__indicator" /><span>Overview</span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span>Activity</span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span>Documents</span></span></div></div></div><div className="desc">Keep every tab with its normal look.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{pointerEvents:'none'}}><div className="tabs" style={{pointerEvents:'none',opacity:0.5}}><div className="tabs__tab is-selected"><span className="tabs__inner"><span className="tabs__indicator" /><span>Overview</span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span>Activity</span></span></div><div className="tabs__tab"><span className="tabs__inner"><span className="tabs__indicator" /><span>Documents</span></span></div></div></div><div className="desc">Don't grey out a tab: the design system has no disabled state.</div></div>
+</div>
+
+</section>
+
+<section className="block" id="accessibility">
+
+## Accessibility
+
+- The row is `role="tablist"` with an `aria-label` that names what it switches. Each item is a `<button role="tab">` with `aria-selected="true"` on the selected tab and `"false"` on the others, and `aria-controls` pointing at the id of its panel. Each panel is `role="tabpanel"` with `aria-labelledby` the id of its tab.
+- Roving focus: only the selected tab is in the Tab order (`tabindex="0"`), the others have `tabindex="-1"`. Tab moves into the row and then on to the panel. Arrow Left and Arrow Right move between tabs (wrapping from last to first and back), Home and End jump to the first and last.
+- Activation: automatic when moving with the arrows if the panel shows instantly. If showing a panel is slow or has side effects, activate with Enter or Space instead. Pick one for the whole row.
+- If the items navigate to different pages (each has its own URL), this is not the tabs pattern: use links in a `<nav>` with an `aria-label`, and `aria-current="page"` on the current one. Do not mix the two patterns.
+- An icon-only tab needs an `aria-label`, as for icon-only buttons.
+- The selected tab never relies on color alone: it also has a fill, a bottom border and a Bold label.
+
+</section>
+
+<section className="block" id="tokens">
+
+## Token reference
+
+<table className="tokens-table">
+<thead><tr><th>Token</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td className="tok">--theme-foreground</td><td>Label and icon, default and hover</td></tr>
+<tr><td className="tok">--theme-border</td><td>Bottom border, default</td></tr>
+<tr><td className="tok">--nm-dropdown-item-hover-bg</td><td>Hover fill and bottom border</td></tr>
+<tr><td className="tok">--nm-dropdown-item-active-bg</td><td>Selected fill</td></tr>
+<tr><td className="tok">--nm-dropdown-item-active-fg</td><td>Selected bottom border, label and icon</td></tr>
+</tbody>
+</table>
+
+</section>
+
+<section className="block" id="code-usage">
+
+## Implementation
+
+Tabs are not available as ready-made classes in `namirial-theme.css` yet: compose them from the tokens above.
+
+```html
+<link rel="stylesheet" href="namirial-theme.css">
+
+<div role="tablist" aria-label="Customer sections">
+  <button type="button" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" tabindex="0">Overview</button>
+  <button type="button" role="tab" id="tab-activity" aria-selected="false" aria-controls="panel-activity" tabindex="-1">Activity</button>
+  <button type="button" role="tab" id="tab-settings" aria-selected="false" aria-controls="panel-settings" tabindex="-1">Settings</button>
+</div>
+<div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">…</div>
+```
+
+</section>

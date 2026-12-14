@@ -1,16 +1,277 @@
 ---
 title: Sidenav
-description: Under development
+description: The main navigation of the product, a vertical panel on the left with the top-level destinations.
 ---
 
-<Callout type="info">
-  Documentation for this component is currently under development. Please refer to Figma for the time being.
-</Callout>
+import { Ic } from '@/components/nm/icon';
+import { SidenavLogo } from '@/components/nm/sidenav-logo';
 
-<iframe
-  style={{ border: "1px solid rgba(0, 0, 0, 0.1)" }}
-  width="100%"
-  height="500"
-  src="https://embed.figma.com/design/onY6xoWkmPGv6Zp4b1jEzn/Design-System-2026?node-id=1710-18563&embed-host=share"
-  allowFullScreen
-/>
+<p className="eyebrow">Components · Navigation</p>
+
+<p className="lede">The sidenav is the main navigation of the product. It is a full-height vertical panel anchored to the left, with the product logo and the list of destinations. It has two views, <strong>expanded</strong> and <strong>collapsed</strong>, and it always shows where the user is.</p>
+
+<div className="hero-stage">
+<div className="sidenav sidenav--tall" style={{pointerEvents:'none'}}><div className="sidenav__logo"><div className="sidenav__logo-stack"><SidenavLogo /><span className="sidenav__logo-tag">product name</span></div></div><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--md nm-button--icon-only sidenav__toggle" tabIndex={-1} aria-label="Collapse menu" aria-expanded={true}><Ic n="panel-left-close" s={24} /></button><div className="sidenav__item is-selected"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="layout-dashboard" s={24} /></span><span className="sidenav__label">Dashboard</span></div><div className="sidenav__item is-hover"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="file-text" s={24} /></span><span className="sidenav__label">Documents</span></div><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="users" s={24} /></span><span className="sidenav__label">Contacts</span></div><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="settings" s={24} /></span><span className="sidenav__label">Settings</span><span className="sidenav__end"><Ic n="chevron-down" s={16} /></span></div></div>
+</div>
+
+<section className="block" id="overview">
+
+## Overview
+
+### When to use
+
+- As the primary navigation of a product or service, always visible on the left.
+- To group the top-level destinations of one service, with short and meaningful labels.
+
+### When not to use
+
+- To move between the sections of one page or a flow: use [Tabs](/docs/v2/components/navigation/tabs).
+- To page through a list or a table: use the [Pager](/docs/v2/components/navigation/pager).
+- To run an action: use a [Button](/docs/v2/components/actions/button).
+
+</section>
+
+<section className="block" id="anatomy">
+
+## Anatomy
+
+The sidenav is **full height**: it is anchored to the left edge and runs from the top to the bottom of the window.
+
+From top to bottom it has the **product logo**, the **list of items** and optional **dividers** with a small label. A **collapse / expand toggle** sits on the right edge of the panel, next to the logo. A **Back to main** button appears only in a deeper sidenav (see below).
+
+| Part | Value |
+|------|-------|
+| Height | Full height, anchored to the left edge |
+| Panel width | `256px` expanded, `88px` collapsed |
+| Panel fill | `--theme-background` |
+| Panel padding | `--spacing-xl` (32px) vertical, `--spacing-md` (16px) horizontal |
+| Items width | `224px` inside the 256px panel |
+| Product logo | The Namirial logo plus the product tag, at the top; the collapsed view shows only the Namirial symbol |
+| Toggle | [Button](/docs/v2/components/actions/button) ghost, icon-only, `40×40`, absolute: `68px` from the top and `14px` inside the right edge of the panel |
+
+### Logo
+
+The panel starts with the **product logo**: the Namirial logo (target and wordmark) with the **product tag** right below it, aligned to the right edge of the wordmark. The tag is 14px Regular, padding `2px 4px 4px`, radius `--radius-5xs` (2px), on `--logo-tag-background` with `--logo-tag-foreground` (the same in light and dark). The collapsed view keeps only the Namirial target, `36×36`.
+
+### Shadow
+
+The panel has the **layout shadow** (Figma `shadow/layout`): `4px 4px 16px` in `--theme-shadow-layout`, `surface-900` at 15% in light and `surface-950` at 80% in dark. It falls on the content to the right of the panel.
+
+### Collapse and expand toggle
+
+A 40×40 ghost icon-only button, absolutely positioned on the right edge of the panel, next to the logo, so it never moves the items. Its icon changes with the view, and its action is "Collapse menu" or "Expand menu".
+
+<div className="hero-stage">
+<div className="sidenav-stage">
+<div className="sidenav" style={{pointerEvents:'none',minHeight:'200px'}}><div className="sidenav__logo"><div className="sidenav__logo-stack"><SidenavLogo /><span className="sidenav__logo-tag">product name</span></div></div><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--md nm-button--icon-only sidenav__toggle" tabIndex={-1} aria-label="Collapse menu" aria-expanded={true}><Ic n="panel-left-close" s={24} /></button></div><div className="sidenav sidenav--collapsed" style={{pointerEvents:'none',minHeight:'200px'}}><div className="sidenav__logo"><SidenavLogo symbolOnly /></div><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--md nm-button--icon-only sidenav__toggle" tabIndex={-1} aria-label="Expand menu" aria-expanded={false}><Ic n="panel-left-open" s={24} /></button></div>
+</div>
+</div>
+
+</section>
+
+<section className="block" id="back">
+
+## Back to main
+
+**Back to main** is not part of every sidenav. Use it only in a **deeper** sidenav, when the user is inside a section and the panel shows that section's items: it takes the user back to the main sidenav. In a top-level sidenav it is not shown.
+
+It is a [Button](/docs/v2/components/actions/button) ghost, `md`, with a 24px arrow icon: `224×40` in the expanded view, icon-only `40×40` with an `aria-label` in the collapsed view.
+
+<div className="hero-stage">
+<div className="sidenav-stage">
+<div className="sidenav" style={{pointerEvents:'none'}}><div className="sidenav__logo"><div className="sidenav__logo-stack"><SidenavLogo /><span className="sidenav__logo-tag">product name</span></div></div><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--md nm-button--icon-only sidenav__toggle" tabIndex={-1} aria-label="Collapse menu" aria-expanded={true}><Ic n="panel-left-close" s={24} /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--md sidenav__back" tabIndex={-1}><Ic n="arrow-left" s={24} />Back to main</button><div className="sidenav__item is-selected"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="file-text" s={24} /></span><span className="sidenav__label">Profile</span></div><div className="sidenav__item is-hover"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="users" s={24} /></span><span className="sidenav__label">Security</span></div><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="settings" s={24} /></span><span className="sidenav__label">Billing</span></div></div>
+<div className="sidenav sidenav--collapsed" style={{pointerEvents:'none'}}><div className="sidenav__logo"><SidenavLogo symbolOnly /></div><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--md nm-button--icon-only sidenav__toggle" tabIndex={-1} aria-label="Expand menu" aria-expanded={false}><Ic n="panel-left-open" s={24} /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--md nm-button--icon-only" tabIndex={-1} aria-label="Back to main"><Ic n="arrow-left" s={24} /></button><div className="sidenav__item is-selected"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="file-text" s={24} /></span></div><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="users" s={24} /></span></div><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="settings" s={24} /></span></div></div>
+</div>
+</div>
+
+</section>
+
+<section className="block" id="item">
+
+## Nav item
+
+A row `40px` high with a `32px` content row inside: a 4×24 **indicator** slot, a 24px **icon**, the **label**, and on the right an optional chevron and add-ons. Gap `--spacing-xs` (8px), radius `--radius-xs` (10px). The label is 16px, SemiBold, and Bold when selected.
+
+### States
+
+<div className="hero-stage">
+<div className="sidenav" style={{pointerEvents:'none',width:'256px'}}><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="file-text" s={24} /></span><span className="sidenav__label">Default</span></div><div className="sidenav__item is-hover"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="file-text" s={24} /></span><span className="sidenav__label">Hover</span></div><div className="sidenav__item is-selected"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="file-text" s={24} /></span><span className="sidenav__label">Selected</span></div></div>
+</div>
+
+| State | Fill | Border | Label and icon | Indicator |
+|-------|------|--------|----------------|-----------|
+| Default | none | none | `--theme-foreground` | none |
+| Hover | `--nm-dropdown-item-hover-bg` | same color as the fill | `--theme-foreground` | 4×4, radius 2px |
+| Selected | `--nm-dropdown-item-active-bg` | `--theme-border` | `--nm-dropdown-item-active-fg`, label Bold | 2px wide, 24px high |
+
+Only **one** item is selected and only **one** is hovered at any time, in the whole panel. The indicator sits `8px` from the left edge of an item and `12px` from the left edge of a sub-item, in absolute position so the layout never jumps. It is **one element** that changes shape from state to state, with a `0.3s` transition: a small dot on hover, a line when selected. It exists so that hover and selection never rely on color alone. Respect `prefers-reduced-motion` and drop the transition.
+
+Focus is only the ring: see the [focus ring](/docs/v2/accessibility#focus-ring). The sidenav never shows a disabled item.
+
+### Items with children
+
+An item with children is a **group**. The parent has no page of its own: it only opens and closes the group, so it is **never selected**: no indicator, and no selected color (its label is Bold, as in Figma). Only a sub-item is a destination. The chevron points down when closed and up when open. The open group is **one container** that wraps the parent and its sub-items, on `--nm-dropdown-item-active-bg` with a `--theme-border` border and the `--radius-xs` radius.
+
+<div className="hero-stage">
+<div className="sidenav" style={{pointerEvents:'none'}}><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="layout-dashboard" s={24} /></span><span className="sidenav__label">Dashboard</span></div><div className="sidenav__group is-open"><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="settings" s={24} /></span><span className="sidenav__label">Settings</span><span className="sidenav__end"><Ic n="chevron-up" s={16} /></span></div><div className="sidenav__sub-list"><div className="sidenav__sub"><span className="sidenav__indicator" />Profile</div><div className="sidenav__sub is-hover"><span className="sidenav__indicator" />Security</div><div className="sidenav__sub is-selected"><span className="sidenav__indicator" />Billing</div></div></div><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="users" s={24} /></span><span className="sidenav__label">Contacts</span></div></div>
+</div>
+
+A sub-item is a row `32px` high, as wide as the container, with a 14px SemiBold label (Bold when selected) and the same tokens as the item. The selected sub-item has the indicator and a Bold label, with no fill of its own; the hovered one has the indicator and the hover fill.
+
+</section>
+
+<section className="block" id="add-ons">
+
+## Add-ons
+
+**Add-ons** are the extra elements on the right of an item or sub-item, in a `16px` slot: a chevron, a status icon, a [Badge](/docs/v2/components/data-display/badge) or a [Tag](/docs/v2/components/data-display/tag). Use at most **two** elements together, in one of these combinations: chevron + icon, chevron + badge or tag, badge or tag + icon.
+
+<div className="hero-stage">
+<div className="sidenav" style={{pointerEvents:'none'}}><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="file-text" s={24} /></span><span className="sidenav__label">Documents</span><span className="sidenav__end"><span className="nm-badge nm-badge--primary">99+</span><Ic n="lock" s={16} /></span></div><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="users" s={24} /></span><span className="sidenav__label">Recipients</span><span className="sidenav__end"><Ic n="circle-check" s={16} /></span></div><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="folder" s={24} /></span><span className="sidenav__label">Templates</span><span className="sidenav__end"><Ic n="triangle-alert" s={16} /></span></div></div>
+</div>
+
+Status icons follow the semantic foregrounds (`--theme-foreground-positive`, `--theme-foreground-warning`). Every status icon needs a text equivalent: never color alone.
+
+</section>
+
+<section className="block" id="divider">
+
+## Divider with label
+
+Groups items under a small heading: a 12px SemiBold label in `--theme-foreground-muted` and a hairline in `--theme-border`. In the collapsed view the divider is the line only.
+
+<div className="hero-stage">
+<div className="sidenav" style={{pointerEvents:'none'}}><div className="sidenav__divider">Workspace</div><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="layout-dashboard" s={24} /></span><span className="sidenav__label">Dashboard</span></div><div className="sidenav__divider">Admin</div><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="settings" s={24} /></span><span className="sidenav__label">Settings</span></div></div>
+</div>
+
+</section>
+
+<section className="block" id="collapsed">
+
+## Collapsed view
+
+Items are `56×40` and show only the icon. The toggle icon changes between the two views.
+
+- Every icon-only item needs a [Tooltip](/docs/v2/components/messaging/tooltip) with the item name, on hover **and** on keyboard focus. The tooltip opens to the **right** of the item, with its pointer on the left aimed at the hovered item (`nm-tooltip--right`).
+- An item with children opens a **flyout** to the right of the panel, with a small pointer on the left aimed at the hovered item: a title with a line, then the sub-items, on `--nm-dropdown-item-active-bg` with `--theme-border`, the `first-floor` shadow (`--theme-shadow`) and radius `--radius-xs`.
+
+### Tooltip
+
+<div className="hero-stage">
+<div className="sidenav-stage sidenav-stage--collapsed">
+<div className="sidenav sidenav--collapsed" style={{pointerEvents:'none'}}><div className="sidenav__logo"><SidenavLogo symbolOnly /></div><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--md nm-button--icon-only sidenav__toggle" tabIndex={-1} aria-label="Expand menu" aria-expanded={false}><Ic n="panel-left-open" s={24} /></button><div className="sidenav__item is-selected"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="layout-dashboard" s={24} /></span></div><div className="sidenav__item is-hover"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="file-text" s={24} /></span><div className="nm-tooltip nm-tooltip--right sidenav__tip" role="tooltip"><span className="nm-tooltip__text">Documents</span></div></div><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="users" s={24} /></span></div><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="settings" s={24} /></span></div></div>
+</div>
+</div>
+
+### Flyout
+
+<div className="hero-stage">
+<div className="sidenav-stage sidenav-stage--collapsed">
+<div className="sidenav sidenav--collapsed" style={{pointerEvents:'none'}}><div className="sidenav__logo"><SidenavLogo symbolOnly /></div><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--md nm-button--icon-only sidenav__toggle" tabIndex={-1} aria-label="Expand menu" aria-expanded={false}><Ic n="panel-left-open" s={24} /></button><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="layout-dashboard" s={24} /></span></div><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="file-text" s={24} /></span></div><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="users" s={24} /></span></div><div className="sidenav__item is-selected"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="settings" s={24} /></span><div className="sidenav__flyout"><div className="sidenav-flyout"><div className="sidenav-flyout__title">Settings</div><div className="sidenav__sub-list"><div className="sidenav__sub"><span className="sidenav__indicator" />Profile</div><div className="sidenav__sub is-hover"><span className="sidenav__indicator" />Security</div><div className="sidenav__sub is-selected"><span className="sidenav__indicator" />Billing</div></div></div></div></div></div>
+</div>
+</div>
+
+</section>
+
+<section className="block" id="behavior">
+
+## Behavior
+
+- By default the panel is **open** when the window is `1280px` wide or more, and **collapsed** when it is narrower (`1279px` and below, down to the smallest desktop and web size).
+- The user can always switch view with the toggle.
+- Keep the labels short and meaningful.
+- At any time only one destination is selected and only one item is hovered. In the collapsed view the parent icon of a selected sub-item also looks selected, because the sub-item is hidden.
+
+</section>
+
+<section className="block" id="dark">
+
+## Light & dark theme
+
+Every color comes from a theme or dropdown-item token, so the panel switches with the theme. No override is needed.
+
+<div className="theme-pair">
+<div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none'}}><div className="sidenav sidenav--tall" style={{pointerEvents:'none'}}><div className="sidenav__logo"><div className="sidenav__logo-stack"><SidenavLogo /><span className="sidenav__logo-tag">product name</span></div></div><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--md nm-button--icon-only sidenav__toggle" tabIndex={-1} aria-label="Collapse menu" aria-expanded={true}><Ic n="panel-left-close" s={24} /></button><div className="sidenav__item is-selected"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="layout-dashboard" s={24} /></span><span className="sidenav__label">Dashboard</span></div><div className="sidenav__item is-hover"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="file-text" s={24} /></span><span className="sidenav__label">Documents</span></div><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="users" s={24} /></span><span className="sidenav__label">Contacts</span></div><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="settings" s={24} /></span><span className="sidenav__label">Settings</span><span className="sidenav__end"><Ic n="chevron-down" s={16} /></span></div></div></div></div>
+<div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none'}}><div className="sidenav sidenav--tall" style={{pointerEvents:'none'}}><div className="sidenav__logo"><div className="sidenav__logo-stack"><SidenavLogo /><span className="sidenav__logo-tag">product name</span></div></div><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--md nm-button--icon-only sidenav__toggle" tabIndex={-1} aria-label="Collapse menu" aria-expanded={true}><Ic n="panel-left-close" s={24} /></button><div className="sidenav__item is-selected"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="layout-dashboard" s={24} /></span><span className="sidenav__label">Dashboard</span></div><div className="sidenav__item is-hover"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="file-text" s={24} /></span><span className="sidenav__label">Documents</span></div><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="users" s={24} /></span><span className="sidenav__label">Contacts</span></div><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="settings" s={24} /></span><span className="sidenav__label">Settings</span><span className="sidenav__end"><Ic n="chevron-down" s={16} /></span></div></div></div></div>
+</div>
+
+</section>
+
+<section className="block" id="dodont">
+
+## Do & don't
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{pointerEvents:'none'}}><div className="sidenav" style={{width:'256px'}}><div className="sidenav__group is-open"><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="settings" s={24} /></span><span className="sidenav__label">Settings</span><span className="sidenav__end"><Ic n="chevron-up" s={16} /></span></div><div className="sidenav__sub-list"><div className="sidenav__sub"><span className="sidenav__indicator" />Profile</div><div className="sidenav__sub is-selected"><span className="sidenav__indicator" />Billing</div></div></div></div></div><div className="desc">Group the sub-items under their parent and make only a sub-item a destination: the parent just opens and closes the group.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{pointerEvents:'none'}}><div className="sidenav" style={{width:'256px'}}><div className="sidenav__item"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="file-text" s={24} /></span><span className="sidenav__label">Documents and all the files of your organization this month</span></div><div className="sidenav__item is-selected"><span className="sidenav__indicator" /><span className="sidenav__icon"><Ic n="users" s={24} /></span><span className="sidenav__label">Contacts</span></div></div></div><div className="desc">Don't write long labels: keep them short and meaningful.</div></div>
+</div>
+
+</section>
+
+<section className="block" id="accessibility">
+
+## Accessibility
+
+- The panel is a `<nav>` with an `aria-label`, and the items are in a list. Do not use `role="menu"`: this is a navigation, not an application menu.
+- An item that goes to a page is a link, and the current page has `aria-current="page"`.
+- The parent of a group has no page, so it is a `<button>` with `aria-expanded` and `aria-controls`.
+- The indicator, the decorative icons and the chevron are `aria-hidden`.
+- The collapse toggle has `aria-expanded` and an `aria-label` that says the action ("Collapse menu", "Expand menu").
+- In the collapsed view every icon-only item keeps its full name in `aria-label`. The flyout closes with Escape and the focus goes back to the parent.
+- Keyboard: Tab and Shift+Tab, with no roving focus. The [focus ring](/docs/v2/accessibility#focus-ring) is visible on every item.
+- Hover and selection never rely on color alone: the indicator changes shape too.
+- Status icons used as add-ons need a text equivalent.
+
+</section>
+
+<section className="block" id="tokens">
+
+## Token reference
+
+The sidenav uses these tokens:
+
+<table className="tokens-table">
+<thead><tr><th>Token</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td className="tok">--theme-background</td><td>Panel fill</td></tr>
+<tr><td className="tok">--theme-shadow-layout</td><td>Panel shadow</td></tr>
+<tr><td className="tok">--theme-foreground</td><td>Label, icon and indicator at rest and on hover</td></tr>
+<tr><td className="tok">--theme-foreground-muted</td><td>Divider label</td></tr>
+<tr><td className="tok">--theme-border</td><td>Selected border, divider line, flyout border</td></tr>
+<tr><td className="tok">--nm-dropdown-item-hover-bg</td><td>Hover fill and border</td></tr>
+<tr><td className="tok">--nm-dropdown-item-active-bg</td><td>Selected fill, flyout fill</td></tr>
+<tr><td className="tok">--nm-dropdown-item-active-fg</td><td>Selected label, icon and indicator</td></tr>
+<tr><td className="tok">--theme-shadow</td><td>Flyout shadow</td></tr>
+<tr><td className="tok">--logo-tag-background</td><td>Product tag fill</td></tr>
+<tr><td className="tok">--logo-tag-foreground</td><td>Product tag text</td></tr>
+</tbody>
+</table>
+
+</section>
+
+<section className="block" id="code-usage">
+
+## Implementation
+
+The sidenav is not available as ready-made classes in `namirial-theme.css` yet: compose it from the tokens above, using the [Button](/docs/v2/components/actions/button) for the toggle and for **Back to main** (deeper sidenav only), and the [Tooltip](/docs/v2/components/messaging/tooltip) in the collapsed view.
+
+```html
+<link rel="stylesheet" href="namirial-theme.css">
+
+<nav aria-label="Main">
+  <ul>
+    <li><a href="/dashboard" aria-current="page">Dashboard</a></li>
+    <li><a href="/documents">Documents</a></li>
+    <li>
+      <button type="button" aria-expanded="true" aria-controls="settings-sub">Settings</button>
+      <ul id="settings-sub">
+        <li><a href="/settings/profile">Profile</a></li>
+        <li><a href="/settings/billing" aria-current="page">Billing</a></li>
+      </ul>
+    </li>
+  </ul>
+  <button type="button" aria-expanded="true" aria-label="Collapse menu">…</button>
+</nav>
+```
+
+</section>

@@ -2,6 +2,7 @@
   "title": "Wrapper",
   "pages": [
     "card",
+    "action-card",
     "drawer"
   ]
 }

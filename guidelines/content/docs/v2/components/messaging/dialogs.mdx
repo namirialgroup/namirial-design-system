@@ -84,7 +84,7 @@ Every dialog is a header (icon, title, close), a body, and a footer of actions, 
 |------|------|--------|
 | Card | Fill | `--nm-dialog-bg` (fixed, neutral) |
 | Card | Border | `--nm-dialog-border` — recolored per intent |
-| Card | Shadow | `--nm-dialog-shadow` (default), `--nm-dialog-shadow-2` (confirmation) |
+| Card | Shadow | `--nm-dialog-shadow-2` (modal, Figma `shadow/second-floor`), `--nm-dialog-shadow` (confirmation, Figma `shadow/first-floor`) |
 | Card | Radius / padding / gap | `--radius-xl` (24px) · `padding: 16px` · `gap: 24px` |
 | Title | Color / size | `--nm-dialog-fg`, 20px / 600 |
 | Header icon | Color | `--nm-dialog-icon-color` — recolored per intent |
@@ -111,7 +111,7 @@ Modal Dialog scales via `max-width`, defaulting to `md`. Confirmation Dialog is 
 
 ## Intent variants
 
-Both patterns share seven intents that recolor the border and header icon; the card fill always stays neutral (`--nm-dialog-bg`).
+Both patterns share seven intents that recolor the border and header icon; the card fill always stays neutral (`--nm-dialog-bg`). In practice only a few are used: a Modal Dialog stays neutral (a plain `.nm-dialog`, no intent class), and a Confirmation Dialog uses `warning` or `negative` to match the caveat or the destructive action it confirms.
 
 <div className="example stacked">
   <div className="nm-dialog nm-dialog--confirmation nm-dialog--primary" style={{width:'340px'}}>
@@ -146,6 +146,38 @@ Fixed-width, header icon paired with an indented, single-purpose description, an
     <div className="nm-dialog__header"><span className="nm-dialog__header-icon"><Ic n="alert-circle" s={24} /></span><h3 className="nm-dialog__title">Delete this document?</h3></div>
     <div className="nm-dialog__body"><p className="nm-dialog__description">This action can't be undone.</p></div>
     <div className="nm-dialog__footer"><button type="button" className="nm-button nm-button--secondary nm-button--md nm-button--ghost">Cancel</button><button type="button" className="nm-button nm-button--negative nm-button--md">Delete</button></div>
+  </div>
+</div>
+
+#### Usage examples
+
+Confirmation after a neutral action:
+
+<div className="example">
+  <div className="nm-dialog nm-dialog--confirmation nm-dialog--warning" style={{width:'340px'}}>
+    <div className="nm-dialog__header"><span className="nm-dialog__header-icon"><Ic n="alert-triangle" s={24} /></span><h3 className="nm-dialog__title">Save changes?</h3></div>
+    <div className="nm-dialog__body"><p className="nm-dialog__description">You have unsaved changes. Save them before you leave this page.</p></div>
+    <div className="nm-dialog__footer"><button type="button" className="nm-button nm-button--secondary nm-button--md nm-button--ghost">Don't save</button><button type="button" className="nm-button nm-button--primary nm-button--md">Save</button></div>
+  </div>
+</div>
+
+Confirmation after a negative action:
+
+<div className="example">
+  <div className="nm-dialog nm-dialog--confirmation nm-dialog--warning" style={{width:'340px'}}>
+    <div className="nm-dialog__header"><span className="nm-dialog__header-icon"><Ic n="alert-triangle" s={24} /></span><h3 className="nm-dialog__title">Remove this device?</h3></div>
+    <div className="nm-dialog__body"><p className="nm-dialog__description">You won't be able to sign in with it anymore. You can add it again later.</p></div>
+    <div className="nm-dialog__footer"><button type="button" className="nm-button nm-button--secondary nm-button--md nm-button--ghost">Cancel</button><button type="button" className="nm-button nm-button--negative nm-button--md">Remove device</button></div>
+  </div>
+</div>
+
+Error dialog with neutral actions. It shows an error or critical information, with a secondary and a primary action:
+
+<div className="example">
+  <div className="nm-dialog nm-dialog--confirmation nm-dialog--negative" style={{width:'340px'}}>
+    <div className="nm-dialog__header"><span className="nm-dialog__header-icon"><Ic n="alert-circle" s={24} /></span><h3 className="nm-dialog__title">Document not sent</h3></div>
+    <div className="nm-dialog__body"><p className="nm-dialog__description">Your connection was lost, so the document wasn't sent. Check your internet and try again.</p></div>
+    <div className="nm-dialog__footer"><button type="button" className="nm-button nm-button--secondary nm-button--md nm-button--ghost">Close</button><button type="button" className="nm-button nm-button--primary nm-button--md">Try again</button></div>
   </div>
 </div>
 
@@ -259,8 +291,8 @@ General body content, no forced indentation, sized to fit what it holds.
 <tr><td className="tok">--nm-dialog-fg</td><td>Title and description text color</td></tr>
 <tr><td className="tok">--nm-dialog-border</td><td>Card border — recolored per intent</td></tr>
 <tr><td className="tok">--nm-dialog-icon-color</td><td>Header icon color — recolored per intent</td></tr>
-<tr><td className="tok">--nm-dialog-shadow</td><td>Shadow — Confirmation Dialog</td></tr>
-<tr><td className="tok">--nm-dialog-shadow-2</td><td>Shadow — Modal Dialog (default)</td></tr>
+<tr><td className="tok">--nm-dialog-shadow</td><td>Shadow — Confirmation Dialog (Figma <code>shadow/first-floor</code>)</td></tr>
+<tr><td className="tok">--nm-dialog-shadow-2</td><td>Shadow — Modal Dialog, default (Figma <code>shadow/second-floor</code>)</td></tr>
 <tr><td className="tok">--nm-dialog-backdrop</td><td>Backdrop fill</td></tr>
 </tbody>
 </table>

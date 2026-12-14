@@ -1,16 +1,198 @@
 ---
 title: Pager
-description: Under development
+description: Move between the pages of a list or a table with page numbers and first, previous, next and last controls.
 ---
 
-<Callout type="info">
-  Documentation for this component is currently under development. Please refer to Figma for the time being.
-</Callout>
+import { Ic } from '@/components/nm/icon';
 
-<iframe
-  style={{ border: "1px solid rgba(0, 0, 0, 0.1)" }}
-  width="100%"
-  height="500"
-  src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2F6TgR5olezPffDl3hSnApRR%2FNamirial-Design-Guidelines%3Fnode-id%3D18574-13927%26t%3DA4iJ2DseFw8ujuVP-1"
-  allowFullScreen
-/>
+<p className="eyebrow">Components · Navigation</p>
+
+<p className="lede">The pager moves the user between the pages of a long list or table. It has <strong>first</strong> and <strong>previous</strong> buttons, a row of <strong>page numbers</strong>, and <strong>next</strong> and <strong>last</strong> buttons. Exactly one page is selected at any time.</p>
+
+<div className="hero-stage">
+<div style={{pointerEvents:'none'}}><div className="pager pager--md"><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" tabIndex={-1} aria-label="First page"><Ic n="chevrons-left" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" tabIndex={-1} aria-label="Previous page"><Ic n="chevron-left" /></button></div><div className="pager__pages"><button type="button" className="pager__page" tabIndex={-1}>1</button><button type="button" className="pager__page" tabIndex={-1}>2</button><button type="button" className="pager__page is-selected" tabIndex={-1}>3</button><button type="button" className="pager__page is-hover" tabIndex={-1}>4</button><button type="button" className="pager__page" tabIndex={-1}>5</button></div><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" tabIndex={-1} aria-label="Next page"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" tabIndex={-1} aria-label="Last page"><Ic n="chevrons-right" /></button></div></div></div>
+</div>
+
+<section className="block" id="overview">
+
+## Overview
+
+### When to use
+
+- To split a long list or a table into pages, when the user needs to reach a specific page.
+- In the footer of a table or list, together with the range text ("1-10 of 100").
+
+### When not to use
+
+- To move between the sections of one page or a flow: use [Tabs](/docs/v2/components/navigation/tabs).
+- To move between the main areas of the product: use the [Sidenav](/docs/v2/components/navigation/sidenav).
+
+</section>
+
+<section className="block" id="anatomy">
+
+## Anatomy
+
+From left to right: the **first** and **previous** buttons, the **page numbers**, and the **next** and **last** buttons. The four controls are icon-only ghost [Buttons](/docs/v2/components/actions/button) at the same size as the pager, and take the ghost foreground. The page numbers are separate boxes with the number centered, laid out with a gap between them.
+
+<div className="hero-stage">
+<div style={{pointerEvents:'none'}}><div className="pager pager--md"><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" tabIndex={-1} aria-label="First page"><Ic n="chevrons-left" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" tabIndex={-1} aria-label="Previous page"><Ic n="chevron-left" /></button></div><div className="pager__pages"><button type="button" className="pager__page" tabIndex={-1}>1</button><button type="button" className="pager__page" tabIndex={-1}>2</button><button type="button" className="pager__page is-selected" tabIndex={-1}>3</button><button type="button" className="pager__page is-hover" tabIndex={-1}>4</button><button type="button" className="pager__page" tabIndex={-1}>5</button></div><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" tabIndex={-1} aria-label="Next page"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" tabIndex={-1} aria-label="Last page"><Ic n="chevrons-right" /></button></div></div></div>
+</div>
+
+</section>
+
+<section className="block" id="page-item">
+
+## Page item
+
+A box with the page number, centered. The label is Regular by default and SemiBold when the page is selected or hovered.
+
+Page items are **separate boxes with a gap between them**, and their shape depends on the position: the **first** page has rounded corners only on the left, the **last** page only on the right, and the pages in the middle have square corners. The corner radius is the radius of the size (see the table below).
+
+<div className="hero-stage">
+<div className="pager pager--md" style={{pointerEvents:'none'}}><div className="pager__pages"><button type="button" className="pager__page" tabIndex={-1}>1</button><button type="button" className="pager__page is-hover" tabIndex={-1}>2</button><button type="button" className="pager__page is-selected" tabIndex={-1}>3</button></div></div>
+</div>
+
+| State | Fill | Border | Label |
+|-------|------|--------|-------|
+| Default | `--theme-background` | `--theme-border` | `--theme-foreground` |
+| Hover | `--nm-dropdown-item-hover-bg` | same color as the fill | `--theme-foreground`, SemiBold |
+| Selected | `--nm-dropdown-item-active-bg` | `--nm-dropdown-item-active-fg` | `--nm-dropdown-item-active-fg`, SemiBold |
+
+Exactly **one** page is selected at any time, and only one page is hovered. Focus is only the [focus ring](/docs/v2/accessibility#focus-ring).
+
+</section>
+
+<section className="block" id="sizes">
+
+## Sizes
+
+Five sizes, from `xs` to `xl`. The controls take the size, and the page items, radius, number text, arrow icon and gap follow it.
+
+<div className="hero-stage">
+<div className="pager-sizes">
+<div style={{pointerEvents:'none'}}><div className="pager pager--xs"><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs" tabIndex={-1} aria-label="First page"><Ic n="chevrons-left" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs" tabIndex={-1} aria-label="Previous page"><Ic n="chevron-left" /></button></div><div className="pager__pages"><button type="button" className="pager__page" tabIndex={-1}>1</button><button type="button" className="pager__page" tabIndex={-1}>2</button><button type="button" className="pager__page is-selected" tabIndex={-1}>3</button><button type="button" className="pager__page is-hover" tabIndex={-1}>4</button><button type="button" className="pager__page" tabIndex={-1}>5</button></div><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs" tabIndex={-1} aria-label="Next page"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs" tabIndex={-1} aria-label="Last page"><Ic n="chevrons-right" /></button></div></div></div><div style={{pointerEvents:'none'}}><div className="pager pager--sm"><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="First page"><Ic n="chevrons-left" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Previous page"><Ic n="chevron-left" /></button></div><div className="pager__pages"><button type="button" className="pager__page" tabIndex={-1}>1</button><button type="button" className="pager__page" tabIndex={-1}>2</button><button type="button" className="pager__page is-selected" tabIndex={-1}>3</button><button type="button" className="pager__page is-hover" tabIndex={-1}>4</button><button type="button" className="pager__page" tabIndex={-1}>5</button></div><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Next page"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Last page"><Ic n="chevrons-right" /></button></div></div></div><div style={{pointerEvents:'none'}}><div className="pager pager--md"><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" tabIndex={-1} aria-label="First page"><Ic n="chevrons-left" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" tabIndex={-1} aria-label="Previous page"><Ic n="chevron-left" /></button></div><div className="pager__pages"><button type="button" className="pager__page" tabIndex={-1}>1</button><button type="button" className="pager__page" tabIndex={-1}>2</button><button type="button" className="pager__page is-selected" tabIndex={-1}>3</button><button type="button" className="pager__page is-hover" tabIndex={-1}>4</button><button type="button" className="pager__page" tabIndex={-1}>5</button></div><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" tabIndex={-1} aria-label="Next page"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" tabIndex={-1} aria-label="Last page"><Ic n="chevrons-right" /></button></div></div></div><div style={{pointerEvents:'none'}}><div className="pager pager--lg"><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--lg" tabIndex={-1} aria-label="First page"><Ic n="chevrons-left" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--lg" tabIndex={-1} aria-label="Previous page"><Ic n="chevron-left" /></button></div><div className="pager__pages"><button type="button" className="pager__page" tabIndex={-1}>1</button><button type="button" className="pager__page" tabIndex={-1}>2</button><button type="button" className="pager__page is-selected" tabIndex={-1}>3</button><button type="button" className="pager__page is-hover" tabIndex={-1}>4</button><button type="button" className="pager__page" tabIndex={-1}>5</button></div><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--lg" tabIndex={-1} aria-label="Next page"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--lg" tabIndex={-1} aria-label="Last page"><Ic n="chevrons-right" /></button></div></div></div><div style={{pointerEvents:'none'}}><div className="pager pager--xl"><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xl" tabIndex={-1} aria-label="First page"><Ic n="chevrons-left" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xl" tabIndex={-1} aria-label="Previous page"><Ic n="chevron-left" /></button></div><div className="pager__pages"><button type="button" className="pager__page" tabIndex={-1}>1</button><button type="button" className="pager__page" tabIndex={-1}>2</button><button type="button" className="pager__page is-selected" tabIndex={-1}>3</button><button type="button" className="pager__page is-hover" tabIndex={-1}>4</button><button type="button" className="pager__page" tabIndex={-1}>5</button></div><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xl" tabIndex={-1} aria-label="Next page"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xl" tabIndex={-1} aria-label="Last page"><Ic n="chevrons-right" /></button></div></div></div>
+</div>
+</div>
+
+| Size | Controls | Page item (W×H) | Radius | Number text | Arrow icon | Gap |
+|------|----------|-----------------|--------|-------------|------------|-----|
+| `xs` | 24×24 | 20×20 | 6px | 12px | 16px | 8px |
+| `sm` | 32×32 | 32×30 | 8px | 14px | 16px | 8px |
+| `md` | 40×40 | 40×40 | 10px | 16px | 24px | 12px |
+| `lg` | 48×48 | 48×44 | 12px | 20px | 24px | 12px |
+| `xl` | 56×56 | 56×48 | 12px | 24px | 32px | 16px |
+
+The four controls are square buttons at the size of the pager, with the same radius. The first and previous buttons sit together on the left, and the next and last on the right, with no gap inside each pair. A page item is as wide as the number area (the arrow icon size) plus its horizontal padding, and as high as the text plus its vertical padding.
+
+</section>
+
+<section className="block" id="footer">
+
+## Page footer
+
+The pager usually sits in the footer of a table or list: `64px` high, on `--theme-background-secondary`, with `16px` padding and 14px Regular text. It has two options.
+
+### Option A: rows per page
+
+On the left, the label "Rows per page" and a [Select](/docs/v2/components/form/select) (`142px` wide, size `sm`). On the right, the range text ("1-10 of 100") and a compact navigation with only the four arrow buttons.
+
+<div className="hero-stage">
+<div className="pager-footer" style={{pointerEvents:'none'}}><div className="pager-footer__group"><span>Rows per page</span><div className="nm-input nm-input--select nm-input--sm" style={{width:'142px'}}><div className="nm-input__container" role="combobox" aria-expanded="false" aria-label="Rows per page"><span className="nm-input__select-value">10</span><span className="nm-input__icon-trailing"><Ic n="chevron-down" /></span></div></div></div><div className="pager-footer__group"><span>1-10 of 100</span><div className="pager pager--sm"><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="First page"><Ic n="chevrons-left" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Previous page"><Ic n="chevron-left" /></button></div><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Next page"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Last page"><Ic n="chevrons-right" /></button></div></div></div></div>
+</div>
+
+### Option B: page numbers
+
+On the right, the range text ("1-10 of 100") and the full navigation with the page numbers.
+
+<div className="hero-stage">
+<div className="pager-footer" style={{pointerEvents:'none',justifyContent:'flex-end'}}><div className="pager-footer__group"><span>1-10 of 100</span><div className="pager pager--sm"><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="First page"><Ic n="chevrons-left" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Previous page"><Ic n="chevron-left" /></button></div><div className="pager__pages"><button type="button" className="pager__page" tabIndex={-1}>1</button><button type="button" className="pager__page" tabIndex={-1}>2</button><button type="button" className="pager__page is-selected" tabIndex={-1}>3</button><button type="button" className="pager__page is-hover" tabIndex={-1}>4</button><button type="button" className="pager__page" tabIndex={-1}>5</button></div><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Next page"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Last page"><Ic n="chevrons-right" /></button></div></div></div></div>
+</div>
+
+</section>
+
+<section className="block" id="dark">
+
+## Light & dark theme
+
+Every color comes from a theme or dropdown-item token, so the pager switches with the theme. No override is needed.
+
+<div className="theme-pair">
+<div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{flexDirection:'column',alignItems:'stretch',gap:'16px',pointerEvents:'none'}}><div className="pager pager--md"><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" tabIndex={-1} aria-label="First page"><Ic n="chevrons-left" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" tabIndex={-1} aria-label="Previous page"><Ic n="chevron-left" /></button></div><div className="pager__pages"><button type="button" className="pager__page" tabIndex={-1}>1</button><button type="button" className="pager__page" tabIndex={-1}>2</button><button type="button" className="pager__page is-selected" tabIndex={-1}>3</button><button type="button" className="pager__page is-hover" tabIndex={-1}>4</button><button type="button" className="pager__page" tabIndex={-1}>5</button></div><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" tabIndex={-1} aria-label="Next page"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" tabIndex={-1} aria-label="Last page"><Ic n="chevrons-right" /></button></div></div><div className="pager-footer" style={{pointerEvents:'none',justifyContent:'flex-end'}}><div className="pager-footer__group"><span>1-10 of 100</span><div className="pager pager--sm"><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="First page"><Ic n="chevrons-left" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Previous page"><Ic n="chevron-left" /></button></div><div className="pager__pages"><button type="button" className="pager__page" tabIndex={-1}>1</button><button type="button" className="pager__page" tabIndex={-1}>2</button><button type="button" className="pager__page is-selected" tabIndex={-1}>3</button><button type="button" className="pager__page is-hover" tabIndex={-1}>4</button><button type="button" className="pager__page" tabIndex={-1}>5</button></div><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Next page"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Last page"><Ic n="chevrons-right" /></button></div></div></div></div></div></div>
+<div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{flexDirection:'column',alignItems:'stretch',gap:'16px',pointerEvents:'none'}}><div className="pager pager--md"><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" tabIndex={-1} aria-label="First page"><Ic n="chevrons-left" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" tabIndex={-1} aria-label="Previous page"><Ic n="chevron-left" /></button></div><div className="pager__pages"><button type="button" className="pager__page" tabIndex={-1}>1</button><button type="button" className="pager__page" tabIndex={-1}>2</button><button type="button" className="pager__page is-selected" tabIndex={-1}>3</button><button type="button" className="pager__page is-hover" tabIndex={-1}>4</button><button type="button" className="pager__page" tabIndex={-1}>5</button></div><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" tabIndex={-1} aria-label="Next page"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" tabIndex={-1} aria-label="Last page"><Ic n="chevrons-right" /></button></div></div><div className="pager-footer" style={{pointerEvents:'none',justifyContent:'flex-end'}}><div className="pager-footer__group"><span>1-10 of 100</span><div className="pager pager--sm"><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="First page"><Ic n="chevrons-left" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Previous page"><Ic n="chevron-left" /></button></div><div className="pager__pages"><button type="button" className="pager__page" tabIndex={-1}>1</button><button type="button" className="pager__page" tabIndex={-1}>2</button><button type="button" className="pager__page is-selected" tabIndex={-1}>3</button><button type="button" className="pager__page is-hover" tabIndex={-1}>4</button><button type="button" className="pager__page" tabIndex={-1}>5</button></div><div className="pager__nav"><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Next page"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Last page"><Ic n="chevrons-right" /></button></div></div></div></div></div></div>
+</div>
+
+</section>
+
+<section className="block" id="dodont">
+
+## Do & don't
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{pointerEvents:'none'}}><div className="pager pager--sm"><div className="pager__pages"><button type="button" className="pager__page" tabIndex={-1}>1</button><button type="button" className="pager__page is-selected" tabIndex={-1}>2</button><button type="button" className="pager__page" tabIndex={-1}>3</button><button type="button" className="pager__page" tabIndex={-1}>4</button></div></div></div><div className="desc">Select exactly one page: it tells the user where they are.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{pointerEvents:'none'}}><div className="pager pager--sm"><div className="pager__pages"><button type="button" className="pager__page" tabIndex={-1}>1</button><button type="button" className="pager__page is-selected" tabIndex={-1}>2</button><button type="button" className="pager__page is-selected" tabIndex={-1}>3</button><button type="button" className="pager__page" tabIndex={-1}>4</button></div></div></div><div className="desc">Don't select more than one page at a time.</div></div>
+</div>
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{pointerEvents:'none'}}><div className="pager pager--sm"><div className="pager__pages"><button type="button" className="pager__page" tabIndex={-1}>1</button><button type="button" className="pager__page is-selected" tabIndex={-1}>2</button><button type="button" className="pager__page" tabIndex={-1}>3</button><button type="button" className="pager__page" tabIndex={-1}>4</button></div></div></div><div className="desc">Keep every control with its normal look.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{pointerEvents:'none'}}><div className="pager pager--sm" style={{opacity:0.5}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="First page"><Ic n="chevrons-left" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Previous page"><Ic n="chevron-left" /></button><div className="pager__pages"><button type="button" className="pager__page is-selected" tabIndex={-1}>1</button><button type="button" className="pager__page" tabIndex={-1}>2</button></div></div></div><div className="desc">Don't grey out controls: the design system has no disabled state.</div></div>
+</div>
+
+</section>
+
+<section className="block" id="accessibility">
+
+## Accessibility
+
+- The pager is a `<nav>` with `aria-label="Pagination"` and a list of items.
+- Page items are links (`<a href>`) when each page has its own URL, and buttons when the content changes in place. In both cases the current page has `aria-current="page"`, and each item has an accessible name such as `aria-label="Page 3"`.
+- The first, previous, next and last buttons are icon-only: they need `aria-label="First page"`, `"Previous page"`, `"Next page"`, `"Last page"`, with the icons `aria-hidden`.
+- The text "1-10 of 100" is in a region with `aria-live="polite"`, so a screen reader announces the new range after a change.
+- "Rows per page" is a [Select](/docs/v2/components/form/select) with its label associated.
+- Keyboard: Tab and Shift+Tab move through the items and Enter activates them, with no roving focus. The [focus ring](/docs/v2/accessibility#focus-ring) is visible on every item.
+- The selected page never relies on color alone: it also has a border and a SemiBold label.
+
+</section>
+
+<section className="block" id="tokens">
+
+## Token reference
+
+<table className="tokens-table">
+<thead><tr><th>Token</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td className="tok">--theme-background</td><td>Page item fill</td></tr>
+<tr><td className="tok">--theme-border</td><td>Page item border</td></tr>
+<tr><td className="tok">--theme-foreground</td><td>Page number</td></tr>
+<tr><td className="tok">--nm-dropdown-item-hover-bg</td><td>Hover fill and border</td></tr>
+<tr><td className="tok">--nm-dropdown-item-active-bg</td><td>Selected fill</td></tr>
+<tr><td className="tok">--nm-dropdown-item-active-fg</td><td>Selected border and label</td></tr>
+<tr><td className="tok">--theme-background-secondary</td><td>Footer fill</td></tr>
+</tbody>
+</table>
+
+</section>
+
+<section className="block" id="code-usage">
+
+## Implementation
+
+The pager is not available as ready-made classes in `namirial-theme.css` yet: compose it from the tokens above, using ghost icon-only [Buttons](/docs/v2/components/actions/button) for the four controls.
+
+```html
+<link rel="stylesheet" href="namirial-theme.css">
+
+<nav aria-label="Pagination" class="pager">
+  <button type="button" class="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" aria-label="First page">…</button>
+  <button type="button" class="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" aria-label="Previous page">…</button>
+  <ul>
+    <li><button type="button" class="page" aria-label="Page 1">1</button></li>
+    <li><button type="button" class="page is-selected" aria-label="Page 2" aria-current="page">2</button></li>
+    <li><button type="button" class="page" aria-label="Page 3">3</button></li>
+  </ul>
+  <button type="button" class="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" aria-label="Next page">…</button>
+  <button type="button" class="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" aria-label="Last page">…</button>
+</nav>
+```
+
+</section>

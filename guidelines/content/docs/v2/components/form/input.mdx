@@ -282,6 +282,45 @@ Native `<input type="date">` is restyled to hide the default calendar icon so a 
 
 A content icon (like `calendar`) always stays neutral — it identifies the field's format, not its validity. A validation icon uses the separate `.nm-input__icon-status` slot, which is the only icon element recolored by `nm-input--error` / `nm-input--warning` / `nm-input--success`. Both slots can be present in the same container at once.
 
+### Input group
+
+An input group puts one or more fixed, clickable compartments next to the field, inside the same container. In Figma it has three combinations: input + button, button + input, and button + input + button. The compartment is an action or a selector (a country code, a stepper), and it is not part of the typed value.
+
+In code, `.nm-input__container--combo` splits the container into compartments — `.nm-input__combo-left` and `.nm-input__combo-right` — separated from the field by a `.nm-input__combo-divider`. Each compartment has its own click target, so opening a country list or nudging a value never competes with focusing the field.
+
+#### Phone — country compartment + field
+
+<div className="example">
+  <div className="nm-input nm-input--md" style={{width:'240px'}}>
+    <label className="nm-input__label">Phone</label>
+    <div className="nm-input__container nm-input__container--combo">
+      <div className="nm-input__combo-left" role="button" tabIndex={0} aria-label="Country code" style={{gap:'2px'}}>🇮🇹<Ic n="chevron-down" /></div>
+      <span className="nm-input__combo-divider" style={{marginBlock:0}}></span>
+      <input className="nm-input__field" placeholder="xxx - xxx xxxx" style={{paddingInlineStart:'8px'}} />
+    </div>
+  </div>
+</div>
+
+A phone field needs real behavior that a static example can't show: the country trigger opens a list, keyboard navigation, and number formatting.
+
+#### Quantity — field + stepper compartments
+
+<div className="example">
+  <div className="nm-input nm-input--md" style={{width:'200px'}}>
+    <label className="nm-input__label">Quantity</label>
+    <div className="nm-input__container nm-input__container--combo">
+      <input className="nm-input__field" type="number" defaultValue="0" style={{paddingInlineStart:'12px'}} />
+      <span className="nm-input__combo-divider" style={{marginBlock:0}}></span>
+      <button type="button" className="nm-input__combo-right" aria-label="Decrease" style={{flex:'0 0 auto'}}><Ic n="minus" /></button>
+      <span className="nm-input__combo-divider" style={{marginBlock:0}}></span>
+      <button type="button" className="nm-input__combo-right" aria-label="Increase" style={{flex:'0 0 auto'}}><Ic n="plus" /></button>
+    </div>
+  </div>
+</div>
+
+- Give every compartment an accessible name (`aria-label`). A compartment that is not a native `<button>` needs `role="button"` and `tabIndex={0}`, and must respond to Enter and Space.
+- Keep the label above the whole group, never inside a compartment.
+
 </section>
 
 <section className="block" id="states">

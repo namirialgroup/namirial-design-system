@@ -1,16 +1,184 @@
 ---
 title: Drawer
-description: Under development
+description: A panel that enters from an edge of the window, over a dimmed background, for content that needs attention without changing page.
 ---
 
-<Callout type="info">
-  Documentation for this component is currently under development. Please refer to Figma for the time being.
-</Callout>
+import { Ic } from '@/components/nm/icon';
 
-<iframe
-  style={{ border: "1px solid rgba(0, 0, 0, 0.1)" }}
-  width="100%"
-  height="500"
-  src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2F6TgR5olezPffDl3hSnApRR%2FNamirial-Design-Guidelines%3Fnode-id%3D18569-22310%26t%3DA4iJ2DseFw8ujuVP-1"
-  allowFullScreen
-/>
+<p className="eyebrow">Components · Wrapper</p>
+
+<p className="lede">A <strong>drawer</strong> is a panel that enters from an edge of the window, over a dimmed background. It holds content that needs the user's attention without changing page, such as the detail of an item or a form.</p>
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center'}}><div className="drw-win drw-win--z5"><div className="drw-skel"><span /><span /><span /><span /><span /></div><div className="drw-blanket" /><div className="drw-panel drw-panel--right drw-panel--w-md"><div className="drw-panel__head"><span className="drw-panel__title">Drawer title</span><span className="drw-panel__close"><Ic n="x" s={24} /></span></div><div className="drw-panel__body">The content slot accepts any content: text, a form, a list, a table.</div><div className="drw-panel__foot"><span className="nm-button nm-button--secondary nm-button--sm">Cancel</span><span className="nm-button nm-button--primary nm-button--sm">Save</span></div></div></div></div></div>
+
+<section className="block" id="overview">
+
+## Overview
+
+### When to use
+
+- To show the detail of an item, or to edit it, while the user stays in the page behind.
+- For a form or a set of options that needs more space than a [Popover](/docs/v2/components/messaging/popover).
+
+### When not to use
+
+- For a short message or a decision that must stop the user: use a [Dialog](/docs/v2/components/messaging/dialogs).
+- For content that the user needs to see all the time: put it in the page.
+
+</section>
+
+<section className="block" id="position-size">
+
+## Position and size
+
+The drawer has **eight variants**: four positions and two sizes. It is anchored to an edge of the window and takes the **full height** (right and left) or the **full width** (top and bottom). The size is the other side:
+
+| Position | Default | Large |
+|---|---|---|
+| Right, Left | `480px` wide (`--size-layout-md`) | `800px` wide (`--size-layout-xl`) |
+| Top, Bottom | `320px` high (`--size-layout-sm`) | `560px` high (`--size-layout-lg`) |
+
+The examples show the window at a reduced scale.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center'}}><div className="drw-grid"><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Right</span><div className="drw-win drw-win--z3"><div className="drw-skel"><span /><span /><span /><span /><span /></div><div className="drw-blanket" /><div className="drw-panel drw-panel--right drw-panel--w-md"><div className="drw-panel__head"><span className="drw-panel__title">Drawer title</span><span className="drw-panel__close"><Ic n="x" s={24} /></span></div><div className="drw-panel__body">The content slot accepts any content: text, a form, a list, a table.</div><div className="drw-panel__foot"><span className="nm-button nm-button--secondary nm-button--sm">Cancel</span><span className="nm-button nm-button--primary nm-button--sm">Save</span></div></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Left</span><div className="drw-win drw-win--z3"><div className="drw-skel"><span /><span /><span /><span /><span /></div><div className="drw-blanket" /><div className="drw-panel drw-panel--left drw-panel--w-md"><div className="drw-panel__head"><span className="drw-panel__title">Drawer title</span><span className="drw-panel__close"><Ic n="x" s={24} /></span></div><div className="drw-panel__body">The content slot accepts any content: text, a form, a list, a table.</div><div className="drw-panel__foot"><span className="nm-button nm-button--secondary nm-button--sm">Cancel</span><span className="nm-button nm-button--primary nm-button--sm">Save</span></div></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Top</span><div className="drw-win drw-win--z3"><div className="drw-skel"><span /><span /><span /><span /><span /></div><div className="drw-blanket" /><div className="drw-panel drw-panel--top drw-panel--h-sm"><div className="drw-panel__head"><span className="drw-panel__title">Drawer title</span><span className="drw-panel__close"><Ic n="x" s={24} /></span></div><div className="drw-panel__body">The content slot accepts any content: text, a form, a list, a table.</div><div className="drw-panel__foot"><span className="nm-button nm-button--secondary nm-button--sm">Cancel</span><span className="nm-button nm-button--primary nm-button--sm">Save</span></div></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Bottom</span><div className="drw-win drw-win--z3"><div className="drw-skel"><span /><span /><span /><span /><span /></div><div className="drw-blanket" /><div className="drw-panel drw-panel--bottom drw-panel--h-sm"><div className="drw-panel__head"><span className="drw-panel__title">Drawer title</span><span className="drw-panel__close"><Ic n="x" s={24} /></span></div><div className="drw-panel__body">The content slot accepts any content: text, a form, a list, a table.</div><div className="drw-panel__foot"><span className="nm-button nm-button--secondary nm-button--sm">Cancel</span><span className="nm-button nm-button--primary nm-button--sm">Save</span></div></div></div></div></div></div></div>
+
+The **Large** size, here for the right and the bottom positions:
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center'}}><div className="drw-grid"><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Right, Large</span><div className="drw-win drw-win--z3"><div className="drw-skel"><span /><span /><span /><span /><span /></div><div className="drw-blanket" /><div className="drw-panel drw-panel--right drw-panel--w-xl"><div className="drw-panel__head"><span className="drw-panel__title">Drawer title</span><span className="drw-panel__close"><Ic n="x" s={24} /></span></div><div className="drw-panel__body">The content slot accepts any content: text, a form, a list, a table.</div><div className="drw-panel__foot"><span className="nm-button nm-button--secondary nm-button--sm">Cancel</span><span className="nm-button nm-button--primary nm-button--sm">Save</span></div></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Bottom, Large</span><div className="drw-win drw-win--z3"><div className="drw-skel"><span /><span /><span /><span /><span /></div><div className="drw-blanket" /><div className="drw-panel drw-panel--bottom drw-panel--h-lg"><div className="drw-panel__head"><span className="drw-panel__title">Drawer title</span><span className="drw-panel__close"><Ic n="x" s={24} /></span></div><div className="drw-panel__body">The content slot accepts any content: text, a form, a list, a table.</div><div className="drw-panel__foot"><span className="nm-button nm-button--secondary nm-button--sm">Cancel</span><span className="nm-button nm-button--primary nm-button--sm">Save</span></div></div></div></div></div></div></div>
+
+</section>
+
+<section className="block" id="anatomy">
+
+## Anatomy
+
+The drawer has the same structure in all the variants. The corners are square (`0`).
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center'}}><div className="drw-panel drw-panel--solo"><div className="drw-panel__head"><span className="drw-panel__title">Drawer title</span><span className="drw-panel__close"><Ic n="x" s={24} /></span></div><div className="drw-panel__body">The content slot accepts any content: text, a form, a list, a table.</div><div className="drw-panel__foot"><span className="nm-button nm-button--secondary nm-button--sm">Cancel</span><span className="nm-button nm-button--primary nm-button--sm">Save</span></div></div></div></div>
+
+- The **header** is `58px` high, with `16px` of padding (`--spacing-md`). On the left there is the **title** in `20px` SemiBold (`--font-size-xl`, `--theme-foreground`). On the right there is the **close button**, an `x` icon of `24px`, `16px` from the edge.
+- The **content** is a slot that takes the rest of the space and accepts **any content**. The padding is `24px` (`--spacing-lg`). The example text is `14px` Regular in `--theme-foreground-muted`.
+- The **footer** is `56px` high, with the buttons aligned to the **right**: small buttons (`32px`), one secondary and one primary, `12px` apart, with `12px` of vertical padding. A third button can be added, for a maximum of three.
+- A `1px` line in `--theme-border` separates the header from the content, and the content from the footer.
+
+### Scroll
+
+When the content is longer than the panel, the **content scrolls**. The header and the footer stay **fixed**: they are outside the content slot.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center'}}><div className="drw-panel drw-panel--solo"><div className="drw-panel__head"><span className="drw-panel__title">Drawer title</span><span className="drw-panel__close"><Ic n="x" s={24} /></span></div><div className="drw-panel__body">The content slot accepts any content. When it is longer than the panel, the content scrolls and the header and the footer stay in place. The content slot accepts any content. When it is longer than the panel, the content scrolls and the header and the footer stay in place. The content slot accepts any content. When it is longer than the panel, the content scrolls and the header and the footer stay in place. The content slot accepts any content. When it is longer than the panel, the content scrolls and the header and the footer stay in place. The content slot accepts any content. When it is longer than the panel, the content scrolls and the header and the footer stay in place. The content slot accepts any content. When it is longer than the panel, the content scrolls and the header and the footer stay in place.</div><div className="drw-panel__foot"><span className="nm-button nm-button--secondary nm-button--sm">Cancel</span><span className="nm-button nm-button--primary nm-button--sm">Save</span></div></div></div></div>
+
+</section>
+
+<section className="block" id="backdrop">
+
+## Backdrop and closing
+
+Behind the panel there is the **blanket**, which covers the whole window. Its token is `--theme-blanket`.
+
+The drawer closes with the **close button** in the header and with the **footer buttons**. Clicking the blanket can close it too, and it depends on the case:
+
+- it is **expected** when the drawer is not in edit mode, for example in a detail view;
+- with **unsaved changes** the drawer does **not** close from the blanket: the user closes it explicitly.
+
+The drawer enters and leaves the window with an animation. The animation exists but it is **not defined in Figma**: there is no duration or curve to report yet.
+
+The panel has **no focus ring of its own**: the ring stays on the interactive elements inside it.
+
+</section>
+
+<section className="block" id="colors">
+
+## Colors and shadow
+
+The fill is `--theme-background`, the border and the lines are `--theme-border`, and the shadow is `shadow/first-floor` (`0 4px 16px` with `--theme-shadow`). The title and the close icon use `--theme-foreground`. The buttons in the footer follow the [Button](/docs/v2/components/actions/button) tokens.
+
+</section>
+
+<section className="block" id="dark">
+
+## Light & dark theme
+
+Light and dark use the same tokens, with different values: the sizes, the header, the padding and the footer are identical.
+
+<div className="theme-pair">
+<div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',flexDirection:'column',alignItems:'stretch'}}><div className="drw-panel drw-panel--solo drw-panel--fit"><div className="drw-panel__head"><span className="drw-panel__title">Drawer title</span><span className="drw-panel__close"><Ic n="x" s={24} /></span></div><div className="drw-panel__body">The content slot accepts any content: text, a form, a list, a table.</div><div className="drw-panel__foot"><span className="nm-button nm-button--secondary nm-button--sm">Cancel</span><span className="nm-button nm-button--primary nm-button--sm">Save</span></div></div></div></div>
+<div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',flexDirection:'column',alignItems:'stretch'}}><div className="drw-panel drw-panel--solo drw-panel--fit"><div className="drw-panel__head"><span className="drw-panel__title">Drawer title</span><span className="drw-panel__close"><Ic n="x" s={24} /></span></div><div className="drw-panel__body">The content slot accepts any content: text, a form, a list, a table.</div><div className="drw-panel__foot"><span className="nm-button nm-button--secondary nm-button--sm">Cancel</span><span className="nm-button nm-button--primary nm-button--sm">Save</span></div></div></div></div>
+</div>
+
+</section>
+
+<section className="block" id="dodont">
+
+## Do & don't
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{pointerEvents:'none'}}><div className="drw-panel drw-panel--solo drw-panel--fit"><div className="drw-panel__head"><span className="drw-panel__title">Drawer title</span><span className="drw-panel__close"><Ic n="x" s={24} /></span></div><div className="drw-panel__body">Short content.</div><div className="drw-panel__foot"><span className="nm-button nm-button--secondary nm-button--sm">Cancel</span><span className="nm-button nm-button--primary nm-button--sm">Save</span></div></div></div><div className="desc">Put one primary button in the footer, next to a secondary one.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{pointerEvents:'none'}}><div className="drw-panel drw-panel--solo drw-panel--fit"><div className="drw-panel__head"><span className="drw-panel__title">Drawer title</span><span className="drw-panel__close"><Ic n="x" s={24} /></span></div><div className="drw-panel__body">Short content.</div><div className="drw-panel__foot"><span className="nm-button nm-button--primary nm-button--sm">Cancel</span><span className="nm-button nm-button--primary nm-button--sm">Save</span></div></div></div><div className="desc">Don't put two primary buttons side by side: the emphasis cancels itself out.</div></div>
+</div>
+
+</section>
+
+<section className="block" id="accessibility">
+
+## Accessibility
+
+These roles come from standard patterns. They are not drawn in Figma.
+
+- The drawer has `role="dialog"` and `aria-modal="true"`, with `aria-labelledby` that points at the title.
+- When it opens, the focus moves **inside** the drawer, and it stays inside while the drawer is open. The page behind cannot be reached.
+- When it closes, the focus returns to the element that opened it.
+- `Escape` closes the drawer, except when there are unsaved changes: then the drawer follows the same rule as the blanket.
+- The close button is a real `<button>` with an accessible name (`aria-label="Close"`).
+- If the content scrolls, the scrolling area must be reachable with the keyboard.
+- Focus: the standard [focus ring](/docs/v2/accessibility#focus-ring) is drawn on the interactive elements inside the panel.
+
+</section>
+
+<section className="block" id="tokens">
+
+## Token reference
+
+<table className="tokens-table">
+<thead><tr><th>Token</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td className="tok">--size-layout-md</td><td>Width, Default (right and left)</td></tr>
+<tr><td className="tok">--size-layout-xl</td><td>Width, Large (right and left)</td></tr>
+<tr><td className="tok">--size-layout-sm</td><td>Height, Default (top and bottom)</td></tr>
+<tr><td className="tok">--size-layout-lg</td><td>Height, Large (top and bottom)</td></tr>
+<tr><td className="tok">--theme-blanket</td><td>Dimmed background</td></tr>
+<tr><td className="tok">--theme-background</td><td>Fill of the panel</td></tr>
+<tr><td className="tok">--theme-border</td><td>Border and lines between the parts</td></tr>
+<tr><td className="tok">--theme-shadow</td><td>Shadow (<code>shadow/first-floor</code>)</td></tr>
+<tr><td className="tok">--theme-foreground</td><td>Title and close icon</td></tr>
+<tr><td className="tok">--theme-foreground-muted</td><td>Text of the content</td></tr>
+<tr><td className="tok">--spacing-md, --spacing-lg</td><td>Padding of the header and the footer, padding of the content</td></tr>
+<tr><td className="tok">--font-size-xl</td><td>Title</td></tr>
+</tbody>
+</table>
+
+</section>
+
+<section className="block" id="code-usage">
+
+## Implementation
+
+The drawer is not available as ready-made classes in `namirial-theme.css` yet: compose it from the tokens above.
+
+```html
+<link rel="stylesheet" href="namirial-theme.css">
+
+<div class="drawer-blanket"></div>
+<section class="drawer drawer--right" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <header>
+    <h2 id="drawer-title">Drawer title</h2>
+    <button type="button" aria-label="Close">…</button>
+  </header>
+  <div class="drawer__content">…</div>
+  <footer>
+    <button type="button" class="nm-button nm-button--secondary nm-button--sm">Cancel</button>
+    <button type="button" class="nm-button nm-button--primary nm-button--sm">Save</button>
+  </footer>
+</section>
+```
+
+</section>

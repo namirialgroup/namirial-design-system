@@ -1,16 +1,155 @@
 ---
 title: Card
-description: Under development
+description: A container that groups related content and its actions.
 ---
 
-<Callout type="info">
-  Documentation for this component is currently under development. Please refer to Figma for the time being.
-</Callout>
+import { Ic } from '@/components/nm/icon';
 
-<iframe
-  style={{ border: "1px solid rgba(0, 0, 0, 0.1)" }}
-  width="100%"
-  height="500"
-  src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2F6TgR5olezPffDl3hSnApRR%2FNamirial-Design-Guidelines%3Fnode-id%3D18569-21469%26t%3DA4iJ2DseFw8ujuVP-1"
-  allowFullScreen
-/>
+<p className="eyebrow">Components · Wrapper</p>
+
+<p className="lede">A <strong>card</strong> groups related content and its actions in one container. It shows one object, such as a document, a product or a summary, with a header, a body and a footer.</p>
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%'}}><div className="crd-row"><div className="crd"><div className="crd__head"><span className="crd__slot"><Ic n="file-text" s={24} /></span><span className="crd__title">Card title</span><span className="nm-button nm-button--ghost nm-button--accent nm-button--xs">More</span></div><div className="crd__body">Body slot. It accepts any content: text, a list, a form, a chart.</div><div className="crd__foot"><span className="nm-button nm-button--secondary nm-button--sm">Secondary</span><span className="nm-button nm-button--primary nm-button--sm">Primary</span></div></div><div className="crd"><div className="crd__cover"><Ic n="image" s={32} /></div><div className="crd__body">Body slot. It accepts any content: text, a list, a form, a chart.</div><div className="crd__foot"><span className="nm-button nm-button--secondary nm-button--sm">Secondary</span><span className="nm-button nm-button--primary nm-button--sm">Primary</span></div></div></div></div></div>
+
+<section className="block" id="overview">
+
+## Overview
+
+### When to use
+
+- To show one object with its content and its actions.
+- To put side by side several objects of the same kind, such as the documents of a folder.
+
+### When not to use
+
+- For content that is only text in the page: write it in the page.
+- For a block that opens and closes: use [Collapse](/docs/v2/components/data-display/collapse).
+- For a card that the user chooses as an option or as a link: use the [Action card](/docs/v2/components/wrapper/action-card).
+
+</section>
+
+<section className="block" id="variants">
+
+## Variants
+
+The card has **three variants**: Default, With cover and Compact. Every variant has the `shadow/first-floor` shadow (`0 4px 16px` with `--theme-shadow`, the same as the [Message](/docs/v2/components/messaging/message)) and an **optional** `1px` border (see [Border](#border)). The fill is `--theme-background`. A card has three parts, **header**, **body** and **footer**.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%'}}><div className="crd-row"><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Default</span><div className="crd"><div className="crd__head"><span className="crd__slot"><Ic n="file-text" s={24} /></span><span className="crd__title">Card title</span><span className="nm-button nm-button--ghost nm-button--accent nm-button--xs">More</span></div><div className="crd__body">Body slot. It accepts any content: text, a list, a form, a chart.</div><div className="crd__foot"><span className="nm-button nm-button--secondary nm-button--sm">Secondary</span><span className="nm-button nm-button--primary nm-button--sm">Primary</span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>With cover</span><div className="crd"><div className="crd__cover"><Ic n="image" s={32} /></div><div className="crd__body">Body slot. It accepts any content: text, a list, a form, a chart.</div><div className="crd__foot"><span className="nm-button nm-button--secondary nm-button--sm">Secondary</span><span className="nm-button nm-button--primary nm-button--sm">Primary</span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Compact</span><div className="crd crd--compact"><div className="crd__head"><span className="crd__slot"><Ic n="file-text" s={24} /></span><span className="crd__title">Card title</span><span className="nm-button nm-button--ghost nm-button--accent nm-button--xs">More</span></div><div className="crd__body">Body slot. It accepts any content: text, a list, a form, a chart.</div><div className="crd__foot"><span className="nm-button nm-button--secondary nm-button--sm">Secondary</span><span className="nm-button nm-button--primary nm-button--sm">Primary</span></div></div></div></div></div></div>
+
+### Default
+
+The Default card is `246px` wide. The corners use `--radius-xl` (`24px`) and the padding is `16px` (`--spacing-md`). A `1px` line in `--theme-border` separates one part from the next.
+
+- The **header** is `56px` high. On the left there is a `24px` slot for an icon, then the **title** in `16px` SemiBold (`--theme-foreground`). A **description** can be turned on below the title, and it is off by default. On the right there is a slot with a ghost accent **More** button: extra small (`24px` high, `12px` text), with the color `--nm-button-ghost-accent-fg`.
+- The **body** is a slot that accepts **any content**. The example text is `14px` Regular in `--theme-foreground-secondary`.
+- The **footer** is `64px` high and holds small buttons (`32px`): one secondary and one primary. A third button can be added, for a maximum of three.
+
+### With cover
+
+The With cover card has **no header**. At the top there is an **image slot**, `120px` high and as wide as the card. Below it come the body and the footer, as in the Default card. Corners, border, shadow, lines between the parts and footer buttons are the same as in the Default card.
+
+### Compact
+
+The Compact card has the same structure as the Default one, in a smaller size: `230px` wide, with a `40px` header, `8px` of padding and a `48px` footer. The corners use `--radius-lg` (`20px`). It has the shadow and the optional border, but **no lines between the parts**.
+
+</section>
+
+<section className="block" id="border">
+
+## Border
+
+The outer border is **optional** and it is available in **all three variants**: it is not mandatory. Use it when the card needs to stand out from the background, and leave it out when the shadow is enough. The card keeps the same size with or without the border.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%'}}><div className="crd-row"><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Default · with border</span><div className="crd"><div className="crd__head"><span className="crd__slot"><Ic n="file-text" s={24} /></span><span className="crd__title">Card title</span><span className="nm-button nm-button--ghost nm-button--accent nm-button--xs">More</span></div><div className="crd__body">Body slot. It accepts any content: text, a list, a form, a chart.</div><div className="crd__foot"><span className="nm-button nm-button--secondary nm-button--sm">Secondary</span><span className="nm-button nm-button--primary nm-button--sm">Primary</span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Default · no border</span><div className="crd crd--no-border"><div className="crd__head"><span className="crd__slot"><Ic n="file-text" s={24} /></span><span className="crd__title">Card title</span><span className="nm-button nm-button--ghost nm-button--accent nm-button--xs">More</span></div><div className="crd__body">Body slot. It accepts any content: text, a list, a form, a chart.</div><div className="crd__foot"><span className="nm-button nm-button--secondary nm-button--sm">Secondary</span><span className="nm-button nm-button--primary nm-button--sm">Primary</span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>With cover · with border</span><div className="crd"><div className="crd__cover"><Ic n="image" s={32} /></div><div className="crd__body">Body slot. It accepts any content: text, a list, a form, a chart.</div><div className="crd__foot"><span className="nm-button nm-button--secondary nm-button--sm">Secondary</span><span className="nm-button nm-button--primary nm-button--sm">Primary</span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>With cover · no border</span><div className="crd crd--no-border"><div className="crd__cover"><Ic n="image" s={32} /></div><div className="crd__body">Body slot. It accepts any content: text, a list, a form, a chart.</div><div className="crd__foot"><span className="nm-button nm-button--secondary nm-button--sm">Secondary</span><span className="nm-button nm-button--primary nm-button--sm">Primary</span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Compact · with border</span><div className="crd crd--compact"><div className="crd__head"><span className="crd__slot"><Ic n="file-text" s={24} /></span><span className="crd__title">Card title</span><span className="nm-button nm-button--ghost nm-button--accent nm-button--xs">More</span></div><div className="crd__body">Body slot. It accepts any content: text, a list, a form, a chart.</div><div className="crd__foot"><span className="nm-button nm-button--secondary nm-button--sm">Secondary</span><span className="nm-button nm-button--primary nm-button--sm">Primary</span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Compact · no border</span><div className="crd crd--compact crd--no-border"><div className="crd__head"><span className="crd__slot"><Ic n="file-text" s={24} /></span><span className="crd__title">Card title</span><span className="nm-button nm-button--ghost nm-button--accent nm-button--xs">More</span></div><div className="crd__body">Body slot. It accepts any content: text, a list, a form, a chart.</div><div className="crd__foot"><span className="nm-button nm-button--secondary nm-button--sm">Secondary</span><span className="nm-button nm-button--primary nm-button--sm">Primary</span></div></div></div></div></div></div>
+
+### Border by intent
+
+The border is `1px` and its color follows the **intent**. Besides the neutral card (primary), a card can have the intent of its message: a **negative** card for an error, a **positive** card for a success, and so on. The border gives the card this meaning.
+
+The intents are **primary** (the default, the same as secondary), **accent**, **info**, **positive**, **negative** and **warning**. The color is the `additional` token of the intent, `--callout-{intent}-additional` (Figma: `callout-alt/additional`). It changes with the theme: the `700` step of the scale in light and the `300` step in dark.
+
+Color alone does not carry the meaning. Say it also in the content of the card: with a title, an icon or a text.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%'}}><div className="crd-row"><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Primary/Secondary</span><div className="crd crd--primary"><div className="crd__head"><span className="crd__slot"><Ic n="file-text" s={24} /></span><span className="crd__title">Primary</span><span className="nm-button nm-button--ghost nm-button--accent nm-button--xs">More</span></div><div className="crd__body">The border takes the color of the intent.</div><div className="crd__foot"><span className="nm-button nm-button--secondary nm-button--sm">Action</span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>accent</span><div className="crd crd--accent"><div className="crd__head"><span className="crd__slot"><Ic n="file-text" s={24} /></span><span className="crd__title">Accent</span><span className="nm-button nm-button--ghost nm-button--accent nm-button--xs">More</span></div><div className="crd__body">The border takes the color of the intent.</div><div className="crd__foot"><span className="nm-button nm-button--secondary nm-button--sm">Action</span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>info</span><div className="crd crd--info"><div className="crd__head"><span className="crd__slot"><Ic n="file-text" s={24} /></span><span className="crd__title">Info</span><span className="nm-button nm-button--ghost nm-button--accent nm-button--xs">More</span></div><div className="crd__body">The border takes the color of the intent.</div><div className="crd__foot"><span className="nm-button nm-button--secondary nm-button--sm">Action</span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>positive</span><div className="crd crd--positive"><div className="crd__head"><span className="crd__slot"><Ic n="file-text" s={24} /></span><span className="crd__title">Positive</span><span className="nm-button nm-button--ghost nm-button--accent nm-button--xs">More</span></div><div className="crd__body">The border takes the color of the intent.</div><div className="crd__foot"><span className="nm-button nm-button--secondary nm-button--sm">Action</span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>negative</span><div className="crd crd--negative"><div className="crd__head"><span className="crd__slot"><Ic n="file-text" s={24} /></span><span className="crd__title">Negative</span><span className="nm-button nm-button--ghost nm-button--accent nm-button--xs">More</span></div><div className="crd__body">The border takes the color of the intent.</div><div className="crd__foot"><span className="nm-button nm-button--secondary nm-button--sm">Action</span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>warning</span><div className="crd crd--warning"><div className="crd__head"><span className="crd__slot"><Ic n="file-text" s={24} /></span><span className="crd__title">Warning</span><span className="nm-button nm-button--ghost nm-button--accent nm-button--xs">More</span></div><div className="crd__body">The border takes the color of the intent.</div><div className="crd__foot"><span className="nm-button nm-button--secondary nm-button--sm">Action</span></div></div></div></div></div></div>
+
+</section>
+
+<section className="block" id="dark">
+
+## Light & dark theme
+
+Light and dark use the same tokens and change only with the theme.
+
+<div className="theme-pair">
+<div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',flexDirection:'column',alignItems:'center',gap:'16px'}}><div className="crd" style={{'--crd-w':'100%'}}><div className="crd__head"><span className="crd__slot"><Ic n="file-text" s={24} /></span><span className="crd__title">Card title</span><span className="nm-button nm-button--ghost nm-button--accent nm-button--xs">More</span></div><div className="crd__body">Body slot. It accepts any content: text, a list, a form, a chart.</div><div className="crd__foot"><span className="nm-button nm-button--secondary nm-button--sm">Secondary</span><span className="nm-button nm-button--primary nm-button--sm">Primary</span></div></div><div className="crd crd--compact" style={{'--crd-w':'100%'}}><div className="crd__head"><span className="crd__slot"><Ic n="file-text" s={24} /></span><span className="crd__title">Card title</span><span className="nm-button nm-button--ghost nm-button--accent nm-button--xs">More</span></div><div className="crd__body">Body slot. It accepts any content: text, a list, a form, a chart.</div><div className="crd__foot"><span className="nm-button nm-button--secondary nm-button--sm">Secondary</span><span className="nm-button nm-button--primary nm-button--sm">Primary</span></div></div></div></div>
+<div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',flexDirection:'column',alignItems:'center',gap:'16px'}}><div className="crd" style={{'--crd-w':'100%'}}><div className="crd__head"><span className="crd__slot"><Ic n="file-text" s={24} /></span><span className="crd__title">Card title</span><span className="nm-button nm-button--ghost nm-button--accent nm-button--xs">More</span></div><div className="crd__body">Body slot. It accepts any content: text, a list, a form, a chart.</div><div className="crd__foot"><span className="nm-button nm-button--secondary nm-button--sm">Secondary</span><span className="nm-button nm-button--primary nm-button--sm">Primary</span></div></div><div className="crd crd--compact" style={{'--crd-w':'100%'}}><div className="crd__head"><span className="crd__slot"><Ic n="file-text" s={24} /></span><span className="crd__title">Card title</span><span className="nm-button nm-button--ghost nm-button--accent nm-button--xs">More</span></div><div className="crd__body">Body slot. It accepts any content: text, a list, a form, a chart.</div><div className="crd__foot"><span className="nm-button nm-button--secondary nm-button--sm">Secondary</span><span className="nm-button nm-button--primary nm-button--sm">Primary</span></div></div></div></div>
+</div>
+
+</section>
+
+<section className="block" id="dodont">
+
+## Do & don't
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{pointerEvents:'none'}}><div className="crd" style={{'--crd-w':'100%'}}><div className="crd__head"><span className="crd__slot"><Ic n="file-text" s={24} /></span><span className="crd__title">Card title</span><span className="nm-button nm-button--ghost nm-button--accent nm-button--xs">More</span></div><div className="crd__body">Body slot. It accepts any content: text, a list, a form, a chart.</div><div className="crd__foot"><span className="nm-button nm-button--secondary nm-button--sm">Cancel</span><span className="nm-button nm-button--primary nm-button--sm">Save</span></div></div></div><div className="desc">Put one primary button in the footer, next to a secondary one.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{pointerEvents:'none'}}><div className="crd" style={{'--crd-w':'100%'}}><div className="crd__head"><span className="crd__slot"><Ic n="file-text" s={24} /></span><span className="crd__title">Card title</span><span className="nm-button nm-button--ghost nm-button--accent nm-button--xs">More</span></div><div className="crd__body">Body slot. It accepts any content: text, a list, a form, a chart.</div><div className="crd__foot"><span className="nm-button nm-button--primary nm-button--sm">Cancel</span><span className="nm-button nm-button--primary nm-button--sm">Save</span></div></div></div><div className="desc">Don't put two primary buttons side by side: the emphasis cancels itself out.</div></div>
+</div>
+
+</section>
+
+<section className="block" id="accessibility">
+
+## Accessibility
+
+These roles come from standard patterns. They are not drawn in Figma.
+
+- Write the title as a **heading** at the right level for the page (`<h3>`, for example).
+- A **More** button needs a name that says what it opens (`aria-label="More about Contract 2026"`): several cards in a page would otherwise have the same name.
+- An image in the cover has a text alternative (`alt`). If it is only decoration, use `alt=""`.
+- Buttons in the footer follow the [Button](/docs/v2/components/actions/button) rules. Keyboard: Tab and Shift+Tab move between the buttons of the card.
+
+</section>
+
+<section className="block" id="tokens">
+
+## Token reference
+
+<table className="tokens-table">
+<thead><tr><th>Token</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td className="tok">--theme-background</td><td>Fill of the card</td></tr>
+<tr><td className="tok">--callout-&#123;intent&#125;-additional</td><td>Optional outer border. Use the token of the intent: <code>--callout-primary-additional</code> (default), accent, info, positive, negative, warning (Figma: callout-alt/additional)</td></tr>
+<tr><td className="tok">--theme-border</td><td>Lines between the parts (Default and With cover)</td></tr>
+<tr><td className="tok">--theme-shadow</td><td>Shadow (<code>shadow/first-floor</code>)</td></tr>
+<tr><td className="tok">--theme-foreground</td><td>Title and icon</td></tr>
+<tr><td className="tok">--theme-foreground-secondary</td><td>Body text</td></tr>
+<tr><td className="tok">--nm-button-ghost-accent-fg</td><td>Label of the More button</td></tr>
+</tbody>
+</table>
+
+</section>
+
+<section className="block" id="code-usage">
+
+## Implementation
+
+The card is not available as ready-made classes in `namirial-theme.css` yet: compose it from the tokens above.
+
+```html
+<link rel="stylesheet" href="namirial-theme.css">
+
+<article class="card">
+  <header>
+    <h3>Card title</h3>
+    <button type="button" class="nm-button nm-button--ghost nm-button--accent nm-button--xs" aria-label="More about Card title">More</button>
+  </header>
+  <div>…</div>
+  <footer>
+    <button type="button" class="nm-button nm-button--secondary nm-button--sm">Secondary</button>
+    <button type="button" class="nm-button nm-button--primary nm-button--sm">Primary</button>
+  </footer>
+</article>
+```
+
+</section>
