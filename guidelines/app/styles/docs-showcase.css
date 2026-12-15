@@ -1651,7 +1651,11 @@ section.block p.caption {
 .avt { --avt-bg: var(--palette-accent-900); --avt-fg: var(--palette-accent-200); --avt-hover-bg: var(--palette-accent-950); --avt-active-bg: var(--palette-accent-800); --avt-ro-bg: var(--palette-neutral-100); --avt-ro-fg: var(--palette-accent-900); }
 .dark .avt, [data-theme='dark'] .avt { --avt-bg: var(--palette-accent-100); --avt-fg: var(--palette-accent-800); --avt-hover-bg: var(--palette-accent-50); --avt-active-bg: var(--palette-accent-200); --avt-ro-bg: var(--palette-neutral-900); --avt-ro-fg: var(--palette-accent-100); }
 [data-theme='light'] .avt { --avt-bg: var(--palette-accent-900); --avt-fg: var(--palette-accent-200); --avt-hover-bg: var(--palette-accent-950); --avt-active-bg: var(--palette-accent-800); --avt-ro-bg: var(--palette-neutral-100); --avt-ro-fg: var(--palette-accent-900); }
-.avt { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; padding: 0; overflow: hidden; border: 0; border-radius: var(--radius-full); background-color: var(--avt-bg); color: var(--avt-fg); font-family: var(--font-family); font-size: 20px; line-height: 25px; font-weight: var(--font-weight-semibold); text-align: center; cursor: pointer; }
+.avt { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; padding: 0; overflow: hidden; border: 0; border-radius: var(--radius-full); background-color: var(--avt-bg); color: var(--avt-fg); font-family: var(--font-family); font-size: var(--font-size-150); line-height: 30px; font-weight: var(--font-weight-semibold); text-align: center; cursor: pointer; }
+.avt--xs { width: 24px; height: 24px; font-size: var(--font-size-xs); line-height: 16px; }
+.avt--sm { width: 32px; height: 32px; font-size: var(--font-size-lg); line-height: 24px; }
+.avt--lg { width: 48px; height: 48px; font-size: var(--font-size-175); line-height: 36px; }
+.avt--xl { width: 56px; height: 56px; font-size: var(--font-size-200); line-height: 40px; }
 .avt:hover, .avt--hover { background-color: var(--avt-hover-bg); }
 .avt:active, .avt--active { background-color: var(--avt-active-bg); box-shadow: 0 0 0 var(--border-bold) var(--nm-input-active-ring); }
 .avt:focus-visible { outline: 2px solid var(--theme-focus); outline-offset: 2px; }

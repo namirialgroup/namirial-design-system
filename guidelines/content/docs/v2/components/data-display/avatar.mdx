@@ -7,7 +7,7 @@ import { Ic } from '@/components/nm/icon';
 
 <p className="eyebrow">Components · Data display</p>
 
-<p className="lede">An avatar is a small circle that identifies a person or an account with its <strong>initials</strong>. It has one size and four states (default, hover, active and read-only), and it changes color with the theme. The theme has no avatar tokens or classes yet: the examples below use the <code>avatar/*</code> values from Figma, mapped to the palette tokens in <code>namirial-theme.css</code>.</p>
+<p className="lede">An avatar is a small circle that identifies a person or an account with its <strong>initials</strong>. It comes in five sizes (the default is `md`, 40px) and four states (default, hover, active and read-only), and it changes color with the theme. The theme has no avatar tokens or classes yet: the examples below use the <code>avatar/*</code> values from Figma, mapped to the palette tokens in <code>namirial-theme.css</code>.</p>
 
 <div className="hero-stage">
   <button type="button" className="avt" aria-label="Account menu for Anna">A</button>
@@ -37,18 +37,54 @@ import { Ic } from '@/components/nm/icon';
 
 ## Anatomy
 
-An avatar is a circle with a **fixed** `40px` width and height (it never hugs its content) and the initials centered inside it: one or two letters.
+An avatar is a circle with a **fixed** width and height (it never hugs its content), `40px` in the default size, and the initials centered inside it: one or two letters.
 
 #### Tokens and values that drive each part
 
 | Part | Role | Source |
 |------|------|--------|
-| Container | Size | `--size-element-2xl` (40px), square |
-| Container | Shape | `--radius-full` |
+| Container | Size | `--size-element-2xl` (40px) by default, square. See [Sizes](#sizes) |
+| Container | Shape | `--radius-full` (Figma: `button/full-radius/corner`, 999px) |
 | Container | Fill | `avatar/background` (see the token reference) |
 | Initial | Color | `avatar/foreground` |
-| Initial | Style | Noto Sans, `20px` / SemiBold |
+| Initial | Style | Noto Sans, SemiBold. The font size follows the size of the avatar |
 | Initial | Content | One or two uppercase letters, centered. The width of the circle does not change with the number of letters |
+
+</section>
+
+<section className="block" id="sizes">
+
+## Sizes
+
+Five sizes, set with a modifier. **`md` is the default**: omit the modifier. The circle is always square and the font size grows with it.
+
+<div className="example">
+  <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'8px'}}><span className="avt avt--xs" aria-hidden="true">A</span><span className="caption">xs · 24</span></div>
+  <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'8px'}}><span className="avt avt--sm" aria-hidden="true">A</span><span className="caption">sm · 32</span></div>
+  <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'8px'}}><span className="avt" aria-hidden="true">A</span><span className="caption">md · 40</span></div>
+  <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'8px'}}><span className="avt avt--lg" aria-hidden="true">A</span><span className="caption">lg · 48</span></div>
+  <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'8px'}}><span className="avt avt--xl" aria-hidden="true">A</span><span className="caption">xl · 56</span></div>
+</div>
+
+| Size | Circle | Font size |
+|------|--------|-----------|
+| `xs` | `--size-element-lg` (24px) | `--font-size-xs` (12px) |
+| `sm` | `--size-element-xl` (32px) | `--font-size-lg` (18px) |
+| `md` (default) | `--size-element-2xl` (40px) | `--font-size-150` (24px) |
+| `lg` | `--size-element-3xl` (48px) | `--font-size-175` (28px) |
+| `xl` | `--size-element-4xl` (56px) | `--font-size-200` (32px) |
+
+#### Which size to use
+
+- **`md`** is the default, for the signed-in user menu and anywhere the avatar is the main identification.
+- **`xs` and `sm`** are for dense places such as table rows, lists and similar compact layouts, where the avatar sits next to a name.
+
+<div className="example stacked" style={{alignItems:'flex-start'}}>
+  <div style={{display:'flex',alignItems:'center',gap:'8px',fontFamily:'var(--font-family)',fontSize:'14px'}}><span className="avt avt--xs avt--readonly" aria-hidden="true">AM</span><span>Alex Morgan</span></div>
+  <div style={{display:'flex',alignItems:'center',gap:'8px',fontFamily:'var(--font-family)',fontSize:'14px'}}><span className="avt avt--sm avt--readonly" aria-hidden="true">AM</span><span>Alex Morgan</span></div>
+</div>
+
+<p className="caption">In a row, next to the name: the avatar is read-only because it only identifies the person.</p>
 
 </section>
 
@@ -200,8 +236,9 @@ The theme has no avatar tokens yet. The values below are the Figma `avatar/*` va
 <tr><td className="tok">avatar/read-only/background</td><td>Fill, read-only</td><td>neutral-100</td><td>neutral-900</td></tr>
 <tr><td className="tok">avatar/read-only/foreground</td><td>Initial, read-only</td><td>accent-900</td><td>accent-100</td></tr>
 <tr><td className="tok">--nm-input-active-ring</td><td>Ring, active</td><td colSpan={2}>Existing input token</td></tr>
-<tr><td className="tok">--size-element-2xl</td><td>Size</td><td colSpan={2}>40px</td></tr>
-<tr><td className="tok">--radius-full</td><td>Shape</td><td colSpan={2}>Circle</td></tr>
+<tr><td className="tok">avatar/font-size</td><td>Initial size</td><td colSpan={2}>12 / 18 / 24 / 28 / 32px, from `xs` to `xl`</td></tr>
+<tr><td className="tok">--size-element-lg … 4xl</td><td>Size</td><td colSpan={2}>24 / 32 / 40 / 48 / 56px, from `xs` to `xl`</td></tr>
+<tr><td className="tok">--radius-full</td><td>Shape</td><td colSpan={2}>Circle (Figma: <code>button/full-radius/corner</code>)</td></tr>
 </tbody>
 </table>
 

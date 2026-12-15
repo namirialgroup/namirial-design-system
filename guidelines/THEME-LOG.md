@@ -226,6 +226,8 @@ The theme has no filter classes. The docs page uses docs-only `.flt*` rules (doc
   | `--avatar-read-only-foreground` | avatar/read-only/foreground | `--palette-accent-900` | `--palette-accent-100` |
 
 - Classes to add: `.nm-avatar` (40px, `--radius-full`, padding `--spacing-xs`, 20px SemiBold, centered initial), states hover and active (active: 2px ring `--nm-input-active-ring`), `.nm-avatar--readonly` (no hover, active or pointer cursor). The docs use docs-only `.avt*` rules (docs-showcase.css) that map the tokens above locally; replace them when the classes exist, and update the "Implementation" and "Token reference" sections of the page.
-- Width is fixed at 40px (not hug): one or two letters are allowed. The docs drop the 8px horizontal padding so two letters stay centered.
-- Signed-in user (user menu, from the Design System LAB file, section "User menu - Final" 690-138833): docs-only `.avt-user*` rules. The menu uses the standard 40px avatar: there is no smaller size. No new tokens.
+- Sizes (Figma, 2026-12-15): `xs` 24, `sm` 32, `md` 40 (default), `lg` 48, `xl` 56; initial font size from the Figma variable `avatar/font-size` = 12, 18, 24, 28, 32 (`--font-size-xs`, `-lg`, `-150`, `-175`, `-200`). Classes to add: `.nm-avatar--xs/--sm/--lg/--xl` (md is the base). The docs describe the usage of `xs`, `sm` and `md` only; `lg` and `xl` are listed without usage guidance, by decision of the design lead.
+- Radius: Figma binds `button/full-radius/corner` (999px) instead of `radius/full`; same value as `--radius-full`, which the docs and the theme's full-radius buttons use. The theme has no separate token for it.
+- Width is fixed (not hug): one or two letters are allowed. The docs drop the 8px horizontal padding of Figma so two letters stay centered.
+- Signed-in user (user menu, from the Design System LAB file, section "User menu - Final" 690-138833): docs-only `.avt-user*` rules. The menu uses the default (md, 40px) avatar. No new tokens.
 - Not in Figma: focus ring (the docs use `--theme-focus`), image avatars, other sizes.
