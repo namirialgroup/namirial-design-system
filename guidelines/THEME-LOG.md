@@ -66,6 +66,17 @@ To add to the theme if the component ships:
 - Indicator: one element, absolute, 8px from the left edge of an item and 12px for a sub-item; 4x4 on hover, 2x24 selected, 0.3s transition. Only one item is selected and only one is hovered at a time; in the collapsed view the parent icon of a selected sub-item looks selected.
 - Back to main: only in a deeper sidenav; it is a plain ghost Button, no sidenav class needed.
 - Logo: the Figma logo is filled with `theme/visual/logo/neutral`, which is not synced to the theme (the `theme/visual/*` group is not exported yet). The demos use `--theme-foreground` (same value in light, #090908). Check the dark value before adding a token.
+- Tokens to add (Figma `side-nav-element/*`, Component collection, so `--nm-side-nav-element-*` referencing `--palette-*`; light / dark):
+
+  | Token | Figma variable | Light | Dark |
+  |---|---|---|---|
+  | `--nm-side-nav-element-foreground` | side-nav-element/foreground | surface-900 | surface-50 |
+  | `--nm-side-nav-element-hover-foreground` | side-nav-element/hover/foreground | surface-900 | surface-50 |
+  | `--nm-side-nav-element-hover-background` | side-nav-element/hover/background | neutral-100 | neutral-800 |
+  | `--nm-side-nav-element-hover-border` | side-nav-element/hover/border | neutral-100 | neutral-800 |
+  | `--nm-side-nav-element-selected-foreground` | side-nav-element/selected/foreground | accent-900 | accent-50 |
+  | `--nm-side-nav-element-selected-background` | side-nav-element/selected/background | neutral-50 | neutral-950 |
+  | `--nm-side-nav-element-selected-border` | side-nav-element/selected/border | neutral-100 | neutral-800 |
 
 ## Pager: tokens and classes missing from the theme (2026-12-14)
 
@@ -73,6 +84,7 @@ The Pager page is written from the skill and Figma (node 3207:9300). The theme h
 
 To add if the component ships: `--nm-nav-element-*` (or `--nm-pager-*`) tokens (foreground, border, hover bg/border/fg, selected bg/border/fg), a `.nm-pager` class with the five sizes (item height 24/32/40/48/56, radius, text, icon, gap) and `.nm-pager__page` with hover and selected states, and the page footer (64px, `--theme-background-secondary`).
 - Pager shape (Figma node 3207:9579): page items are separate boxes with a gap; only the outer corners of the first (left) and the last (right) item are rounded with the size radius, middle items are square. Item sizes (W×H): xs 20×20, sm 32×30, md 40×40, lg 48×44, xl 56×48. Controls are square buttons (24/32/40/48/56), grouped in pairs with no gap.
+- Tokens to add: the `nav-element/*` set, shared with Tabs (see the Tabs entry).
 
 ## Tabs
 
@@ -82,12 +94,33 @@ The theme has no tabs tokens or classes. The docs page uses docs-only `.tabs*` r
 - Geometry to turn into classes: item 44px high, padding `spacing/2xs`, inner row 32px high with 4×24 select indicator, 24px icon, gap `spacing/xs`, right padding `spacing/sm`, radius `radius/lg` on the top corners only, bottom border `border/bold`. Icon-only item 60px wide.
 - States: default Regular; hover SemiBold, fill = border = hover background, 4×4 indicator; selected Bold, accent-900/50 label and bottom border.
 - Open point: overflow behavior with many tabs is not drawn in Figma, so the page does not describe it.
+- Tokens to add (shared by Tabs and Pager; Figma `nav-element/*`, Component collection, so `--nm-nav-element-*` referencing `--palette-*`; light / dark):
+
+  | Token | Figma variable | Light | Dark |
+  |---|---|---|---|
+  | `--nm-nav-element-foreground` | nav-element/foreground | surface-900 | surface-50 |
+  | `--nm-nav-element-border` | nav-element/border | neutral-100 | neutral-800 |
+  | `--nm-nav-element-hover-foreground` | nav-element/hover/foreground | surface-900 | surface-50 |
+  | `--nm-nav-element-hover-background` | nav-element/hover/background | neutral-100 | neutral-800 |
+  | `--nm-nav-element-hover-border` | nav-element/hover/border | neutral-100 | neutral-800 |
+  | `--nm-nav-element-selected-foreground` | nav-element/selected/foreground | accent-900 | accent-50 |
+  | `--nm-nav-element-selected-background` | nav-element/selected/background | neutral-50 | neutral-950 |
+  | `--nm-nav-element-selected-border` | nav-element/selected/border | accent-900 | accent-50 |
 
 ## Table
 
 The theme has no table tokens or classes. The docs page uses docs-only `.tbl*` rules (docs-showcase.css) on semantic palette steps.
 
 - Tokens to add (Figma `table/*`): `table/border` (surface-300/700), `table/header` (surface-200/800), `table/header-secondary` (subtitle row, surface-100/800), `table/row/hover/background` (surface-200/800), `table/row/locked/background` (surface-100/900). Then `--nm-table-*` component tokens.
+- Full list (Figma `table/*`, Theme collection, so a semantic group `--table-*` referencing `--palette-*`; light / dark):
+
+  | Token | Figma variable | Light | Dark |
+  |---|---|---|---|
+  | `--table-border` | table/border | surface-300 | surface-700 |
+  | `--table-header` | table/header | surface-200 | surface-800 |
+  | `--table-header-secondary` | table/header-secondary | surface-100 | surface-800 |
+  | `--table-row-hover-background` | table/row/hover/background | surface-200 | surface-800 |
+  | `--table-row-locked-background` | table/row/locked/background | surface-100 | surface-900 |
 - Geometry for the classes: container radius `radius/xl` and 1px border, header and rows 56px, subtitle row 32px, cell padding `spacing/md`, checkbox column 56px, header 16px SemiBold, main text 14px SemiBold, secondary 12px Regular, hover indicator 4×4 about 6px from the left.
 - Figma notes: the empty search state has a typo ("No search search result"); the old hex #E9EBF9 in a note is ignored.
 - Open point: the hover rule (only rows that lead to a detail page) comes from a Figma note and is written on the page; confirm it.
@@ -96,8 +129,9 @@ The theme has no table tokens or classes. The docs page uses docs-only `.tbl*` r
 
 The theme has no tree classes. The docs page composes the rows from existing classes plus docs-only `.tree*` rules (docs-showcase.css): ghost xs Buttons for the arrow (24×24, 16px icon) and the label (12px SemiBold, `--radius-full`), a solid primary xs Button for the active label, and `nm-badge--secondary` for the count (checked: it resolves to Figma badge/background neutral-50/800, foreground neutral-950/50, border white/surface-950).
 
-- Classes to add: tree item row (24px high, 16px indent per level, leaf keeps the 24px arrow space), arrow, label (active and not active), badge slot (right-aligned, at least 28px from the label).
-- Not verified in Figma: exact indent per level (16px measured on the screenshot), hover state, active state in dark, focus ring, open/close animation, long labels.
+- Classes to add: tree item row (24px high, 16px indent per level, leaf keeps the 24px arrow space), arrow, label (active and not active), badge slot (right-aligned, 16px gap `--spacing-md` to the label in Figma).
+- Verified in Figma: indent is `--spacing-md` (16px) per level (level 2 is `--spacing-xl`, 32px). Not verified: hover state, active state in dark, focus ring, open/close animation, long labels.
+- Tokens to add: none. It reuses the ghost and primary Button tokens and the Badge tokens.
 
 ## Collapse
 
@@ -105,6 +139,7 @@ The theme has no collapse classes. The docs page uses docs-only `.acc*` rules (d
 
 - Classes to add: header (min 48px, padding spacing/xs, gap spacing/xs; optional leading and trailing 24px slots; eyebrow and subtitle 12px Regular in `--theme-foreground-secondary`, header 16px SemiBold), chevron (down closed, up open), body (padding spacing/sm, gap spacing/xs), stack (2px gap, `spacing/4xs`, no border or line). Fill `--theme-background`, square corners.
 - Not fixed by the component: hover and focus (header and body accept any content; the header may be fully clickable or have its own actions), single vs multiple open (depends on the case). Animation not defined.
+- Tokens to add: none. It uses `--theme-background`, `--theme-foreground` and `--theme-foreground-secondary`.
 
 ## Filters
 
@@ -112,19 +147,64 @@ The theme has no filter classes. The docs page uses docs-only `.flt*` rules (doc
 
 - Classes to add: filter chip (32px high, padding spacing/xs, gap 6px, 14px Regular, 1px border, chevron 16px; default, hover and active fills = `--nm-button-secondary-default/hover/active-bg`; applied = active fill), list layout (flex-wrap, 2px gap between filters, 4px between wrapped lines; first filter left corners and last filter right corners `radius/xs` 10px, corners facing another filter `radius/5xs` 2px, a lone filter all 10px; Add filter and Reset sit at the end of the list, Reset only when at least one filter is applied), filter dropdown footer (48px, ghost "Clear selection" + count) and date quick ranges (secondary sm buttons, selected = active fill + check), applied value slot (Tag primary, Badge primary "+1" for multiple choices).
 - Applied value: in Figma the Tag instance has the variable modes Component intent = Primary and double-dimension = sm, and the Badge has Component intent = Primary. In code: `nm-tag nm-tag--primary` (default size) and `nm-badge nm-badge--primary`. The Figma "Position=Middle/Right" corner radius reads 2px on the top-left corner only.
+- Tokens to add: none. It reuses the secondary Button, Dropdown, Tag, Badge and Input tokens.
 
 ## Card and Action card
 
 - Pages: `content/docs/v2/components/wrapper/card.mdx` and `action-card.mdx` (two pages). Figma nodes: Card 5206-2260 (Default 5206-2225, With Cover 7460-18976, Compact 5744-2798), Action card 5263-11264, nested_card_element 5196-11323.
 - Card classes to add: optional border (all three variants, a modifier) 1px, color by intent: `--callout-{primary|accent|info|positive|negative|warning}-additional` (secondary is the same as primary, so it is not documented) (Figma `callout-alt/additional`, not `theme/border`; primary = dark neutral is the default), shadow `0 4px 16px --theme-shadow`, fill `--theme-background`; Default 246px, radius `radius/xl`, padding `spacing/md`, header 56px, footer 64px, lines between parts `--theme-border`; With cover = 120px image slot instead of the header; Compact 230px, radius `radius/lg`, padding 8px, header 40px, footer 48px, no lines between parts (the Figma header and footer have no strokes).
-- Action card classes to add: Expanded 528px / Compact (icon over title), radius `radius/xs`, padding 16px, states default / hover / selected / active, action element slot (Radio or Click2go arrow, 24px). Figma strokes: default and hover `theme/border`, selected `checkbox/yes/border`, active `theme/foreground-highlight`; fills: `theme/background`, `theme/background-emphasis`, `theme/background`, `theme/background-accent`.
+- Action card classes to add: Expanded 528px / Compact (icon over title), radius `radius/xs`, padding 16px, states default / hover / selected / active, action element slot (Radio or Click2go arrow, 24px). Figma strokes: default and hover `theme/border`, selected `checkbox/yes/border`, active `theme/foreground-highlight` (Active text stays `theme/foreground` / `theme/foreground-secondary`: green only on the border and the radio bullet); fills: `theme/background`, `theme/background-emphasis`, `theme/background`, `theme/background-accent`.
 - Action card behaviors: Radio (select, then a submit button; Active is also the selected card under the pointer, "Selected hover") and Click2go (one click goes to the next step: hover and active as a button, no selected state). Compact works as a hidden radio (with submit) or as Click2go (without), the action details slot accepts extra content.
 - Token mismatch to check: Figma uses `theme/background-emphasis` for the hover fill, but `namirial-theme.css` has `--theme-background-highlight` with the same values (neutral-50 light, neutral-950 dark). The docs use `--theme-background-highlight`.
 - The description under the card title (hidden by default) is documented as optional without a size (not read).
+- Tokens to add: none. Everything exists in the theme (`--callout-*-additional`, `--theme-*`, `--nm-checkbox-checked-border`, `--nm-button-ghost-accent-fg`). Only the naming mismatch above (`theme/background-emphasis` vs `--theme-background-highlight`) needs a decision.
 
 ## Drawer
 
 - Page: `content/docs/v2/components/wrapper/drawer.mdx` (replaces the placeholder). Figma section 5263-12159: 8 variants (right, left, top, bottom × Default, Large).
-- Classes to add: drawer panel anchored to an edge, full height (right/left) or full width (top/bottom); width `--size-layout-md` 480 / `--size-layout-xl` 800, height `--size-layout-sm` 320 / `--size-layout-lg` 560; square corners; fill `--theme-background`, border and lines `--theme-border`, shadow `shadow/first-floor`; header 58px (padding `spacing/md`, title `font-size-xl` SemiBold, close icon 24px), content slot (padding `spacing/lg`, 14px `--theme-foreground-muted`, scrolls), footer 56px (buttons sm, secondary + primary, gap 12px, right aligned, up to three); blanket `--theme-blanket` over the whole window.
+- Classes to add: drawer panel anchored to an edge, full height (right/left) or full width (top/bottom); width `--size-layout-md` 480 / `--size-layout-xl` 800, height `--size-layout-sm` 320 / `--size-layout-lg` 560; square corners; fill `--theme-background`, no border around the panel (only the header bottom line and the footer top line, `--theme-border`), shadow `shadow/first-floor`; header 58px (padding `spacing/md`, title `font-size-xl` SemiBold, close icon 24px), content slot (padding `spacing/lg`, 14px `--theme-foreground-muted`, scrolls), footer 56px (buttons sm, secondary + primary, gap 12px, right aligned, up to three); blanket `--theme-blanket` over the whole window.
 - Header and footer are outside the content slot, so only the content scrolls. The enter/leave animation is not defined in Figma (no duration or curve). Closing from the blanket depends on the case (not with unsaved changes).
 - The docs demos show the window mock scaled with CSS `zoom`.
+- Tokens to add: none. It uses `--size-layout-sm/md/lg/xl`, `--theme-blanket`, `--theme-background`, `--theme-border`, `--theme-shadow`, `--theme-foreground`, `--theme-foreground-muted`, `--spacing-*` and `--font-size-xl`, which all exist.
+
+## Steps
+
+- Page: `content/docs/v2/components/process/steps.mdx`. Figma section "Steps" 2622-3381 (components Step 2604-8250, Steps 5326-527).
+- Tokens: the theme has NO process tokens. Figma has ten `process/*` variables (Theme collection): `process/rest`, `process/active`, `process/step/{active,done,next,hover}/{background,border}`. Values in the page's token table (light/dark palette steps). They need to be added to `namirial-theme.css` (e.g. `--process-*`) when the user asks; the docs demos map them to `--palette-*` in `docs-showcase.css` (`.stp-list`).
+- Tokens to add to `namirial-theme.css` (semantic group `--process-*`, name = Figma path with `/` replaced by `-`, each referencing a `--palette-*` token, light / dark):
+
+  | Token | Figma variable | Light | Dark |
+  |---|---|---|---|
+  | `--process-rest` | process/rest | `--palette-neutral-200` | `--palette-neutral-500` |
+  | `--process-active` | process/active | `--palette-accent-700` | `--palette-accent-300` |
+  | `--process-step-active-background` | process/step/active/background | `--palette-accent-300` | `--palette-accent-700` |
+  | `--process-step-active-border` | process/step/active/border | `--palette-accent-800` | `--palette-accent-100` |
+  | `--process-step-done-background` | process/step/done/background | `--palette-accent-50` | `--palette-accent-950` |
+  | `--process-step-done-border` | process/step/done/border | `--palette-accent-600` | `--palette-accent-400` |
+  | `--process-step-next-background` | process/step/next/background | `--palette-neutral-200` | `--palette-neutral-900` |
+  | `--process-step-next-border` | process/step/next/border | `--palette-neutral-900` | `--palette-neutral-100` |
+  | `--process-step-hover-background` | process/step/hover/background | `--palette-accent-100` | `--palette-accent-900` |
+  | `--process-step-hover-border` | process/step/hover/border | `--palette-accent-800` | `--palette-accent-200` |
+
+  The Timeline uses `process/rest` and `process/active` too (no other new tokens).
+- Classes to add: step list (vertical / horizontal), step with badge 24px (radius full, 1px border), title 18px (Bold when current), description 16px `--theme-foreground-muted`, line 2px with flexible length (it follows the height or the width of the step; the last step has no line). Vertical: gap 12px between badge and text. Horizontal: badge + title + line on one row (gap 8px), description below with 32px left indent.
+- States: current, done (shows the number, no check mark), next, hover (only for done and next, only when the wizard allows going back and forth). Content variants: number only, number and title, complete.
+- Open: full-width horizontal Steps (long connecting lines) is left as a free choice of the product.
+
+## Timeline
+
+- Page: `content/docs/v2/components/process/timeline.mdx` (replaces the placeholder). Figma: component Timeline 2636-4004 and nested_timeline-item 2603-8040 (states Done, Current, Next, Ellipsis, Icon), in the "Steps" section 2622-3381.
+- Tokens to add: none beyond the Steps ones. The Timeline uses only `process/rest` (`--process-rest`) and `process/active` (`--process-active`), listed in the Steps entry, plus `--theme-background`, `--theme-foreground`, `--theme-foreground-muted`.
+- Classes to add: item (row, gap `spacing/sm` 12px), timestamp (12px SemiBold, optional), marker column with dot 12px (`size/element/xs`, radius full, 1.5px ring) or icon 16px, line 2px (`size/element/4xs`, flexible, `process/rest`), content (gap `spacing/3xs`, padding-bottom `spacing/sm`; timestamp padding-bottom `spacing/md`): title 16px (SemiBold when Done), description 14px `--theme-foreground-muted`, slot "Alternative content". Ellipsis: title 14px muted, no description. Current: ring `process/active` + inner dot 4px (`size/element/3xs`).
+- Verified in Figma: the last item has no Line node (also an Ellipsis at the end). Ellipsis is a group that stands for several items when there are many (confirmed by the design lead): first items, Ellipsis, then the items around the current one and the last one.
+- Ellipsis marker is a dashed ring (dash 2, gap 2). Ellipsis title is the count of grouped items (Figma example "+3"). Not verified in Figma: hover/focus. Timestamp and content columns are as wide as their widest content (CSS grid with subgrid, so all items share the column widths).
+- Ring thickness: Figma uses 1.5px; the docs use 2px (the design lead found 1.5px too thin). Decide whether to align Figma or keep 2px in the theme. The line overlaps the top of its dot by 2px (Figma Done has gap -2) and ends exactly where the next dot starts.
+
+## Progress
+
+- Page: `content/docs/v2/components/process/progress.mdx` (replaces the placeholder). Figma frame 10236-539 ("Progress"): a draft, not a component: two unnamed frames (light and dark background) with two bars each, 0% and 20%.
+- Figma facts: bar 12px high, radius full (`radius/full`), 1px inside border, track fill `palette/neutral/neutral-50`, border `color/basic/basic-900-50`, fill `palette/accent/accent-600` (rectangle clipped by the bar, so the right end is straight; hidden at 0%), label 14px Regular `theme/foreground`, gap `spacing/xs` (8px). The bar takes the width left by the label.
+- It is NOT themed in Figma: the dark frame uses the same primitives (no dark values, only the label follows `theme/foreground`). The bars are bound to primitives, there is no semantic variable. The docs reproduce this.
+- Tokens to add: the theme has no Progress tokens. Decision needed from the design lead before adding any: either keep primitives (no new token) or define semantic `--process-progress-*` variables (track, border, fill) with dark values. Not invented here. `color/basic/basic-900-50` is not in the theme (only `--color-basic-900`); the docs approximate it with `--palette-surface-900` at 50% (`color-mix`). The real value was not read.
+- Classes to add: `.progress` row (gap 8px), bar 12px (track, 1px border, fill), label 14px.
+- Not in Figma, written in the page as docs guidance: do/don't (value next to the bar), accessibility (progressbar role). No indeterminate state, no other values or sizes, no intents (error, success) in Figma.

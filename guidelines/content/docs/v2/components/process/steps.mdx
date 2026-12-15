@@ -1,16 +1,179 @@
 ---
 title: Steps
-description: Under development
+description: Show the steps of a process and where the user is in it.
 ---
 
-<Callout type="info">
-  Documentation for this component is currently under development. Please refer to Figma for the time being.
-</Callout>
+import { Ic } from '@/components/nm/icon';
 
-<iframe
-  style={{ border: "1px solid rgba(0, 0, 0, 0.1)" }}
-  width="100%"
-  height="500"
-  src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2F6TgR5olezPffDl3hSnApRR%2FNamirial-Design-Guidelines%3Fnode-id%3D18584-1127%26t%3DA4iJ2DseFw8ujuVP-1"
-  allowFullScreen
-/>
+<p className="eyebrow">Components · Process</p>
+
+<p className="lede"><strong>Steps</strong> show the stages of a process, such as a wizard, and tell the user which one is the current one. They can be laid out in a <strong>vertical</strong> or in a <strong>horizontal</strong> list.</p>
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center',gap:'48px',flexWrap:'wrap',alignItems:'flex-start'}}><div className="stp-list stp-list--v"><div className="stp is-done"><span className="stp__left"><span className="stp__badge">1</span><span className="stp__line" /></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div><div className="stp is-current"><span className="stp__left"><span className="stp__badge">2</span><span className="stp__line" /></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div><div className="stp is-next"><span className="stp__left"><span className="stp__badge">3</span><span className="stp__line" /></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div><div className="stp is-next"><span className="stp__left"><span className="stp__badge">4</span></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div></div><div style={{flex:1,minWidth:'420px'}}><div className="stp-list stp-list--h"><div className="stp is-done"><span className="stp__title-row"><span className="stp__badge">1</span><span className="stp__title">Step title</span><span className="stp__line" /></span><span className="stp__desc">Description</span></div><div className="stp is-current"><span className="stp__title-row"><span className="stp__badge">2</span><span className="stp__title">Step title</span><span className="stp__line" /></span><span className="stp__desc">Description</span></div><div className="stp is-next"><span className="stp__title-row"><span className="stp__badge">3</span><span className="stp__title">Step title</span></span><span className="stp__desc">Description</span></div></div></div></div></div>
+
+<section className="block" id="overview">
+
+## Overview
+
+### When to use
+
+- To show the stages of a process with a known number of steps, such as a configuration wizard.
+- To tell the user which steps are done, which one is the current one and which are still to do.
+
+### When not to use
+
+- For a history of events with a time: use the [Timeline](/docs/v2/components/process/timeline).
+- For the progress of a single operation: use the [Progress](/docs/v2/components/process/progress).
+- For switching between views of the same page: use [Tabs](/docs/v2/components/navigation/tabs).
+
+</section>
+
+<section className="block" id="anatomy">
+
+## Anatomy
+
+A step has four parts:
+
+1. the **badge**, a circle of `24px` (`--radius-full`) with a `1px` border and the **number** of the step inside it;
+2. the **title**, `18px`;
+3. the **description**, `16px` in `--theme-foreground-muted`;
+4. the **line**, `2px` thick, that connects the step to the next one.
+
+The line is **flexible in length**. In the vertical list its length follows the height of the step: when the title or the description wrap to more lines, the step gets taller and the line gets longer. In the horizontal list it follows the width of the step, so the line can be long enough to reach the next one. The **last step has no line**, because there is nothing after it to connect.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center',gap:'48px',flexWrap:'wrap',alignItems:'flex-start'}}><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Vertical</span><div className="stp-list stp-list--v"><div className="stp is-done"><span className="stp__left"><span className="stp__badge">1</span><span className="stp__line" /></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div><div className="stp is-current"><span className="stp__left"><span className="stp__badge">2</span><span className="stp__line" /></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div><div className="stp is-next"><span className="stp__left"><span className="stp__badge">3</span></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Horizontal</span><div style={{width:'520px',maxWidth:'100%'}}><div className="stp-list stp-list--h"><div className="stp is-done"><span className="stp__title-row"><span className="stp__badge">1</span><span className="stp__title">Step title</span><span className="stp__line" /></span><span className="stp__desc">Description</span></div><div className="stp is-current"><span className="stp__title-row"><span className="stp__badge">2</span><span className="stp__title">Step title</span><span className="stp__line" /></span><span className="stp__desc">Description</span></div><div className="stp is-next"><span className="stp__title-row"><span className="stp__badge">3</span><span className="stp__title">Step title</span></span><span className="stp__desc">Description</span></div></div></div></div></div></div>
+
+In the **vertical** list the badge is on the left and the text on the right, `12px` apart. In the **horizontal** list the badge, the title and the line are on one row, `8px` apart, and the description is below, aligned to the title (`32px` from the left edge).
+
+</section>
+
+<section className="block" id="states">
+
+## States
+
+A step has three states, plus a hover:
+
+- **Current**: the step where the user is. The number and the title are **Bold**, and the badge has the strongest fill.
+- **Done**: a step already completed. The badge has a light fill. It still shows the **number**, not a check mark.
+- **Next**: a step still to do. The badge has a neutral fill.
+- **Hover**: it exists only for **Done** and **Next**, because the current step is already the active one. The badge takes the hover fill and the title takes the color `process/active`.
+
+The hover is used only when the wizard lets the user **go back and forth** between the steps. If the user cannot move between the steps, the steps have no hover.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center',gap:'48px',flexWrap:'wrap',alignItems:'flex-start'}}><div className="stp-states"><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Current</span><div className="stp-list stp-list--v"><div className="stp is-current"><span className="stp__left"><span className="stp__badge">2</span></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Done</span><div className="stp-list stp-list--v"><div className="stp is-done"><span className="stp__left"><span className="stp__badge">2</span></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Next</span><div className="stp-list stp-list--v"><div className="stp is-next"><span className="stp__left"><span className="stp__badge">2</span></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Hover (done)</span><div className="stp-list stp-list--v"><div className="stp is-hover"><span className="stp__left"><span className="stp__badge">2</span></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div></div></div></div></div></div>
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center',gap:'48px',flexWrap:'wrap',alignItems:'flex-start'}}><div className="stp-states"><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Current</span><div className="stp-list stp-list--h" style={{width:'200px'}}><div className="stp is-current"><span className="stp__title-row"><span className="stp__badge">2</span><span className="stp__title">Step title</span></span><span className="stp__desc">Description</span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Done</span><div className="stp-list stp-list--h" style={{width:'200px'}}><div className="stp is-done"><span className="stp__title-row"><span className="stp__badge">2</span><span className="stp__title">Step title</span></span><span className="stp__desc">Description</span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Next</span><div className="stp-list stp-list--h" style={{width:'200px'}}><div className="stp is-next"><span className="stp__title-row"><span className="stp__badge">2</span><span className="stp__title">Step title</span></span><span className="stp__desc">Description</span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Hover (next)</span><div className="stp-list stp-list--h" style={{width:'200px'}}><div className="stp is-hover"><span className="stp__title-row"><span className="stp__badge">2</span><span className="stp__title">Step title</span></span><span className="stp__desc">Description</span></div></div></div></div></div></div>
+
+| State | Badge fill | Badge border | Title |
+|---|---|---|---|
+| Current | `process/step/active/background` | `process/step/active/border` | Bold |
+| Done | `process/step/done/background` | `process/step/done/border` | Regular |
+| Next | `process/step/next/background` | `process/step/next/border` | Regular |
+| Hover | `process/step/hover/background` | `process/step/hover/border` | Regular, `process/active` |
+
+The number uses `--theme-foreground` in every state, and the line uses `process/rest`. See the [token reference](#tokens) for the values.
+
+</section>
+
+<section className="block" id="content">
+
+## Content
+
+The steps can show three levels of content. Use **the same one for all the steps** of a list.
+
+- **Number only**: just the badge and the line, for a compact list.
+- **Number and title**: the badge and the title.
+- **Complete**: the badge, the title and the description.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center',gap:'48px',flexWrap:'wrap',alignItems:'flex-start'}}><div className="stp-states"><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Number only</span><div className="stp-list stp-list--v"><div className="stp is-done"><span className="stp__left"><span className="stp__badge">1</span><span className="stp__line" /></span></div><div className="stp is-current"><span className="stp__left"><span className="stp__badge">2</span><span className="stp__line" /></span></div><div className="stp is-next"><span className="stp__left"><span className="stp__badge">3</span></span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Number and title</span><div className="stp-list stp-list--v"><div className="stp is-done"><span className="stp__left"><span className="stp__badge">1</span><span className="stp__line" /></span><span className="stp__content"><span className="stp__title">Step title</span></span></div><div className="stp is-current"><span className="stp__left"><span className="stp__badge">2</span><span className="stp__line" /></span><span className="stp__content"><span className="stp__title">Step title</span></span></div><div className="stp is-next"><span className="stp__left"><span className="stp__badge">3</span></span><span className="stp__content"><span className="stp__title">Step title</span></span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Complete</span><div className="stp-list stp-list--v"><div className="stp is-done"><span className="stp__left"><span className="stp__badge">1</span><span className="stp__line" /></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div><div className="stp is-current"><span className="stp__left"><span className="stp__badge">2</span><span className="stp__line" /></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div><div className="stp is-next"><span className="stp__left"><span className="stp__badge">3</span></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div></div></div></div></div></div>
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center'}}><div style={{display:'flex',flexDirection:'column',gap:'28px',width:'100%',maxWidth:'560px'}}><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Number only</span><div className="stp-list stp-list--h"><div className="stp is-done"><span className="stp__title-row"><span className="stp__badge">1</span><span className="stp__line" /></span></div><div className="stp is-current"><span className="stp__title-row"><span className="stp__badge">2</span><span className="stp__line" /></span></div><div className="stp is-next"><span className="stp__title-row"><span className="stp__badge">3</span></span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Number and title</span><div className="stp-list stp-list--h"><div className="stp is-done"><span className="stp__title-row"><span className="stp__badge">1</span><span className="stp__title">Step title</span><span className="stp__line" /></span></div><div className="stp is-current"><span className="stp__title-row"><span className="stp__badge">2</span><span className="stp__title">Step title</span><span className="stp__line" /></span></div><div className="stp is-next"><span className="stp__title-row"><span className="stp__badge">3</span><span className="stp__title">Step title</span></span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Complete</span><div className="stp-list stp-list--h"><div className="stp is-done"><span className="stp__title-row"><span className="stp__badge">1</span><span className="stp__title">Step title</span><span className="stp__line" /></span><span className="stp__desc">Description</span></div><div className="stp is-current"><span className="stp__title-row"><span className="stp__badge">2</span><span className="stp__title">Step title</span><span className="stp__line" /></span><span className="stp__desc">Description</span></div><div className="stp is-next"><span className="stp__title-row"><span className="stp__badge">3</span><span className="stp__title">Step title</span></span><span className="stp__desc">Description</span></div></div></div></div></div></div>
+
+</section>
+
+<section className="block" id="dark">
+
+## Light & dark theme
+
+The colors of the steps come from theme tokens, so they change with the theme.
+
+<div className="theme-pair">
+<div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',flexDirection:'column',alignItems:'flex-start',gap:'24px'}}><div className="stp-list stp-list--v" style={{width:'200px'}}><div className="stp is-done"><span className="stp__left"><span className="stp__badge">1</span><span className="stp__line" /></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div><div className="stp is-current"><span className="stp__left"><span className="stp__badge">2</span><span className="stp__line" /></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div><div className="stp is-next"><span className="stp__left"><span className="stp__badge">3</span></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div></div><div className="stp-list stp-list--h"><div className="stp is-done"><span className="stp__title-row"><span className="stp__badge">1</span><span className="stp__title">Step title</span><span className="stp__line" /></span><span className="stp__desc">Description</span></div><div className="stp is-current"><span className="stp__title-row"><span className="stp__badge">2</span><span className="stp__title">Step title</span><span className="stp__line" /></span><span className="stp__desc">Description</span></div><div className="stp is-next"><span className="stp__title-row"><span className="stp__badge">3</span><span className="stp__title">Step title</span></span><span className="stp__desc">Description</span></div></div></div></div>
+<div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',flexDirection:'column',alignItems:'flex-start',gap:'24px'}}><div className="stp-list stp-list--v" style={{width:'200px'}}><div className="stp is-done"><span className="stp__left"><span className="stp__badge">1</span><span className="stp__line" /></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div><div className="stp is-current"><span className="stp__left"><span className="stp__badge">2</span><span className="stp__line" /></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div><div className="stp is-next"><span className="stp__left"><span className="stp__badge">3</span></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div></div><div className="stp-list stp-list--h"><div className="stp is-done"><span className="stp__title-row"><span className="stp__badge">1</span><span className="stp__title">Step title</span><span className="stp__line" /></span><span className="stp__desc">Description</span></div><div className="stp is-current"><span className="stp__title-row"><span className="stp__badge">2</span><span className="stp__title">Step title</span><span className="stp__line" /></span><span className="stp__desc">Description</span></div><div className="stp is-next"><span className="stp__title-row"><span className="stp__badge">3</span><span className="stp__title">Step title</span></span><span className="stp__desc">Description</span></div></div></div></div>
+</div>
+
+</section>
+
+<section className="block" id="dodont">
+
+## Do & don't
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{pointerEvents:'none'}}><div className="stp-list stp-list--v"><div className="stp is-done"><span className="stp__left"><span className="stp__badge">1</span><span className="stp__line" /></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div><div className="stp is-current"><span className="stp__left"><span className="stp__badge">2</span><span className="stp__line" /></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div><div className="stp is-next"><span className="stp__left"><span className="stp__badge">3</span></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div></div></div><div className="desc">Use the same content for all the steps of a list.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{pointerEvents:'none'}}><div className="stp-list stp-list--v"><div className="stp is-done"><span className="stp__left"><span className="stp__badge">1</span><span className="stp__line" /></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div><div className="stp is-current"><span className="stp__left"><span className="stp__badge">2</span><span className="stp__line" /></span></div><div className="stp is-next"><span className="stp__left"><span className="stp__badge">3</span></span><span className="stp__content"><span className="stp__title">Step title</span><span className="stp__desc">Description</span></span></div></div></div><div className="desc">Don't mix steps with a title and steps with only a number in the same list.</div></div>
+</div>
+
+</section>
+
+<section className="block" id="accessibility">
+
+## Accessibility
+
+These roles come from standard patterns. They are not drawn in Figma.
+
+- The list of steps is an ordered list (`<ol>`) with an `aria-label` that says what process it is, for example "Setup progress". Each step is a list item.
+- The **current** step has `aria-current="step"`.
+- A done step shows only its number, and the state is given only by the color. Do not leave the state to the color: add a text for assistive technology, visually hidden, such as "completed" or "not started yet".
+- In the **number only** version the step has no visible text. Give it an accessible name with the title, for example `aria-label="Step 2: Document"`.
+- When the user can move between the steps, a done or next step is a real `<button>` (or a link, when each step is a page). The steps that cannot be reached are not interactive and are not in the tab order.
+- The badge, the line and the decorative icons are `aria-hidden="true"`.
+- Focus: the standard [focus ring](/docs/v2/accessibility#focus-ring) of the design system, on the clickable steps.
+
+</section>
+
+<section className="block" id="tokens">
+
+## Token reference
+
+The steps use the `process/*` variables of the Figma library. They are not in `namirial-theme.css` yet, so the table gives the palette step of each one.
+
+<table className="tokens-table">
+<thead><tr><th>Figma variable</th><th>Role</th><th>Light</th><th>Dark</th></tr></thead>
+<tbody>
+<tr><td className="tok">process/rest</td><td>Line</td><td>neutral-200</td><td>neutral-500</td></tr>
+<tr><td className="tok">process/active</td><td>Title in hover</td><td>accent-700</td><td>accent-300</td></tr>
+<tr><td className="tok">process/step/active/background</td><td>Current, badge fill</td><td>accent-300</td><td>accent-700</td></tr>
+<tr><td className="tok">process/step/active/border</td><td>Current, badge border</td><td>accent-800</td><td>accent-100</td></tr>
+<tr><td className="tok">process/step/done/background</td><td>Done, badge fill</td><td>accent-50</td><td>accent-950</td></tr>
+<tr><td className="tok">process/step/done/border</td><td>Done, badge border</td><td>accent-600</td><td>accent-400</td></tr>
+<tr><td className="tok">process/step/next/background</td><td>Next, badge fill</td><td>neutral-200</td><td>neutral-900</td></tr>
+<tr><td className="tok">process/step/next/border</td><td>Next, badge border</td><td>neutral-900</td><td>neutral-100</td></tr>
+<tr><td className="tok">process/step/hover/background</td><td>Hover, badge fill</td><td>accent-100</td><td>accent-900</td></tr>
+<tr><td className="tok">process/step/hover/border</td><td>Hover, badge border</td><td>accent-800</td><td>accent-200</td></tr>
+<tr><td className="tok">--theme-foreground</td><td>Number and title</td><td colSpan="2">theme token</td></tr>
+<tr><td className="tok">--theme-foreground-muted</td><td>Description</td><td colSpan="2">theme token</td></tr>
+</tbody>
+</table>
+
+</section>
+
+<section className="block" id="code-usage">
+
+## Implementation
+
+The steps are not available as ready-made classes in `namirial-theme.css` yet: compose them from the tokens above.
+
+```html
+<link rel="stylesheet" href="namirial-theme.css">
+
+<ol class="steps steps--vertical" aria-label="Setup progress">
+  <li class="step step--done">
+    <span class="step__badge" aria-hidden="true">1</span>
+    <span class="step__title">Document <span class="visually-hidden">(completed)</span></span>
+  </li>
+  <li class="step step--current" aria-current="step">…</li>
+  <li class="step step--next">…</li>
+</ol>
+```
+
+</section>

@@ -99,7 +99,7 @@ Both sizes use the same tokens for the four states.
 | Default | `--theme-background` | `--theme-border` | `--theme-foreground`, description in `--theme-foreground-secondary` |
 | Hover | `--theme-background-highlight` | `--theme-border` | as Default |
 | Selected | `--theme-background` | `--nm-checkbox-checked-border` | as Default |
-| Active | `--theme-background-accent` | `--theme-foreground-highlight` | `--theme-foreground-highlight` |
+| Active | `--theme-background-accent` | `--theme-foreground-highlight` | as Default |
 
 The states are used in a different way by each behavior:
 
@@ -166,7 +166,7 @@ These roles come from standard patterns. They are not drawn in Figma.
 <tr><td className="tok">--theme-background-accent</td><td>Fill in Active</td></tr>
 <tr><td className="tok">--theme-border</td><td>Border in Default and Hover</td></tr>
 <tr><td className="tok">--nm-checkbox-checked-border</td><td>Border in Selected (Figma: checkbox/yes/border)</td></tr>
-<tr><td className="tok">--theme-foreground-highlight</td><td>Border and text in Active</td></tr>
+<tr><td className="tok">--theme-foreground-highlight</td><td>Border in Active (the radio bullet is green too, from the Radio tokens)</td></tr>
 <tr><td className="tok">--theme-foreground</td><td>Title and icon</td></tr>
 <tr><td className="tok">--theme-foreground-secondary</td><td>Description</td></tr>
 </tbody>

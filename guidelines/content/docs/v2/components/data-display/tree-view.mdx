@@ -65,7 +65,7 @@ Only one item is active at a time. The hover state and the animation when openin
 
 ## Nesting
 
-The tree can have as many levels as the content needs. Each level is indented by `16px`.
+The tree can have as many levels as the content needs. Each level is indented by `16px` (`--spacing-md`).
 
 <div className="hero-stage">
 <div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center'}}><ul className="tree" role="tree" aria-label="Documents"><li role="treeitem" aria-expanded="true"><div className="tree__row" style={{"--lvl":0}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs tree__toggle" tabIndex={-1} aria-label="Collapse Documents"><Ic n="chevron-down" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs tree__label" tabIndex={-1}>Documents</button><span className="tree__badge"><span className="nm-badge nm-badge--secondary">99+</span></span></div><ul role="group"><li role="treeitem" aria-expanded="false"><div className="tree__row" style={{"--lvl":1}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs tree__toggle" tabIndex={-1} aria-label="Expand Contracts"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs tree__label" tabIndex={-1}>Contracts</button><span className="tree__badge"><span className="nm-badge nm-badge--secondary">12</span></span></div></li><li role="treeitem" aria-expanded="true"><div className="tree__row" style={{"--lvl":1}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs tree__toggle" tabIndex={-1} aria-label="Collapse Invoices"><Ic n="chevron-down" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs tree__label" tabIndex={-1}>Invoices</button><span className="tree__badge"><span className="nm-badge nm-badge--secondary">8</span></span></div><ul role="group"><li role="treeitem" aria-selected="true"><div className="tree__row" style={{"--lvl":2}}><span className="tree__spacer" /><button type="button" className="nm-button nm-button--primary nm-button--xs tree__label" tabIndex={-1}>2026</button></div></li><li role="treeitem"><div className="tree__row" style={{"--lvl":2}}><span className="tree__spacer" /><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs tree__label" tabIndex={-1}>2025</button></div></li></ul></li></ul></li></ul></div>
@@ -85,7 +85,7 @@ The example has four cases: level 0 open, level 1 closed, level 1 open and level
 The only add-on is the **Badge** on the right, for example a count such as "99+".
 
 - It can count the children of the item, or the children that match a search.
-- It is a separate element from the arrow and the label, at `28px` from the label at least, and aligned to the right of the row.
+- It is a separate element from the arrow and the label, aligned to the right edge of the row.
 - There is no other add-on, and no slot for more. If the product needs another element on the row, ask the design team.
 
 </section>

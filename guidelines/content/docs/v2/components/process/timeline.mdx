@@ -1,16 +1,185 @@
 ---
 title: Timeline
-description: Under development
+description: Show a sequence of events in order, with the one that is happening now.
 ---
 
-<Callout type="info">
-  Documentation for this component is currently under development. Please refer to Figma for the time being.
-</Callout>
+import { Ic } from '@/components/nm/icon';
 
-<iframe
-  style={{ border: "1px solid rgba(0, 0, 0, 0.1)" }}
-  width="100%"
-  height="500"
-  src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2F6TgR5olezPffDl3hSnApRR%2FNamirial-Design-Guidelines%3Fnode-id%3D19192-11263%26t%3DA4iJ2DseFw8ujuVP-1"
-  allowFullScreen
-/>
+<p className="eyebrow">Components · Process</p>
+
+<p className="lede">The <strong>Timeline</strong> lists events in order, from the first to the last, in a vertical line. Each item can have a time, a title and a description, and tells which events are done, which one is the current one and which are still to come.</p>
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center',gap:'48px',flexWrap:'wrap',alignItems:'flex-start'}}><ol className="tl-list" style={{width:'320px'}}><li className="tl is-done"><span className="tl__time">09:12</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Document created</span><span className="tl__desc">Created by Anna Rossi</span></span></li><li className="tl is-done"><span className="tl__time">09:40</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Sent to the signers</span><span className="tl__desc">3 recipients</span></span></li><li className="tl is-current"><span className="tl__time">10:05</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Waiting for signatures</span><span className="tl__desc">1 of 3 signed</span><span className="tl__slot"><span className="nm-button nm-button--secondary nm-button--xs">View document</span></span></span></li><li className="tl is-next"><span className="tl__time">Tomorrow</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Reminder</span><span className="tl__desc">Automatic reminder</span></span></li><li className="tl is-next"><span className="tl__time">Friday</span><span className="tl__left"><span className="tl__dot" /></span><span className="tl__content"><span className="tl__title">Expiry</span><span className="tl__desc">The request expires</span></span></li></ol></div></div>
+
+<section className="block" id="overview">
+
+## Overview
+
+### When to use
+
+- To show the history and the next events of an item, such as the steps of a signature request.
+- To tell the user what already happened, what is happening now and what will happen.
+
+### When not to use
+
+- For the stages of a process that the user goes through, such as a wizard: use the [Steps](/docs/v2/components/process/steps).
+- For the progress of a single operation: use the [Progress](/docs/v2/components/process/progress).
+
+</section>
+
+<section className="block" id="anatomy">
+
+## Anatomy
+
+An item has up to four parts, in this order from left to right:
+
+1. the optional **timestamp**, `12px` SemiBold;
+2. the **marker**, a dot of `12px` (`--size-element-xs`) or an icon of `16px`, with the **line** under it, `2px` thick;
+3. the **content**: the **title** (`16px`), the **description** (`14px`, `--theme-foreground-muted`) and an optional slot for other content.
+
+The parts are `12px` apart (`--spacing-sm`), and the title, the description and the slot are `4px` apart (`--spacing-3xs`).
+
+The line connects an item to the next one, so its length follows the height of the item: when the content grows, the line gets longer. The last item has no line, whatever its state, Ellipsis included.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center',gap:'48px',flexWrap:'wrap',alignItems:'flex-start'}}><ol className="tl-list" style={{width:'320px'}}><li className="tl is-done"><span className="tl__time">09:12</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Event title</span><span className="tl__desc">Description</span></span></li><li className="tl is-current"><span className="tl__time">09:12</span><span className="tl__left"><span className="tl__dot" /></span><span className="tl__content"><span className="tl__title">Event title</span><span className="tl__desc">Description</span></span></li></ol></div></div>
+
+</section>
+
+<section className="block" id="states">
+
+## States
+
+An item has five states:
+
+- **Done**: an event that already happened. The dot is **filled** and the title is **SemiBold**.
+- **Current**: the event that is happening now. The dot is a ring with a smaller dot inside, in the active color.
+- **Next**: an event still to come. The dot is an **empty ring** in the rest color.
+- **Ellipsis**: a **group** that stands for several items when the timeline has many. Its marker is a **dashed** ring, and it has only a short title in `14px` muted, such as the number of grouped items (`+3`), and no description. See [Many events](#many).
+- **Icon**: an icon of `16px` takes the place of the dot, to say what kind of event it is.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center',gap:'48px',flexWrap:'wrap',alignItems:'flex-start'}}><div className="stp-states"><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Done</span><ol className="tl-list" style={{width:'240px'}}><li className="tl is-done"><span className="tl__time">09:12</span><span className="tl__left"><span className="tl__dot" /></span><span className="tl__content"><span className="tl__title">Event title</span><span className="tl__desc">Description</span></span></li></ol></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Current</span><ol className="tl-list" style={{width:'240px'}}><li className="tl is-current"><span className="tl__time">09:12</span><span className="tl__left"><span className="tl__dot" /></span><span className="tl__content"><span className="tl__title">Event title</span><span className="tl__desc">Description</span></span></li></ol></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Next</span><ol className="tl-list" style={{width:'240px'}}><li className="tl is-next"><span className="tl__time">09:12</span><span className="tl__left"><span className="tl__dot" /></span><span className="tl__content"><span className="tl__title">Event title</span><span className="tl__desc">Description</span></span></li></ol></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Ellipsis</span><ol className="tl-list" style={{width:'240px'}}><li className="tl is-ellipsis"><span className="tl__time">09:12</span><span className="tl__left"><svg className="tl__dot-dash" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="2 2" /></svg></span><span className="tl__content"><span className="tl__title">+3</span></span></li></ol></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Icon</span><ol className="tl-list" style={{width:'240px'}}><li className="tl is-icon"><span className="tl__time">09:12</span><span className="tl__left"><span className="tl__icon"><Ic n="gem" s={16} /></span></span><span className="tl__content"><span className="tl__title">Event title</span><span className="tl__desc">Description</span></span></li></ol></div></div></div></div>
+
+| State | Marker | Title |
+|---|---|---|
+| Done | Filled dot, `process/active` | `16px` SemiBold, `--theme-foreground` |
+| Current | Ring `process/active` with a `4px` dot inside, fill `--theme-background` | `16px` Regular, `--theme-foreground` |
+| Next | Empty ring `process/rest`, fill `--theme-background` | `16px` Regular, `--theme-foreground` |
+| Ellipsis | **Dashed** ring `process/rest` (`2px` dash, `2px` gap, `2px` thick) | `14px` Regular, `--theme-foreground-muted` |
+| Icon | Icon `16px`, `--theme-foreground` | `16px` Regular, `--theme-foreground` |
+
+The ring is `2px` thick. The line uses `process/rest` in every state. See the [token reference](#tokens) for the values.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center',gap:'48px',flexWrap:'wrap',alignItems:'flex-start'}}><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Icons as markers</span><ol className="tl-list" style={{width:'320px'}}><li className="tl is-icon"><span className="tl__time">09:12</span><span className="tl__left"><span className="tl__icon"><Ic n="file-text" s={16} /></span><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Document created</span><span className="tl__desc">Description</span></span></li><li className="tl is-icon"><span className="tl__time">09:12</span><span className="tl__left"><span className="tl__icon"><Ic n="pen-line" s={16} /></span><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Signed</span><span className="tl__desc">Description</span></span></li><li className="tl is-icon"><span className="tl__time">09:12</span><span className="tl__left"><span className="tl__icon"><Ic n="archive" s={16} /></span></span><span className="tl__content"><span className="tl__title">Archived</span><span className="tl__desc">Description</span></span></li></ol></div></div></div>
+
+</section>
+
+<section className="block" id="content">
+
+## Content
+
+The timestamp and the description are optional. Use **the same content for all the items** of a timeline.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center',gap:'48px',flexWrap:'wrap',alignItems:'flex-start'}}><div className="stp-states"><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Title only</span><ol className="tl-list tl-list--nots" style={{width:'240px'}}><li className="tl is-done"><span className="tl__time" /><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Document created</span></span></li><li className="tl is-done"><span className="tl__time" /><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Sent to the signers</span></span></li><li className="tl is-current"><span className="tl__time" /><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Waiting for signatures</span></span></li><li className="tl is-next"><span className="tl__time" /><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Reminder</span></span></li><li className="tl is-next"><span className="tl__time" /><span className="tl__left"><span className="tl__dot" /></span><span className="tl__content"><span className="tl__title">Expiry</span></span></li></ol></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>With timestamp</span><ol className="tl-list" style={{width:'280px'}}><li className="tl is-done"><span className="tl__time">09:12</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Document created</span></span></li><li className="tl is-done"><span className="tl__time">09:40</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Sent to the signers</span></span></li><li className="tl is-current"><span className="tl__time">10:05</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Waiting for signatures</span></span></li><li className="tl is-next"><span className="tl__time">Tomorrow</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Reminder</span></span></li><li className="tl is-next"><span className="tl__time">Friday</span><span className="tl__left"><span className="tl__dot" /></span><span className="tl__content"><span className="tl__title">Expiry</span></span></li></ol></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Complete</span><ol className="tl-list" style={{width:'320px'}}><li className="tl is-done"><span className="tl__time">09:12</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Document created</span><span className="tl__desc">Created by Anna Rossi</span></span></li><li className="tl is-done"><span className="tl__time">09:40</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Sent to the signers</span><span className="tl__desc">3 recipients</span></span></li><li className="tl is-current"><span className="tl__time">10:05</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Waiting for signatures</span><span className="tl__desc">1 of 3 signed</span></span></li><li className="tl is-next"><span className="tl__time">Tomorrow</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Reminder</span><span className="tl__desc">Automatic reminder</span></span></li><li className="tl is-next"><span className="tl__time">Friday</span><span className="tl__left"><span className="tl__dot" /></span><span className="tl__content"><span className="tl__title">Expiry</span><span className="tl__desc">The request expires</span></span></li></ol></div></div></div></div>
+
+### Alternative content
+
+Under the description there is a slot that accepts other content, such as a button, a link or a Tag. It is used when the event needs an action or more detail, so use it only for the items that need it.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center',gap:'48px',flexWrap:'wrap',alignItems:'flex-start'}}><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Alternative content</span><ol className="tl-list" style={{width:'320px'}}><li className="tl is-done"><span className="tl__time">09:12</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Event title</span><span className="tl__desc">Description</span></span></li><li className="tl is-current"><span className="tl__time">09:12</span><span className="tl__left"><span className="tl__dot" /></span><span className="tl__content"><span className="tl__title">Event title</span><span className="tl__desc">Description</span><span className="tl__slot"><span className="nm-button nm-button--secondary nm-button--xs">View document</span></span></span></li></ol></div></div></div>
+
+</section>
+
+<section className="block" id="many">
+
+## Many events
+
+When the timeline has many events, do not show all of them: use the **Ellipsis** item as a **group** that replaces the ones that are not needed now.
+
+For example, with 10 events, when the user is at the beginning the timeline shows the first events, then the Ellipsis, then the **last** event. When the current event moves forward, the first event stays, the Ellipsis groups the events that are far behind, and the events next to the current one and the last one are shown. The Ellipsis always stands between visible items, and it can also be the last item, when the events after it are not shown.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center',gap:'48px',flexWrap:'wrap',alignItems:'flex-start'}}><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Current is the 2nd of 10</span><ol className="tl-list" style={{width:'320px'}}><li className="tl is-done"><span className="tl__time">09:12</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Event 1</span><span className="tl__desc">Description</span></span></li><li className="tl is-current"><span className="tl__time">09:40</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Event 2</span><span className="tl__desc">Description</span></span></li><li className="tl is-next"><span className="tl__time">10:05</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Event 3</span><span className="tl__desc">Description</span></span></li><li className="tl is-ellipsis"><span className="tl__time">…</span><span className="tl__left"><svg className="tl__dot-dash" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="2 2" /></svg><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">+6</span></span></li><li className="tl is-next"><span className="tl__time">Friday</span><span className="tl__left"><span className="tl__dot" /></span><span className="tl__content"><span className="tl__title">Event 10</span><span className="tl__desc">Description</span></span></li></ol></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Current is the 9th of 10</span><ol className="tl-list" style={{width:'320px'}}><li className="tl is-done"><span className="tl__time">09:12</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Event 1</span><span className="tl__desc">Description</span></span></li><li className="tl is-ellipsis"><span className="tl__time">…</span><span className="tl__left"><svg className="tl__dot-dash" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="2 2" /></svg><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">+6</span></span></li><li className="tl is-done"><span className="tl__time">10:30</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Event 8</span><span className="tl__desc">Description</span></span></li><li className="tl is-current"><span className="tl__time">11:00</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Event 9</span><span className="tl__desc">Description</span></span></li><li className="tl is-next"><span className="tl__time">Friday</span><span className="tl__left"><span className="tl__dot" /></span><span className="tl__content"><span className="tl__title">Event 10</span><span className="tl__desc">Description</span></span></li></ol></div></div></div>
+
+</section>
+
+<section className="block" id="dark">
+
+## Light & dark theme
+
+The colors of the timeline come from theme tokens, so they change with the theme.
+
+<div className="theme-pair">
+<div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',alignItems:'flex-start'}}><ol className="tl-list" style={{width:'280px'}}><li className="tl is-done"><span className="tl__time">09:12</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Document created</span><span className="tl__desc">Created by Anna Rossi</span></span></li><li className="tl is-done"><span className="tl__time">09:40</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Sent to the signers</span><span className="tl__desc">3 recipients</span></span></li><li className="tl is-current"><span className="tl__time">10:05</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Waiting for signatures</span><span className="tl__desc">1 of 3 signed</span></span></li><li className="tl is-next"><span className="tl__time">Tomorrow</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Reminder</span><span className="tl__desc">Automatic reminder</span></span></li><li className="tl is-next"><span className="tl__time">Friday</span><span className="tl__left"><span className="tl__dot" /></span><span className="tl__content"><span className="tl__title">Expiry</span><span className="tl__desc">The request expires</span></span></li></ol></div></div>
+<div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',alignItems:'flex-start'}}><ol className="tl-list" style={{width:'280px'}}><li className="tl is-done"><span className="tl__time">09:12</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Document created</span><span className="tl__desc">Created by Anna Rossi</span></span></li><li className="tl is-done"><span className="tl__time">09:40</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Sent to the signers</span><span className="tl__desc">3 recipients</span></span></li><li className="tl is-current"><span className="tl__time">10:05</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Waiting for signatures</span><span className="tl__desc">1 of 3 signed</span></span></li><li className="tl is-next"><span className="tl__time">Tomorrow</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Reminder</span><span className="tl__desc">Automatic reminder</span></span></li><li className="tl is-next"><span className="tl__time">Friday</span><span className="tl__left"><span className="tl__dot" /></span><span className="tl__content"><span className="tl__title">Expiry</span><span className="tl__desc">The request expires</span></span></li></ol></div></div>
+</div>
+
+</section>
+
+<section className="block" id="dodont">
+
+## Do & don't
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{pointerEvents:'none'}}><ol className="tl-list"><li className="tl is-done"><span className="tl__time">09:12</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Created</span><span className="tl__desc">Anna Rossi</span></span></li><li className="tl is-current"><span className="tl__time">10:05</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Waiting</span><span className="tl__desc">1 of 3 signed</span></span></li><li className="tl is-next"><span className="tl__time">Friday</span><span className="tl__left"><span className="tl__dot" /></span><span className="tl__content"><span className="tl__title">Expiry</span><span className="tl__desc">Request expires</span></span></li></ol></div><div className="desc">Use the same content in all the items: timestamp, title and description.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{pointerEvents:'none'}}><ol className="tl-list"><li className="tl is-done"><span className="tl__time">09:12</span><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Created</span><span className="tl__desc">Anna Rossi</span></span></li><li className="tl is-current"><span className="tl__time" /><span className="tl__left"><span className="tl__dot" /><span className="tl__line" /></span><span className="tl__content"><span className="tl__title">Waiting</span><span className="tl__desc">1 of 3 signed</span></span></li><li className="tl is-next"><span className="tl__time">Friday</span><span className="tl__left"><span className="tl__dot" /></span><span className="tl__content"><span className="tl__title">Expiry</span></span></li></ol></div><div className="desc">Don't show the timestamp or the description only in some items.</div></div>
+</div>
+
+</section>
+
+<section className="block" id="accessibility">
+
+## Accessibility
+
+These roles come from standard patterns. They are not drawn in Figma.
+
+- The timeline is an ordered list (`<ol>`), with an `aria-label` that says what it shows, for example "Signature request history". Each item is a list item.
+- The **current** item has `aria-current="step"`.
+- The state is shown only by the marker and its color. Add a text for assistive technology, visually hidden, such as "done" or "upcoming".
+- Write the timestamp in a `<time>` element with a `datetime` attribute.
+- An icon marker is decorative (`aria-hidden="true"`) when the title already says what the event is. If the icon is the only thing that says it, give it a text alternative.
+- The dots and the line are `aria-hidden="true"`.
+- Buttons and links in the slot are real interactive elements, and they use the standard [focus ring](/docs/v2/accessibility#focus-ring).
+
+</section>
+
+<section className="block" id="tokens">
+
+## Token reference
+
+The timeline uses two of the `process/*` variables of the Figma library, the same of the [Steps](/docs/v2/components/process/steps). They are not in `namirial-theme.css` yet, so the table gives the palette step of each one.
+
+<table className="tokens-table">
+<thead><tr><th>Figma variable</th><th>Role</th><th>Light</th><th>Dark</th></tr></thead>
+<tbody>
+<tr><td className="tok">process/rest</td><td>Line, ring of Next and Ellipsis</td><td>neutral-200</td><td>neutral-500</td></tr>
+<tr><td className="tok">process/active</td><td>Dot of Done, ring and dot of Current</td><td>accent-700</td><td>accent-300</td></tr>
+<tr><td className="tok">--theme-background</td><td>Fill of the ring</td><td colSpan="2">theme token</td></tr>
+<tr><td className="tok">--theme-foreground</td><td>Timestamp, title and icon</td><td colSpan="2">theme token</td></tr>
+<tr><td className="tok">--theme-foreground-muted</td><td>Description, title of Ellipsis</td><td colSpan="2">theme token</td></tr>
+</tbody>
+</table>
+
+</section>
+
+<section className="block" id="code-usage">
+
+## Implementation
+
+The timeline is not available as ready-made classes in `namirial-theme.css` yet: compose it from the tokens above.
+
+```html
+<link rel="stylesheet" href="namirial-theme.css">
+
+<ol class="timeline" aria-label="Signature request history">
+  <li class="timeline__item timeline__item--done">
+    <time class="timeline__time" datetime="2026-12-14T09:12">09:12</time>
+    <span class="timeline__marker" aria-hidden="true"></span>
+    <span class="timeline__content">
+      <span class="timeline__title">Document created <span class="visually-hidden">(done)</span></span>
+      <span class="timeline__description">Created by Anna Rossi</span>
+    </span>
+  </li>
+  <li class="timeline__item timeline__item--current" aria-current="step">…</li>
+</ol>
+```
+
+</section>
