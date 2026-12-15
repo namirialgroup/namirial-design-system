@@ -1,8 +1,227 @@
 ---
 title: Avatar
-description: Coming soon.
+description: An avatar is a circular badge with an initial that identifies a person or an account.
 ---
 
-<Callout type="info">
-  Documentation for this component is currently under development.  Check back soon.
-</Callout>
+import { Ic } from '@/components/nm/icon';
+
+<p className="eyebrow">Components · Data display</p>
+
+<p className="lede">An avatar is a small circle that identifies a person or an account with its <strong>initials</strong>. It has one size and four states (default, hover, active and read-only), and it changes color with the theme. The theme has no avatar tokens or classes yet: the examples below use the <code>avatar/*</code> values from Figma, mapped to the palette tokens in <code>namirial-theme.css</code>.</p>
+
+<div className="hero-stage">
+  <button type="button" className="avt" aria-label="Account menu for Anna">A</button>
+  <button type="button" className="avt avt--hover" aria-label="Hover state" tabIndex={-1} style={{pointerEvents:'none'}}>A</button>
+  <button type="button" className="avt avt--active" aria-label="Active state" tabIndex={-1} style={{pointerEvents:'none'}}>A</button>
+  <span className="avt avt--readonly" aria-hidden="true">A</span>
+</div>
+
+<section className="block" id="overview">
+
+## Overview
+
+### When to use
+
+- To show who owns, wrote or is assigned to something: a header account button, a comment, a list row, a table cell.
+- To give an account a compact identity when there is no room for a full name.
+
+### When not to use
+
+- To show a count or a status: use a [Badge](/docs/v2/components/data-display/badge).
+- To label content with a keyword: use a [Tag](/docs/v2/components/data-display/tag).
+- To start an unrelated action: use a [Button](/docs/v2/components/actions/button). An avatar is interactive only when it opens something about the person or the account, such as an account menu or a profile.
+
+</section>
+
+<section className="block" id="anatomy">
+
+## Anatomy
+
+An avatar is a circle with a **fixed** `40px` width and height (it never hugs its content) and the initials centered inside it: one or two letters.
+
+#### Tokens and values that drive each part
+
+| Part | Role | Source |
+|------|------|--------|
+| Container | Size | `--size-element-2xl` (40px), square |
+| Container | Shape | `--radius-full` |
+| Container | Fill | `avatar/background` (see the token reference) |
+| Initial | Color | `avatar/foreground` |
+| Initial | Style | Noto Sans, `20px` / SemiBold |
+| Initial | Content | One or two uppercase letters, centered. The width of the circle does not change with the number of letters |
+
+</section>
+
+<section className="block" id="states">
+
+## States
+
+The color of the circle changes with the state. The text color stays the same in the default, hover and active states.
+
+<div className="example">
+  <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'8px'}}><button type="button" className="avt" aria-label="Default" tabIndex={-1} style={{pointerEvents:'none'}}>A</button><span className="caption">Default</span></div>
+  <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'8px'}}><button type="button" className="avt avt--hover" aria-label="Hover" tabIndex={-1} style={{pointerEvents:'none'}}>A</button><span className="caption">Hover</span></div>
+  <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'8px'}}><button type="button" className="avt avt--active" aria-label="Active" tabIndex={-1} style={{pointerEvents:'none'}}>A</button><span className="caption">Active</span></div>
+  <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'8px'}}><span className="avt avt--readonly" aria-hidden="true">A</span><span className="caption">Read-only</span></div>
+</div>
+
+| State | Fill | Text | Other |
+|-------|------|------|-------|
+| Default | `avatar/background` | `avatar/foreground` | None |
+| Hover | `avatar/hover/background` | `avatar/foreground` | None |
+| Active | `avatar/active/background` | `avatar/foreground` | 2px ring in `--nm-input-active-ring` |
+| Read-only | `avatar/read-only/background` | `avatar/read-only/foreground` | Not interactive: no hover, no active, no pointer cursor |
+
+Use **read-only** when the avatar only identifies someone and does not open anything, for example in a comment or a table cell.
+
+</section>
+
+<section className="block" id="signed-in-user">
+
+## Signed-in user
+
+The most common use of the avatar is to show **who is signed in**, at the right end of the header, in a **user menu**.
+
+The user menu puts the name, the organization and the role to the left of the avatar. The avatar is the interactive element: it opens whatever the product shows for the user, and it shows the **active** state (with its ring) while that is open.
+
+<div className="example stacked" style={{alignItems:'flex-end'}}>
+  <div className="avt-user">
+    <div className="avt-user__text">
+      <span className="avt-user__name">Alex Morgan</span>
+      <span className="avt-user__role"><strong>Organization 1:</strong> Admin<button type="button" className="avt-user__switch" aria-label="Switch organization or role" tabIndex={-1} style={{pointerEvents:'none'}}><Ic n="square-pen" s={16} /></button></span>
+    </div>
+    <button type="button" className="avt" aria-label="Open the user menu" tabIndex={-1} style={{pointerEvents:'none'}}>AM</button>
+  </div>
+  <div className="avt-user">
+    <div className="avt-user__text">
+      <span className="avt-user__name">Alex Morgan</span>
+      <span className="avt-user__role"><strong>Organization 1:</strong> Admin<button type="button" className="avt-user__switch" aria-label="Switch organization or role" tabIndex={-1} style={{pointerEvents:'none'}}><Ic n="square-pen" s={16} /></button></span>
+    </div>
+    <button type="button" className="avt avt--hover" aria-label="Hover state" tabIndex={-1} style={{pointerEvents:'none'}}>AM</button>
+  </div>
+  <div className="avt-user">
+    <div className="avt-user__text">
+      <span className="avt-user__name">Alex Morgan</span>
+      <span className="avt-user__role"><strong>Organization 1:</strong> Admin<button type="button" className="avt-user__switch" aria-label="Switch organization or role" tabIndex={-1} style={{pointerEvents:'none'}}><Ic n="square-pen" s={16} /></button></span>
+    </div>
+    <button type="button" className="avt avt--active" aria-label="Active state" tabIndex={-1} style={{pointerEvents:'none'}}>AM</button>
+  </div>
+</div>
+
+<p className="caption">Default, hover and active, from top to bottom.</p>
+
+| Part | Role | Source |
+|------|------|--------|
+| Name | Color / style | `--theme-foreground`, 13px / Bold, right-aligned |
+| Organization and role | Color / style | `--theme-foreground`, 12px: the organization name SemiBold, the role Regular |
+| Switch button | Component | Ghost icon button, 24px, 16px icon, radius `--radius-3xs` (6px). It lets the user change organization or role. |
+| Avatar | Component | The 40px avatar, default / hover / active |
+| Gap | Spacing | `--spacing-md` (16px) between the text and the avatar, `--spacing-3xs` (4px) between organization, role and switch button |
+
+The switch button is optional: leave it out when the user has a single organization and role.
+
+</section>
+
+<section className="block" id="dark">
+
+## Light & dark theme
+
+All avatar colors switch with the theme. In light the circle is dark green with a lime initial; in dark it is light lime with a dark green initial, so the contrast between the circle and the initial is kept in both themes.
+
+<div className="theme-pair">
+  <div className="theme-card" data-theme="light">
+    <div className="theme-label">Light <span>data-theme="light"</span></div>
+    <div className="theme-frame">
+      <span className="avt" aria-hidden="true">A</span>
+      <span className="avt avt--hover" aria-hidden="true">A</span>
+      <span className="avt avt--active" aria-hidden="true">A</span>
+      <span className="avt avt--readonly" aria-hidden="true">A</span>
+    </div>
+  </div>
+  <div className="theme-card" data-theme="dark">
+    <div className="theme-label">Dark <span>data-theme="dark"</span></div>
+    <div className="theme-frame">
+      <span className="avt" aria-hidden="true">A</span>
+      <span className="avt avt--hover" aria-hidden="true">A</span>
+      <span className="avt avt--active" aria-hidden="true">A</span>
+      <span className="avt avt--readonly" aria-hidden="true">A</span>
+    </div>
+  </div>
+</div>
+
+<p className="caption">Both previews are locked: they don't follow the page theme switcher.</p>
+
+</section>
+
+<section className="block" id="dodont">
+
+## Do & don't
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame"><span className="avt avt--readonly" aria-hidden="true">A</span></div><div className="desc">Use the read-only state when the avatar only identifies someone and opens nothing.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame"><span className="avt" aria-hidden="true">A</span></div><div className="desc">Don't give an avatar that does nothing the default look: it reads as a button, and people will click it.</div></div>
+</div>
+
+</section>
+
+<section className="block" id="a11y">
+
+## Accessibility
+
+#### Semantics
+
+- An interactive avatar is a real `<button>` with an `aria-label` that says what it opens ("Account menu for Anna"). The initial alone is not an accessible name.
+- A read-only avatar is decorative next to a visible name: hide it from assistive technology with `aria-hidden="true"`. When it is the only identification, give it `role="img"` and an `aria-label` with the full name.
+
+#### Keyboard
+
+- A read-only avatar is not focusable.
+- An interactive avatar follows the normal tab order and activates with Space or Enter. Show the focus ring (`--theme-focus`) when it is focused with the keyboard.
+
+#### Contrast
+
+- Do not rely on the color of the circle to tell people apart: the initial and the name carry the identity.
+
+</section>
+
+<section className="block" id="tokens">
+
+## Token reference
+
+The theme has no avatar tokens yet. The values below are the Figma `avatar/*` variables, shown with the palette token each one resolves to.
+
+<table className="tokens-table">
+<thead><tr><th>Figma variable</th><th>Role</th><th>Light</th><th>Dark</th></tr></thead>
+<tbody>
+<tr><td className="tok">avatar/background</td><td>Fill, default</td><td>accent-900</td><td>accent-100</td></tr>
+<tr><td className="tok">avatar/foreground</td><td>Initial</td><td>accent-200</td><td>accent-800</td></tr>
+<tr><td className="tok">avatar/hover/background</td><td>Fill, hover</td><td>accent-950</td><td>accent-50</td></tr>
+<tr><td className="tok">avatar/active/background</td><td>Fill, active</td><td>accent-800</td><td>accent-200</td></tr>
+<tr><td className="tok">avatar/read-only/background</td><td>Fill, read-only</td><td>neutral-100</td><td>neutral-900</td></tr>
+<tr><td className="tok">avatar/read-only/foreground</td><td>Initial, read-only</td><td>accent-900</td><td>accent-100</td></tr>
+<tr><td className="tok">--nm-input-active-ring</td><td>Ring, active</td><td colSpan={2}>Existing input token</td></tr>
+<tr><td className="tok">--size-element-2xl</td><td>Size</td><td colSpan={2}>40px</td></tr>
+<tr><td className="tok">--radius-full</td><td>Shape</td><td colSpan={2}>Circle</td></tr>
+</tbody>
+</table>
+
+</section>
+
+<section className="block" id="code-usage">
+
+## Implementation
+
+The avatar is not available as ready-made classes in `namirial-theme.css` yet. Until it is, compose it from the tokens above. The markup shows the structure and the accessibility hooks.
+
+```html
+<link rel="stylesheet" href="namirial-theme.css">
+
+<!-- Interactive: opens an account menu -->
+<button type="button" class="avatar" aria-label="Account menu for Anna">A</button>
+
+<!-- Read-only: identifies the author next to a visible name -->
+<span class="avatar avatar--readonly" aria-hidden="true">A</span>
+<span>Anna Rossi</span>
+```
+
+</section>

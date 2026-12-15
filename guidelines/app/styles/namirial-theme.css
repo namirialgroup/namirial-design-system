@@ -408,8 +408,8 @@
   --theme-background-highlight: var(--palette-neutral-50);
   --theme-background-transparent: color-mix(in srgb, var(--palette-surface-50) 0%, transparent);
   --theme-foreground: var(--palette-surface-900);
-  --theme-foreground-secondary: var(--palette-neutral-600);
-  --theme-foreground-muted: var(--palette-surface-500);
+  --theme-foreground-secondary: var(--palette-neutral-700);
+  --theme-foreground-muted: var(--palette-surface-600);
   --theme-foreground-highlight: var(--palette-accent-700);
   --theme-foreground-info: var(--palette-info-700);
   --theme-foreground-positive: var(--palette-positive-700);
@@ -431,8 +431,8 @@
   --theme-background-highlight: var(--palette-neutral-950);
   --theme-background-transparent: color-mix(in srgb, var(--palette-surface-900) 0%, transparent);
   --theme-foreground: var(--palette-surface-50);
-  --theme-foreground-secondary: var(--palette-neutral-400);
-  --theme-foreground-muted: var(--palette-surface-400);
+  --theme-foreground-secondary: var(--palette-neutral-300);
+  --theme-foreground-muted: var(--palette-surface-300);
   --theme-foreground-highlight: var(--palette-accent-300);
   --theme-foreground-info: var(--palette-info-200);
   --theme-foreground-positive: var(--palette-positive-200);

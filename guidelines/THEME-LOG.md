@@ -10,6 +10,7 @@ Source of truth: Figma "Design System 2026". Last updated: 2026-12-14.
 |------|------|-----|
 | 2026-12-14 | `.nm-toast--secondary / --accent / --info / --positive / --negative / --warning`: `--nm-toast-bg` is now `var(--theme-background)` (was `var(--callout-<intent>-background)`) | In Figma the toast fill is `theme/background` for every intent. Border, icon and text stay intent-colored (`callout-alt/*`) |
 
+
 To review: check that the toast action buttons (`.nm-toast--<intent> .nm-button--ghost…`) still have enough contrast on `--theme-background`.
 
 ## Pending: not applied
@@ -208,3 +209,23 @@ The theme has no filter classes. The docs page uses docs-only `.flt*` rules (doc
 - Tokens to add: the theme has no Progress tokens. Decision needed from the design lead before adding any: either keep primitives (no new token) or define semantic `--process-progress-*` variables (track, border, fill) with dark values. Not invented here. `color/basic/basic-900-50` is not in the theme (only `--color-basic-900`); the docs approximate it with `--palette-surface-900` at 50% (`color-mix`). The real value was not read.
 - Classes to add: `.progress` row (gap 8px), bar 12px (track, 1px border, fill), label 14px.
 - Not in Figma, written in the page as docs guidance: do/don't (value next to the bar), accessibility (progressbar role). No indeterminate state, no other values or sizes, no intents (error, success) in Figma.
+
+## Avatar
+
+- Page: `content/docs/v2/components/data-display/avatar.mdx` (replaces the placeholder). Figma section "Avatar component" 10295-171 (component Avatar 10295-156, states Default, hover, Active, Read-only; light and dark frames).
+- Figma facts: 40px circle (`size/element/2xl`, `radius/full`), horizontal padding 8px, one initial, Noto Sans 20px SemiBold (`size/3xs`). Active adds a 2px ring in `input/active` (same as `--nm-input-active-ring`). One size only.
+- Tokens to add to `namirial-theme.css` (semantic group `--avatar-*`, name = Figma path with `/` replaced by `-`, each referencing a `--palette-*` token, light / dark; checked against the hex values Figma reports for each mode):
+
+  | Token | Figma variable | Light | Dark |
+  |---|---|---|---|
+  | `--avatar-background` | avatar/background | `--palette-accent-900` | `--palette-accent-100` |
+  | `--avatar-foreground` | avatar/foreground | `--palette-accent-200` | `--palette-accent-800` |
+  | `--avatar-hover-background` | avatar/hover/background | `--palette-accent-950` | `--palette-accent-50` |
+  | `--avatar-active-background` | avatar/active/background | `--palette-accent-800` | `--palette-accent-200` |
+  | `--avatar-read-only-background` | avatar/read-only/background | `--palette-neutral-100` | `--palette-neutral-900` |
+  | `--avatar-read-only-foreground` | avatar/read-only/foreground | `--palette-accent-900` | `--palette-accent-100` |
+
+- Classes to add: `.nm-avatar` (40px, `--radius-full`, padding `--spacing-xs`, 20px SemiBold, centered initial), states hover and active (active: 2px ring `--nm-input-active-ring`), `.nm-avatar--readonly` (no hover, active or pointer cursor). The docs use docs-only `.avt*` rules (docs-showcase.css) that map the tokens above locally; replace them when the classes exist, and update the "Implementation" and "Token reference" sections of the page.
+- Width is fixed at 40px (not hug): one or two letters are allowed. The docs drop the 8px horizontal padding so two letters stay centered.
+- Signed-in user (user menu, from the Design System LAB file, section "User menu - Final" 690-138833): docs-only `.avt-user*` rules. The menu uses the standard 40px avatar: there is no smaller size. No new tokens.
+- Not in Figma: focus ring (the docs use `--theme-focus`), image avatars, other sizes.
