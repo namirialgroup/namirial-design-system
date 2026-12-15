@@ -1553,7 +1553,7 @@ section.block p.caption {
 .act-matrix { display: grid; grid-template-columns: auto auto; gap: var(--spacing-md) var(--spacing-lg); align-items: center; justify-items: start; font-size: var(--font-size-sm); }
 
 /* Drawer demos. A window mock (1200x640) is scaled down with zoom; the drawer inside keeps its real sizes. */
-.drw-win { position: relative; flex: none; width: 1200px; height: 640px; overflow: hidden; border: 1px solid var(--theme-border); background-color: var(--theme-background-secondary); font-family: var(--font-family); }
+.drw-win { position: relative; flex: none; width: 1200px; height: 640px; overflow: hidden; background-color: var(--theme-background-secondary); font-family: var(--font-family); }
 .drw-win--z5 { zoom: 0.5; }
 .drw-win--z3 { zoom: 0.28; }
 .drw-skel { position: absolute; inset: 0; padding: 40px; display: flex; flex-direction: column; gap: 20px; }
