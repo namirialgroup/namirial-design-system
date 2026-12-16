@@ -1416,6 +1416,7 @@ section.block p.caption {
 .tbl-wrap .tbl td { border-top: 1px solid var(--tbl-border); font-size: var(--font-size-sm); background-color: inherit; }
 .tbl tbody tr { background-color: var(--theme-background); }
 .tbl-wrap .tbl tbody tr:first-child td { border-top: 0; }
+.tbl-wrap .tbl thead th { border-bottom: 1px solid var(--tbl-border); }
 .tbl-wrap .tbl tbody tr.tbl__sub:first-child td { border-top: 1px solid var(--tbl-border); }
 .tbl-wrap .tbl thead, .tbl-wrap .tbl tr { border: 0; }
 .tbl tr.tbl__sub td { height: 32px; background-color: var(--tbl-header-2); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); }
@@ -1468,12 +1469,14 @@ section.block p.caption {
 /* Collapse demos. The theme has no collapse classes yet: items use the theme surface tokens. */
 .acc-stack { display: flex; flex-direction: column; gap: 2px; width: 100%; max-width: 440px; font-family: var(--font-family); color: var(--theme-foreground); }
 .acc { background-color: var(--theme-background); }
-.acc__head { display: flex; align-items: center; gap: var(--spacing-xs); min-height: 48px; box-sizing: border-box; padding: var(--spacing-xs) var(--spacing-xs); }
+.acc--card { border: 1px solid var(--theme-border); border-radius: var(--radius-lg); overflow: hidden; }
+.acc-stack--cards { gap: var(--spacing-md); }
+.acc__head { display: flex; align-items: center; gap: var(--spacing-sm); min-height: 48px; box-sizing: border-box; padding: var(--spacing-sm); }
 .acc__slot { display: inline-flex; flex: none; width: 24px; height: 24px; align-items: center; justify-content: center; }
 .acc__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .acc__eyebrow, .acc__sub { display: flex; align-items: center; gap: var(--spacing-3xs); font-size: var(--font-size-xs); font-weight: var(--font-weight-regular); color: var(--theme-foreground-secondary); line-height: 16px; }
 .acc__title { font-size: var(--font-size-md); font-weight: var(--font-weight-semibold); line-height: 22px; }
-.acc__body { display: flex; gap: var(--spacing-xs); padding: var(--spacing-sm); font-size: var(--font-size-sm); font-weight: var(--font-weight-regular); line-height: 21px; }
+.acc__body { display: flex; gap: var(--spacing-sm); padding: var(--spacing-md); font-size: var(--font-size-sm); font-weight: var(--font-weight-regular); line-height: 21px; }
 
 /* Filter demos. The theme has no filter classes yet: a filter is a secondary Button-like chip. Filters have a 2px
    gap and a 4px gap between wrapped lines. Outer corners are 10px (--radius-xs) and the corners between
@@ -1670,3 +1673,33 @@ section.block p.caption {
 .avt-user .avt-user__switch { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--radius-3xs); background: transparent; color: var(--theme-foreground); cursor: pointer; }
 .avt-user .avt-user__switch:hover { background-color: var(--theme-background-highlight); }
 .avt-user .avt-user__switch:focus-visible { outline: 2px solid var(--theme-focus); outline-offset: 2px; }
+
+/* List demos. The theme has no list classes yet: rows use spacing, --theme-border-soft, --theme-background and --theme-foreground.
+   The hover fill is the table row hover token (Figma table/row/hover/background), which is not in the theme CSS yet. */
+.lst { --lst-hover: var(--palette-surface-200); list-style: none; margin: 0; padding: 0; width: 100%; overflow: hidden; border: 1px solid var(--theme-border-soft); border-radius: var(--radius-2xs); background-color: var(--theme-background); color: var(--theme-foreground); font-family: var(--font-family); font-size: var(--font-size-sm); }
+[data-theme='dark'] .lst, .dark .lst { --lst-hover: var(--palette-surface-800); }
+[data-theme='light'] .lst { --lst-hover: var(--palette-surface-200); }
+.lst__item { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); padding: var(--spacing-md); margin: 0; background-color: var(--theme-background); }
+.lst__item + .lst__item, .lst__group + .lst__item { border-top: 1px solid var(--theme-border-soft); }
+.lst__item.is-hover { background-color: var(--lst-hover); }
+.lst__item.is-hover::before { content: ""; position: absolute; left: 6px; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: var(--radius-5xs); background-color: var(--theme-foreground); }
+.lst__text { display: flex; flex-direction: column; min-width: 0; }
+.lst__main { font-weight: var(--font-weight-semibold); white-space: nowrap; }
+.lst__sec { margin-top: var(--spacing-3xs); white-space: nowrap; font-size: var(--font-size-xs); font-weight: var(--font-weight-regular); color: var(--theme-foreground-muted); }
+.lst__actions { display: inline-flex; flex-shrink: 0; gap: var(--spacing-xs); }
+.lst__group { margin: 0; padding: var(--spacing-xs) var(--spacing-md); background-color: var(--theme-background); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); color: var(--theme-foreground-muted); }
+.lst__item + .lst__group { border-top: 1px solid var(--theme-border-soft); }
+/* The page prose styles add padding to ul and margins to li: reset them so the rows fill the list and the hover covers the whole row. */
+/* Compact size: less padding above and below each row. */
+.lst--compact .lst__item { padding-block: var(--spacing-xs); }
+/* Border less: no outer border and no dividers, the rows are separated by their padding. */
+.lst--borderless { border: 0; }
+.lst--borderless .lst__item + .lst__item, .lst--borderless .lst__group + .lst__item, .lst--borderless .lst__item + .lst__group { border-top: 0; }
+/* Flagged row: tinted fill and a line above and below, for rows that stand out from the rest. */
+.lst__item.is-flagged { background-color: var(--theme-background-accent); border-top: 1px solid var(--theme-border); border-bottom: 1px solid var(--theme-border); }
+.lst__meta { font-size: var(--font-size-xs); font-weight: var(--font-weight-regular); color: var(--theme-foreground); white-space: nowrap; }
+.lst__dot { display: inline-flex; width: var(--size-element-3xs); justify-content: center; }
+/* End slot: the controls keep their size and sit on the right. */
+.lst__end { display: inline-flex; flex-shrink: 0; align-items: center; gap: var(--spacing-xs); }
+ul.lst.lst { padding: 0; margin: 0; }
+ul.lst.lst > li { margin: 0; line-height: normal; }

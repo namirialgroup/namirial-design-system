@@ -2,7 +2,7 @@
 
 Log of the changes and pending requests for `app/styles/namirial-theme.css` that came out of the docs work. Roberto: use this list to apply the correct additions to the theme. Update it whenever a docs change depends on the theme.
 
-Source of truth: Figma "Design System 2026". Last updated: 2026-12-14.
+Source of truth: Figma "Design System 2026". Last updated: 2026-12-16.
 
 ## Already applied to `namirial-theme.css` (on request of the design lead)
 
@@ -125,6 +125,7 @@ The theme has no table tokens or classes. The docs page uses docs-only `.tbl*` r
 - Geometry for the classes: container radius `radius/xl` and 1px border, header and rows 56px, subtitle row 32px, cell padding `spacing/md`, checkbox column 56px, header 16px SemiBold, main text 14px SemiBold, secondary 12px Regular, hover indicator 4×4 about 6px from the left.
 - Figma notes: the empty search state has a typo ("No search search result"); the old hex #E9EBF9 in a note is ignored.
 - Open point: the hover rule (only rows that lead to a detail page) comes from a Figma note and is written on the page; confirm it.
+- Open point: `table/row/hover/background` is also used by the List. Decide whether to generalize it to a shared `row/hover/background` (see the List entry).
 
 ## Tree view
 
@@ -140,7 +141,17 @@ The theme has no collapse classes. The docs page uses docs-only `.acc*` rules (d
 
 - Classes to add: header (min 48px, padding spacing/xs, gap spacing/xs; optional leading and trailing 24px slots; eyebrow and subtitle 12px Regular in `--theme-foreground-secondary`, header 16px SemiBold), chevron (down closed, up open), body (padding spacing/sm, gap spacing/xs), stack (2px gap, `spacing/4xs`, no border or line). Fill `--theme-background`, square corners.
 - Not fixed by the component: hover and focus (header and body accept any content; the header may be fully clickable or have its own actions), single vs multiple open (depends on the case). Animation not defined.
-- Tokens to add: none. It uses `--theme-background`, `--theme-foreground` and `--theme-foreground-secondary`.
+- Tokens to add: none. It uses `--theme-background`, `--theme-foreground` and `--theme-foreground-secondary`. The card variant also uses `--theme-border` and `--radius-lg`, which exist.
+
+  | Token | Figma variable | Light | Dark | State |
+  |---|---|---|---|---|
+  | `--theme-background` | theme/background | surface-50 | surface-900 | exists (fill) |
+  | `--theme-foreground` | theme/foreground | surface-900 | surface-50 | exists (text, chevron) |
+  | `--theme-foreground-secondary` | theme/foreground-secondary | neutral-700 | neutral-300 | exists (eyebrow, subtitle) |
+  | `--theme-border` | theme/border | neutral-100 | neutral-800 | exists (card variant border) |
+  | `--radius-lg` | radius/lg | 20px | same | exists (card variant corners) |
+
+- Card variant (from the Wallet "Collapse" instance): 1px `theme/border` border and `radius/lg` corners, used by itself and not stacked. To check in the Figma library: whether it is a variant of the component or an override on the Wallet instances. The Figma code gives 16px as a fallback value for `radius/lg`, but the theme value is 20px.
 
 ## Filters
 
@@ -231,3 +242,29 @@ The theme has no filter classes. The docs page uses docs-only `.flt*` rules (doc
 - Width is fixed (not hug): one or two letters are allowed. The docs drop the 8px horizontal padding of Figma so two letters stay centered.
 - Signed-in user (user menu, from the Design System LAB file, section "User menu - Final" 690-138833): docs-only `.avt-user*` rules. The menu uses the default (md, 40px) avatar. No new tokens.
 - Not in Figma: focus ring (the docs use `--theme-focus`), image avatars, other sizes.
+
+## List
+
+- Page: `content/docs/v2/components/data-display/list.mdx` (replaces the placeholder). Not taken from a Figma frame yet: it follows the Ant Design Listy model (rows with free content, groups with sticky headers) and the decisions of the design lead. The docs use docs-only `.lst*` rules (docs-showcase.css); the theme has no list classes.
+- Tokens: the list needs **one token that is not in `namirial-theme.css` yet**, the row hover fill. The others already exist.
+
+  | Token | Figma variable | Light | Dark | State |
+  |---|---|---|---|---|
+  | `--table-row-hover-background` | table/row/hover/background | surface-200 | surface-800 | **to add** (already listed in the Table entry) |
+  | `--theme-border-soft` | theme/border-soft | surface-300 | surface-700 | exists (divider) |
+  | `--theme-background` | theme/background | surface-50 | surface-900 | exists (rows, group header) |
+  | `--theme-foreground` | theme/foreground | surface-900 | surface-50 | exists (text) |
+  | `--theme-foreground-muted` | theme/foreground-muted | see theme CSS | see theme CSS | exists (second line, group header label) |
+  | `--spacing-md` | spacing/md | 16px | same | exists (side padding, default vertical padding, gap before the end slot) |
+  | `--spacing-xs` | spacing/xs | 8px | same | exists (compact vertical padding) |
+  | `--theme-background-accent` | theme/background-accent | accent-50 | accent-950 | exists (flagged row fill) |
+  | `--theme-border` | theme/border | neutral-100 | neutral-800 | exists (lines above and below the flagged row) |
+  | Dot of the flagged row | badge/dot | see Badge | see Badge | exists as `--nm-badge-dot` (Badge `--dot` variant) |
+  | `--spacing-3xs` | spacing/3xs | 4px | same | exists (gap between primary text and second line) |
+  | `--radius-2xs` | radius/2xs | 8px | same | exists (outer border corners) |
+
+- Open point, to decide with the design lead: **generalize the hover token**. The List reuses the Table value as is, so the token is not specific to the table. Proposal: one shared token `row/hover/background` in Figma (Theme collection, light surface-200, dark surface-800), which gives `--row-hover-background` in the theme, referenced by both the Table and the List (and by any future component with hoverable rows). The Table entry would then list `--row-hover-background` instead of `--table-row-hover-background`. Until it is decided, the List page names `--table-row-hover-background`.
+- Not from Figma, to confirm: group header (SemiBold 12px label, `--spacing-xs` above and below, `--spacing-md` at the sides, same fill as the rows), divider only between rows (none above the first or below the last), and the hover indicator (4×4, same as the Table).
+- Decided with the design lead: **row preset** = primary text (SemiBold 14px) + optional second line (12px, muted, text or status) + optional end slot (Tag, Button, link, Radio, Checkbox). **Two sizes**: default (`--spacing-md` above and below) and compact (`--spacing-xs`), taken from the Wallet (rows 16px), the Sign App (about 7px) and the ECM messages table (8px). **Border less** option: no outer border and no dividers, background kept. Default has the outer border (`--theme-border-soft`, `--radius-2xs`).
+- **Flagged row** (from the ECM "Unread table" frame, header ignored): `--theme-background-accent` fill, `--theme-border` lines above and below, Badge dot in the end slot. The Figma frame also sets the text of the flagged rows in SemiBold and the others in Regular; the docs leave the text weight to the content. Open: hover on a flagged row, and the name (chosen with the design lead).
+- Open points: the keyboard behavior of the "focusable row" option (principle only on the page, no keys), the outer border values (docs-only, not from Figma).
