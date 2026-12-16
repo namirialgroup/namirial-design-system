@@ -60,8 +60,9 @@ Each cell is a full `.nm-input` instance — container and field — with `maxle
 | Part | Role | Source |
 |------|------|--------|
 | Cell | Every visual property | `--nm-input-*` — identical to a size-matched input (see [Input](/docs/v2/components/form/input)) |
-| Cell width | Fixed so digits don't reflow | `32px`, same at every size |
-| Cell | Border radius, both sizes | `--radius-2xs` (8px) |
+| Cell size | Fixed so digits don't reflow | `32×40px` on `sm`, `40×48px` on `lg` |
+| Cell text | Digit size | `20px` on both sizes |
+| Cell | Border radius, both sizes | `--radius-xs` (10px) |
 | Row | Gap between cells | `8px` |
 | Text | Centered in the cell | `text-align: center` on `.nm-input__field` |
 
@@ -291,6 +292,6 @@ Validate and submit only once every cell is filled — don't ask the user to pre
 |-------|--------|---------|
 | `nm-input--{size}` | sm · lg per cell — the only two sizes code supports | `lg` |
 | `nm-input--{intent}` | error · success, applied to every cell (or the last, for success) | — |
-| `code-field` | Flex row with an 8px gap and fixed cell width | — |
+| `code-field` | Flex row with an 8px gap and fixed cell size (`32×40px` on `sm`, `40×48px` on `lg`) | — |
 
 </section>

@@ -78,8 +78,8 @@ A toast is an icon, a title + body text stack, a close button, and an optional r
 
 | Part | Role | Source |
 |------|------|--------|
-| Container | Fill | `--nm-toast-bg` |
-| Container | Border | `--nm-toast-border` |
+| Container | Fill | `--nm-toast-bg` — `--theme-background`, the same for every intent (Figma) |
+| Container | Border | `--nm-toast-border` — recolored per intent |
 | Container | Shadow | `--nm-toast-shadow` — `0 4px 16px` |
 | Container | Radius / padding / gap | `--radius-xl` (24px) · `padding: 16px` · `gap: 24px` |
 | Container | Size bound | `max-width: 480px` |
@@ -95,7 +95,7 @@ A toast is an icon, a title + body text stack, a close button, and an optional r
 
 ## Intent variants
 
-Toast ships seven intents, defaulting to `primary`. Every part of the card — background, border, text, and icon — recolors together, and any `nm-button--ghost.nm-button--secondary` action inside picks up the matching button palette.
+Toast ships seven intents, defaulting to `primary`. The card background is the same for all of them; the border, icon and text recolor together, and any `nm-button--ghost.nm-button--secondary` action inside picks up the matching button palette.
 
 <div className="example stacked">
   <div className="nm-toast nm-toast--primary" style={{width:'280px'}}><div className="nm-toast__notification"><span className="nm-toast__icon"><Ic n="megaphone" s={24} /></span><div className="nm-toast__text"><span className="nm-toast__title">Primary</span><span className="nm-toast__body">General confirmation.</span></div></div></div>
@@ -138,13 +138,32 @@ Toast ships seven intents, defaulting to `primary`. Every part of the card — b
   </div>
 </div>
 
+### Action required, no close button
+
+When the user has to resolve the toast through one of its actions, omit `nm-toast__close`: there is no way to dismiss it other than choosing an action.
+
+<div className="example">
+  <div className="nm-toast nm-toast--warning" style={{width:'300px'}}>
+    <div className="nm-toast__notification">
+      <span className="nm-toast__icon"><Ic n="alert-triangle" s={24} /></span>
+      <div className="nm-toast__text"><span className="nm-toast__title">Session expiring</span><span className="nm-toast__body">Stay signed in or sign out now.</span></div>
+    </div>
+    <div className="nm-toast__actions">
+      <button type="button" className="nm-button nm-button--ghost nm-button--secondary nm-button--sm">Sign out</button>
+      <button type="button" className="nm-button nm-button--secondary nm-button--sm">Stay signed in</button>
+    </div>
+  </div>
+</div>
+
+Use this only when the toast cannot be ignored. In every other case keep the close button.
+
 </section>
 
 <section className="block" id="dark">
 
 ## Light & dark theme
 
-No toast-specific dark overrides: the shadow uses `--theme-shadow`, and background, border, and text come from the intent-driven `--callout-*` tokens (Figma `callout/*`). All of them switch with the theme.
+No toast-specific dark overrides: the shadow uses `--theme-shadow`, the background is `--theme-background` for every intent, and border, icon, and text come from the intent-driven `--callout-*` tokens (Figma `callout-alt/*`). All of them switch with the theme.
 
 <div className="theme-pair">
   <div className="theme-card" data-theme="light">
@@ -193,7 +212,7 @@ No toast-specific dark overrides: the shadow uses `--theme-shadow`, and backgrou
 #### Timing & dismissal
 
 - Give the user enough time to read the message before auto-dismissing — don't use a fixed short timer regardless of content length; pause the timer on hover/focus.
-- Always provide a manual close button in addition to any auto-dismiss timer — some users need more time or use assistive tech that doesn't race the clock.
+- Always provide a manual close button in addition to any auto-dismiss timer — some users need more time or use assistive tech that doesn't race the clock. The only exception is a toast the user must resolve through one of its actions (see [Action required](#content-types)): there the close button is omitted and the toast stays until the user chooses an action.
 
 #### Focus
 
@@ -209,7 +228,7 @@ No toast-specific dark overrides: the shadow uses `--theme-shadow`, and backgrou
 <table className="tokens-table">
 <thead><tr><th>Token</th><th>Role</th></tr></thead>
 <tbody>
-<tr><td className="tok">--nm-toast-bg</td><td>Container fill — recolored per intent</td></tr>
+<tr><td className="tok">--nm-toast-bg</td><td>Container fill — `--theme-background`, not intent-driven (Figma)</td></tr>
 <tr><td className="tok">--nm-toast-border</td><td>Container border — recolored per intent</td></tr>
 <tr><td className="tok">--nm-toast-fg</td><td>Icon, title, and body text color — recolored per intent</td></tr>
 <tr><td className="tok">--nm-toast-additional</td><td>Reserved accent slot, mirrors border — recolored per intent</td></tr>

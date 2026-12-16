@@ -1,16 +1,165 @@
 ---
 title: Collapse
-description: Under development
+description: Show or hide a block of content under a header that the user opens and closes.
 ---
 
-<Callout type="info">
-  Documentation for this component is currently under development. Please refer to Figma for the time being.
-</Callout>
+import { Ic } from '@/components/nm/icon';
 
-<iframe
-  style={{ border: "1px solid rgba(0, 0, 0, 0.1)" }}
-  width="100%"
-  height="500"
-  src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2F6TgR5olezPffDl3hSnApRR%2FNamirial-Design-Guidelines%3Fnode-id%3D18569-10989%26t%3DA4iJ2DseFw8ujuVP-1"
-  allowFullScreen
-/>
+<p className="eyebrow">Components · Data display</p>
+
+<p className="lede">A collapse is a <strong>header</strong> that shows or hides a block of content. Several collapses stacked one on the other make an accordion, a way to expose content to users in a progressive manner.</p>
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center'}}><div className="acc-stack"><div className="acc"><div className="acc__head"><span className="acc__text"><span className="acc__title">Accordion Header</span></span><span className="acc__slot"><Ic n="chevron-down" s={24} /></span></div></div><div className="acc"><div className="acc__head"><span className="acc__text"><span className="acc__title">Accordion Header</span></span><span className="acc__slot"><Ic n="chevron-up" s={24} /></span></div><div className="acc__body">An accordion menu is a vertically stacked list of headers that can be clicked to reveal or hide content associated with them. It is one of many ways you can expose content to users in a progressive manner.</div></div></div></div></div>
+
+<section className="block" id="overview">
+
+## Overview
+
+### When to use
+
+- To keep a long page short, by hiding secondary content until the user asks for it.
+- For groups of content where the user reads one or two blocks at a time, such as details, settings or answers to questions.
+
+### When not to use
+
+- For content that the user must always see: show it in the page.
+- To switch between views of the same page: use [Tabs](/docs/v2/components/navigation/tabs).
+
+</section>
+
+<section className="block" id="anatomy">
+
+## Anatomy
+
+A collapse has a **header** and a **body**.
+
+The **header** is a flexible container, `48px` high in its basic version. It has `12px` of padding and a `12px` gap between its parts. From left to right:
+
+1. an optional **leading slot** (`24px`), for an icon or other content;
+2. the **content** of the header. In the basic version it is a **title** (`16px` SemiBold), with an optional **eyebrow** above it and an optional **subtitle** below it, both `12px` Regular in the secondary text color. The subtitle can have a `12px` icon;
+3. an optional **trailing slot** (`24px`), placed next to the chevron;
+4. the **chevron** (`24px`).
+
+The header is not limited to a title: it can hold a more complex object, such as the preview of a list. The **body** is the content shown when the collapse is open. It has `16px` of padding and `12px` of gap, and accepts **any content**: the text in the example is only an example.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center'}}><div className="acc-stack"><div className="acc"><div className="acc__head"><span className="acc__slot"><Ic n="file-text" s={24} /></span><span className="acc__text"><span className="acc__eyebrow">Envelope</span><span className="acc__title">Document details</span><span className="acc__sub"><Ic n="clock" s={12} />Updated 2 hours ago</span></span><span className="acc__slot"><Ic n="info" s={24} /></span><span className="acc__slot"><Ic n="chevron-up" s={24} /></span></div><div className="acc__body">An accordion menu is a vertically stacked list of headers that can be clicked to reveal or hide content associated with them. It is one of many ways you can expose content to users in a progressive manner.</div></div></div></div></div>
+
+The collapse has the fill `--theme-background` and square corners. Text and icons use `--theme-foreground`, and the eyebrow and the subtitle use `--theme-foreground-secondary`.
+
+</section>
+
+<section className="block" id="states">
+
+## Open and closed
+
+The collapse has two states: **closed**, with the header only and the chevron pointing **down**, and **open**, with the body visible and the chevron pointing **up**.
+
+<div className="hero-stage">
+<div style={{pointerEvents:'none',width:'100%',display:'flex',gap:'24px',alignItems:'flex-start'}}>
+<div style={{flex:1,minWidth:0,display:'flex',flexDirection:'column',gap:'8px',alignItems:'center'}}><span className="eyebrow" style={{margin:0}}>Closed</span><div className="acc-stack"><div className="acc"><div className="acc__head"><span className="acc__text"><span className="acc__title">Accordion Header</span></span><span className="acc__slot"><Ic n="chevron-down" s={24} /></span></div></div></div></div>
+<div style={{flex:1,minWidth:0,display:'flex',flexDirection:'column',gap:'8px',alignItems:'center'}}><span className="eyebrow" style={{margin:0}}>Open</span><div className="acc-stack"><div className="acc"><div className="acc__head"><span className="acc__text"><span className="acc__title">Accordion Header</span></span><span className="acc__slot"><Ic n="chevron-up" s={24} /></span></div><div className="acc__body">An accordion menu is a vertically stacked list of headers that can be clicked to reveal or hide content associated with them. It is one of many ways you can expose content to users in a progressive manner.</div></div></div></div>
+</div>
+</div>
+
+Because the header and the body accept any content, the hover and focus states are not fixed by the component. In some cases the **whole header** can be clickable. In others, parts of the header are needed for **other actions**, and then only the part with the chevron opens and closes the collapse.
+
+</section>
+
+<section className="block" id="accordion">
+
+## Accordion
+
+Stack the collapses to make an accordion: they sit one under the other with a `2px` gap (`--spacing-4xs`), and there is **no border or line** between them.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center'}}><div className="acc-stack"><div className="acc"><div className="acc__head"><span className="acc__text"><span className="acc__title">Accordion Header</span></span><span className="acc__slot"><Ic n="chevron-down" s={24} /></span></div></div><div className="acc"><div className="acc__head"><span className="acc__text"><span className="acc__title">Accordion Header</span></span><span className="acc__slot"><Ic n="chevron-up" s={24} /></span></div><div className="acc__body">An accordion menu is a vertically stacked list of headers that can be clicked to reveal or hide content associated with them. It is one of many ways you can expose content to users in a progressive manner.</div></div></div></div></div>
+
+### Limit of open collapses
+
+An accordion works in one of two ways, chosen for each case:
+
+- **limit-1**: only **one** collapse can be open at a time. Opening a collapse closes the one that was open.
+- **no-limit**: the user can open **as many** collapses as they want. Clicking the header of an open collapse closes it again.
+
+<div className="hero-stage">
+<div style={{pointerEvents:'none',width:'100%',display:'flex',gap:'24px',alignItems:'flex-start'}}>
+<div style={{flex:1,minWidth:0,display:'flex',flexDirection:'column',gap:'8px',alignItems:'center'}}><span className="eyebrow" style={{margin:0}}>limit-1</span><div className="acc-stack"><div className="acc"><div className="acc__head"><span className="acc__text"><span className="acc__title">Accordion Header</span></span><span className="acc__slot"><Ic n="chevron-down" s={24} /></span></div></div><div className="acc"><div className="acc__head"><span className="acc__text"><span className="acc__title">Accordion Header</span></span><span className="acc__slot"><Ic n="chevron-up" s={24} /></span></div><div className="acc__body">An accordion menu is a vertically stacked list of headers that can be clicked to reveal or hide content associated with them. It is one of many ways you can expose content to users in a progressive manner.</div></div><div className="acc"><div className="acc__head"><span className="acc__text"><span className="acc__title">Accordion Header</span></span><span className="acc__slot"><Ic n="chevron-down" s={24} /></span></div></div></div></div>
+<div style={{flex:1,minWidth:0,display:'flex',flexDirection:'column',gap:'8px',alignItems:'center'}}><span className="eyebrow" style={{margin:0}}>no-limit</span><div className="acc-stack"><div className="acc"><div className="acc__head"><span className="acc__text"><span className="acc__title">Accordion Header</span></span><span className="acc__slot"><Ic n="chevron-up" s={24} /></span></div><div className="acc__body">An accordion menu is a vertically stacked list of headers that can be clicked to reveal or hide content associated with them. It is one of many ways you can expose content to users in a progressive manner.</div></div><div className="acc"><div className="acc__head"><span className="acc__text"><span className="acc__title">Accordion Header</span></span><span className="acc__slot"><Ic n="chevron-down" s={24} /></span></div></div><div className="acc"><div className="acc__head"><span className="acc__text"><span className="acc__title">Accordion Header</span></span><span className="acc__slot"><Ic n="chevron-up" s={24} /></span></div><div className="acc__body">An accordion menu is a vertically stacked list of headers that can be clicked to reveal or hide content associated with them. It is one of many ways you can expose content to users in a progressive manner.</div></div></div></div>
+</div>
+</div>
+
+</section>
+
+<section className="block" id="dark">
+
+## Light & dark theme
+
+Light and dark use the same tokens (`--theme-background` and `--theme-foreground`) and change only with the theme.
+
+<div className="theme-pair">
+<div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',flexDirection:'column',alignItems:'stretch'}}><div className="acc-stack"><div className="acc"><div className="acc__head"><span className="acc__text"><span className="acc__title">Accordion Header</span></span><span className="acc__slot"><Ic n="chevron-down" s={24} /></span></div></div><div className="acc"><div className="acc__head"><span className="acc__text"><span className="acc__title">Accordion Header</span></span><span className="acc__slot"><Ic n="chevron-up" s={24} /></span></div><div className="acc__body">An accordion menu is a vertically stacked list of headers that can be clicked to reveal or hide content associated with them. It is one of many ways you can expose content to users in a progressive manner.</div></div></div></div></div>
+<div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',flexDirection:'column',alignItems:'stretch'}}><div className="acc-stack"><div className="acc"><div className="acc__head"><span className="acc__text"><span className="acc__title">Accordion Header</span></span><span className="acc__slot"><Ic n="chevron-down" s={24} /></span></div></div><div className="acc"><div className="acc__head"><span className="acc__text"><span className="acc__title">Accordion Header</span></span><span className="acc__slot"><Ic n="chevron-up" s={24} /></span></div><div className="acc__body">An accordion menu is a vertically stacked list of headers that can be clicked to reveal or hide content associated with them. It is one of many ways you can expose content to users in a progressive manner.</div></div></div></div></div>
+</div>
+
+</section>
+
+<section className="block" id="dodont">
+
+## Do & don't
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{pointerEvents:'none'}}><div className="acc-stack"><div className="acc"><div className="acc__head"><span className="acc__text"><span className="acc__title">Billing</span></span><span className="acc__slot"><Ic n="chevron-down" s={24} /></span></div></div><div className="acc"><div className="acc__head"><span className="acc__text"><span className="acc__title">Shipping</span></span><span className="acc__slot"><Ic n="chevron-up" s={24} /></span></div><div className="acc__body">An accordion menu is a vertically stacked list of headers that can be clicked to reveal or hide content associated with them. It is one of many ways you can expose content to users in a progressive manner.</div></div></div></div><div className="desc">Use a short header that says what is inside.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{pointerEvents:'none'}}><div className="acc-stack"><div className="acc"><div className="acc__head"><span className="acc__text"><span className="acc__title">Billing</span></span><span className="acc__slot"><Ic n="chevron-up" s={24} /></span></div><div className="acc__body">An accordion menu is a vertically stacked list of headers that can be clicked to reveal or hide content associated with them. It is one of many ways you can expose content to users in a progressive manner.</div></div><div className="acc"><div className="acc__head"><span className="acc__text"><span className="acc__title">Shipping</span></span><span className="acc__slot"><Ic n="chevron-up" s={24} /></span></div><div className="acc__body">An accordion menu is a vertically stacked list of headers that can be clicked to reveal or hide content associated with them. It is one of many ways you can expose content to users in a progressive manner.</div></div></div></div><div className="desc">Don't open every collapse by default: the page is long again and nothing is hidden.</div></div>
+</div>
+
+</section>
+
+<section className="block" id="accessibility">
+
+## Accessibility
+
+These roles come from the standard accordion pattern. They are not drawn in Figma.
+
+- The header is a real `<button>`, inside a heading element at the right level (`<h3>`, for example). The button has `aria-expanded="true"` when open and `"false"` when closed, and `aria-controls` with the id of the body.
+- The body can be `role="region"` with `aria-labelledby` pointing at the header button. Use it only for a few collapses: with many, the page gets too many landmarks.
+- The chevron and the decorative icons in the slots are `aria-hidden="true"`. If the whole header opens the collapse, it is the button. If parts of the header have other actions, only the part that toggles is the button: do not put interactive elements inside the button.
+- Keyboard: Tab and Shift+Tab move between the headers. Enter or Space open or close the collapse.
+- Do not move the focus when a collapse opens. Closed content must not be reachable: hide it with `hidden` or `display: none`, not only by height.
+- Focus: the standard [focus ring](/docs/v2/accessibility#focus-ring) of the design system.
+
+</section>
+
+<section className="block" id="tokens">
+
+## Token reference
+
+<table className="tokens-table">
+<thead><tr><th>Token</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td className="tok">--theme-background</td><td>Fill of each collapse</td></tr>
+<tr><td className="tok">--theme-foreground</td><td>Header, body and chevron</td></tr>
+<tr><td className="tok">--theme-foreground-secondary</td><td>Eyebrow and subtitle</td></tr>
+</tbody>
+</table>
+
+</section>
+
+<section className="block" id="code-usage">
+
+## Implementation
+
+The collapse is not available as ready-made classes in `namirial-theme.css` yet: compose it from the tokens above.
+
+```html
+<link rel="stylesheet" href="namirial-theme.css">
+
+<div class="collapse">
+  <h3>
+    <button type="button" aria-expanded="true" aria-controls="panel-1" id="header-1">
+      Accordion Header
+    </button>
+  </h3>
+  <div id="panel-1" role="region" aria-labelledby="header-1">…</div>
+</div>
+```
+
+</section>

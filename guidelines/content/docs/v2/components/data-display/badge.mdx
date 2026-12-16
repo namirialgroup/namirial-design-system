@@ -220,26 +220,26 @@ Badge intents resolve through the same `--tag-badge-*` semantic tokens (Figma `t
 
 #### Index palette — categorical colors beyond the 7 intents
 
-The same 10-hue categorical palette documented on the [Tag](/docs/v2/components/data-display/tag#tokens) page is available for badges: `--palette-index-{'{n}'}-50` (soft), `-75` (mid), and `-100` (solid), for `{'{n}'}` = 1–10 — fixed hex values that don't remap per theme. There's no dedicated `nm-badge--index-{'{n}'}` modifier class, so wire them up per instance:
+The same 10-hue categorical palette documented on the [Tag](/docs/v2/components/data-display/tag#tokens) page is available for badges, with its own mapping: the fill is `--tag-badge-index-{'{n}'}-solid` (step 100 in light, 75 in dark) and the label and border are `--tag-badge-foreground-alt` (surface-50 in light, surface-950 in dark), for `{'{n}'}` = 1–10. There's no dedicated `nm-badge--index-{'{n}'}` modifier class, so wire them up per instance:
 
 <div className="example" style={{gap:'8px'}}>
-  <span className="nm-badge" style={{'--nm-badge-bg':'var(--palette-index-1-50)','--nm-badge-border':'var(--palette-index-1-75)','--nm-badge-fg':'var(--palette-index-1-100)'}}>1</span>
-  <span className="nm-badge" style={{'--nm-badge-bg':'var(--palette-index-2-50)','--nm-badge-border':'var(--palette-index-2-75)','--nm-badge-fg':'var(--palette-index-2-100)'}}>2</span>
-  <span className="nm-badge" style={{'--nm-badge-bg':'var(--palette-index-3-50)','--nm-badge-border':'var(--palette-index-3-75)','--nm-badge-fg':'var(--palette-index-3-100)'}}>3</span>
-  <span className="nm-badge" style={{'--nm-badge-bg':'var(--palette-index-4-50)','--nm-badge-border':'var(--palette-index-4-75)','--nm-badge-fg':'var(--palette-index-4-100)'}}>4</span>
-  <span className="nm-badge" style={{'--nm-badge-bg':'var(--palette-index-5-50)','--nm-badge-border':'var(--palette-index-5-75)','--nm-badge-fg':'var(--palette-index-5-100)'}}>5</span>
-  <span className="nm-badge" style={{'--nm-badge-bg':'var(--palette-index-6-50)','--nm-badge-border':'var(--palette-index-6-75)','--nm-badge-fg':'var(--palette-index-6-100)'}}>6</span>
-  <span className="nm-badge" style={{'--nm-badge-bg':'var(--palette-index-7-50)','--nm-badge-border':'var(--palette-index-7-75)','--nm-badge-fg':'var(--palette-index-7-100)'}}>7</span>
-  <span className="nm-badge" style={{'--nm-badge-bg':'var(--palette-index-8-50)','--nm-badge-border':'var(--palette-index-8-75)','--nm-badge-fg':'var(--palette-index-8-100)'}}>8</span>
-  <span className="nm-badge" style={{'--nm-badge-bg':'var(--palette-index-9-50)','--nm-badge-border':'var(--palette-index-9-75)','--nm-badge-fg':'var(--palette-index-9-100)'}}>9</span>
-  <span className="nm-badge" style={{'--nm-badge-bg':'var(--palette-index-10-50)','--nm-badge-border':'var(--palette-index-10-75)','--nm-badge-fg':'var(--palette-index-10-100)'}}>10</span>
+  <span className="nm-badge" style={{'--nm-badge-bg':'var(--tag-badge-index-1-solid)','--nm-badge-border':'var(--tag-badge-foreground-alt)','--nm-badge-fg':'var(--tag-badge-foreground-alt)'}}>1</span>
+  <span className="nm-badge" style={{'--nm-badge-bg':'var(--tag-badge-index-2-solid)','--nm-badge-border':'var(--tag-badge-foreground-alt)','--nm-badge-fg':'var(--tag-badge-foreground-alt)'}}>2</span>
+  <span className="nm-badge" style={{'--nm-badge-bg':'var(--tag-badge-index-3-solid)','--nm-badge-border':'var(--tag-badge-foreground-alt)','--nm-badge-fg':'var(--tag-badge-foreground-alt)'}}>3</span>
+  <span className="nm-badge" style={{'--nm-badge-bg':'var(--tag-badge-index-4-solid)','--nm-badge-border':'var(--tag-badge-foreground-alt)','--nm-badge-fg':'var(--tag-badge-foreground-alt)'}}>4</span>
+  <span className="nm-badge" style={{'--nm-badge-bg':'var(--tag-badge-index-5-solid)','--nm-badge-border':'var(--tag-badge-foreground-alt)','--nm-badge-fg':'var(--tag-badge-foreground-alt)'}}>5</span>
+  <span className="nm-badge" style={{'--nm-badge-bg':'var(--tag-badge-index-6-solid)','--nm-badge-border':'var(--tag-badge-foreground-alt)','--nm-badge-fg':'var(--tag-badge-foreground-alt)'}}>6</span>
+  <span className="nm-badge" style={{'--nm-badge-bg':'var(--tag-badge-index-7-solid)','--nm-badge-border':'var(--tag-badge-foreground-alt)','--nm-badge-fg':'var(--tag-badge-foreground-alt)'}}>7</span>
+  <span className="nm-badge" style={{'--nm-badge-bg':'var(--tag-badge-index-8-solid)','--nm-badge-border':'var(--tag-badge-foreground-alt)','--nm-badge-fg':'var(--tag-badge-foreground-alt)'}}>8</span>
+  <span className="nm-badge" style={{'--nm-badge-bg':'var(--tag-badge-index-9-solid)','--nm-badge-border':'var(--tag-badge-foreground-alt)','--nm-badge-fg':'var(--tag-badge-foreground-alt)'}}>9</span>
+  <span className="nm-badge" style={{'--nm-badge-bg':'var(--tag-badge-index-10-solid)','--nm-badge-border':'var(--tag-badge-foreground-alt)','--nm-badge-fg':'var(--tag-badge-foreground-alt)'}}>10</span>
 </div>
 
 ```html
 <span class="nm-badge" style="
-  --nm-badge-bg: var(--palette-index-3-50);
-  --nm-badge-border: var(--palette-index-3-75);
-  --nm-badge-fg: var(--palette-index-3-100);
+  --nm-badge-bg: var(--tag-badge-index-3-solid);
+  --nm-badge-border: var(--tag-badge-foreground-alt);
+  --nm-badge-fg: var(--tag-badge-foreground-alt);
 ">
   3
 </span>

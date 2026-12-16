@@ -1,0 +1,203 @@
+---
+title: Action card
+description: A card that the user chooses in a configuration wizard, to select an option or to go to the next step.
+---
+
+import { Ic } from '@/components/nm/icon';
+
+<p className="eyebrow">Components · Wrapper</p>
+
+<p className="lede">An <strong>action card</strong> is a card that the user <strong>chooses</strong>. It is used mostly in <strong>configuration wizards</strong>, and the whole card is the target. It has two behaviors: with a <strong>Radio</strong> it selects an option, with a <strong>Click2go</strong> it moves to the next step.</p>
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%'}}><div className="act-list"><div className="act is-selected"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Email</span><span className="act__desc">Receive the document by email</span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="act-0" defaultChecked tabIndex={-1} /></span></div><div className="act"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">SMS</span><span className="act__desc">Receive a code by text message</span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="act-1" tabIndex={-1} /></span></div><div className="act"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Paper</span><span className="act__desc">Receive the document by post</span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="act-2" tabIndex={-1} /></span></div><div style={{display:'flex',justifyContent:'flex-end',width:'100%',maxWidth:'528px'}}><span className="nm-button nm-button--primary nm-button--md">Continue</span></div></div></div></div>
+
+<section className="block" id="overview">
+
+## Overview
+
+### When to use
+
+- In a configuration wizard, when each option needs an icon, a title and a short description, and the whole card is the choice.
+- When a card leads to the next step of a flow.
+
+### When not to use
+
+- For a choice among a few short options in a form: use [Radio](/docs/v2/components/form/radio) or [Segmented](/docs/v2/components/actions/segmented).
+- For a card that shows an object with its own actions: use the [Card](/docs/v2/components/wrapper/card).
+
+</section>
+
+<section className="block" id="behaviors">
+
+## Behaviors
+
+The action card has two behaviors. The element on the right side of the card tells which one it is. Choose one for each set of cards: don't mix the two in the same set.
+
+### Radio
+
+The card is **selected**, one in a set, like a radio button. Clicking a card does not move on: the user chooses and then confirms with a **submit button** placed after the set.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%'}}><div className="act-list"><div className="act is-selected"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Email</span><span className="act__desc">Receive the document by email</span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="act-0" defaultChecked tabIndex={-1} /></span></div><div className="act"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">SMS</span><span className="act__desc">Receive a code by text message</span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="act-1" tabIndex={-1} /></span></div><div className="act"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Paper</span><span className="act__desc">Receive the document by post</span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="act-2" tabIndex={-1} /></span></div><div style={{display:'flex',justifyContent:'flex-end',width:'100%',maxWidth:'528px'}}><span className="nm-button nm-button--primary nm-button--md">Continue</span></div></div></div></div>
+
+The set works like a group of radio buttons: one card is selected at a time, and clicking another card moves the selection.
+
+### Click2go
+
+The card **moves to the next step with one click**. There is no submit button and no selected state: the card behaves much like a button, with the states **hover** and **active** (pressed). The arrow on the right tells the user that the card leads somewhere.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%'}}><div className="act-list"><div className="act"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Create a template</span><span className="act__desc">Start from a blank document</span></span></div><span className="act__action"><Ic n="arrow-right" s={24} /></span></div><div className="act is-hover"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Import a document</span><span className="act__desc">Start from a file you already have</span></span></div><span className="act__action"><Ic n="arrow-right" s={24} /></span></div><div className="act"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Use a model</span><span className="act__desc">Start from a ready-made model</span></span></div><span className="act__action"><Ic n="arrow-right" s={24} /></span></div></div></div></div>
+
+</section>
+
+<section className="block" id="anatomy">
+
+## Anatomy
+
+### Expanded
+
+The Expanded card is a row, `528px` wide in the examples. The corners use `--radius-xs` (`10px`), the padding is `16px` and the border is `1px`.
+
+- The **action details** slot is on the left: a `24px` icon, and `8px` after it the text. The **title** is `16px` SemiBold (`--theme-foreground`) and the **description** is `14px` Regular (`--theme-foreground-secondary`).
+- The **action element** is on the right, `24px` wide, `16px` from the text: a **Radio** or a **Click2go** arrow.
+- The action element can also be placed on the left of the details. This position is off by default.
+
+The Radio and the arrow have no states of their own: hover, selected and active belong to the **whole card**.
+
+### Open to more content
+
+The action details slot has a default anatomy (icon, title and description), but it is **open**: it can hold more content, such as a tag or a second line of text, when the choice needs it.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%'}}><div className="act-list"><div className="act"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Standard signature</span><span className="act__desc">Valid for most documents</span><span className="nm-tag nm-tag--primary" style={{marginTop:'4px',alignSelf:'flex-start'}}><span className="nm-tag__label">Recommended</span></span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="act-3" tabIndex={-1} /></span></div></div></div></div>
+
+### Compact
+
+The Compact card is built for a set of short choices. The `24px` icon is on **top** and the **title** (`16px` SemiBold) is **below** it, `8px` apart. It has **no description** and **no visible action element**. The padding is `16px`, the corners use `--radius-xs`, and the card is `88px` high. The width follows the text: `114px` in the examples.
+
+The Compact card works in **both** behaviors. The element is hidden, and the context tells the user what the card does:
+
+- as a **hidden radio**, when a submit button follows the set. The selected card shows the selected state;
+- as a **Click2go**, when there is no submit button: one click moves to the next step.
+
+The wording of the titles and the presence or absence of the submit button decide which one it is.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',flexDirection:'column',gap:'24px',alignItems:'center'}}>
+<div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Hidden radio, with a submit button</span><div className="crd-row"><div className="act act--compact is-selected"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Email</span></span></div></div><div className="act act--compact"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">SMS</span></span></div></div><div className="act act--compact"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Paper</span></span></div></div></div></div>
+<span className="nm-button nm-button--primary nm-button--md">Continue</span>
+<div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Click2go, without a submit button</span><div className="crd-row"><div className="act act--compact"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Sign</span></span></div></div><div className="act act--compact is-hover"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Approve</span></span></div></div><div className="act act--compact"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Review</span></span></div></div></div></div>
+</div></div>
+
+</section>
+
+<section className="block" id="states">
+
+## States
+
+Both sizes use the same tokens for the four states.
+
+| State | Fill | Border | Text |
+|---|---|---|---|
+| Default | `--theme-background` | `--theme-border` | `--theme-foreground`, description in `--theme-foreground-secondary` |
+| Hover | `--theme-background-highlight` | `--theme-border` | as Default |
+| Selected | `--theme-background` | `--nm-checkbox-checked-border` | as Default |
+| Active | `--theme-background-accent` | `--theme-foreground-highlight` | as Default |
+
+The states are used in a different way by each behavior:
+
+- **Radio**: Default, Hover and Selected as usual. **Active** is also used when a card that is **already selected** is under the pointer: for this reason it is called *Selected hover* in the Figma boards. The radio is empty when the card is not selected and filled when it is selected or active.
+- **Click2go**: Default, **Hover** and **Active** (while the card is pressed), as in any button. There is no Selected state.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%'}}><div className="act-list"><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Default</span><div className="act"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Action title</span><span className="act__desc">Action description</span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="act-4" tabIndex={-1} /></span></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Hover</span><div className="act is-hover"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Action title</span><span className="act__desc">Action description</span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="act-5" tabIndex={-1} /></span></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Selected</span><div className="act is-selected"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Action title</span><span className="act__desc">Action description</span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="act-6" defaultChecked tabIndex={-1} /></span></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Active</span><div className="act is-active"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Action title</span><span className="act__desc">Action description</span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="act-7" defaultChecked tabIndex={-1} /></span></div></div></div></div></div>
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%'}}><div className="crd-row"><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Default</span><div className="act act--compact"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Title</span></span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Hover</span><div className="act act--compact is-hover"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Title</span></span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Selected</span><div className="act act--compact is-selected"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Title</span></span></div></div></div><div className="crd-cell"><span className="eyebrow" style={{margin:0}}>Active</span><div className="act act--compact is-active"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Title</span></span></div></div></div></div></div></div>
+
+</section>
+
+<section className="block" id="dark">
+
+## Light & dark theme
+
+Light and dark use the same tokens and change only with the theme.
+
+<div className="theme-pair">
+<div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',flexDirection:'column',alignItems:'stretch',gap:'8px'}}><div className="act"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Action title</span><span className="act__desc">Action description</span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="act-13" tabIndex={-1} /></span></div><div className="act is-selected"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Action title</span><span className="act__desc">Action description</span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="act-14" defaultChecked tabIndex={-1} /></span></div><div className="act is-active"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Action title</span><span className="act__desc">Action description</span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="act-15" defaultChecked tabIndex={-1} /></span></div></div></div>
+<div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',flexDirection:'column',alignItems:'stretch',gap:'8px'}}><div className="act"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Action title</span><span className="act__desc">Action description</span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="act-16" tabIndex={-1} /></span></div><div className="act is-selected"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Action title</span><span className="act__desc">Action description</span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="act-17" defaultChecked tabIndex={-1} /></span></div><div className="act is-active"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Action title</span><span className="act__desc">Action description</span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="act-18" defaultChecked tabIndex={-1} /></span></div></div></div>
+</div>
+
+</section>
+
+<section className="block" id="dodont">
+
+## Do & don't
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{pointerEvents:'none'}}><div style={{display:'flex',flexDirection:'column',gap:'8px',alignItems:'stretch',width:'100%'}}><div className="act is-selected"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Email</span><span className="act__desc">Receive the document by email</span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="act-8" defaultChecked tabIndex={-1} /></span></div><div className="act"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">SMS</span><span className="act__desc">Receive a code by text message</span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="act-9" tabIndex={-1} /></span></div><span className="nm-button nm-button--primary nm-button--md">Continue</span></div></div><div className="desc">Put a submit button after a set of Radio cards: the user chooses, then confirms.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{pointerEvents:'none'}}><div style={{display:'flex',flexDirection:'column',gap:'8px',alignItems:'stretch',width:'100%'}}><div className="act is-selected"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Email</span><span className="act__desc">Receive the document by email</span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="act-10" defaultChecked tabIndex={-1} /></span></div><div className="act"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">SMS</span><span className="act__desc">Receive a code by text message</span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="act-11" tabIndex={-1} /></span></div></div></div><div className="desc">Don't leave a set of Radio cards without a submit button: the user selects and nothing happens.</div></div>
+</div>
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{pointerEvents:'none'}}><div style={{display:'flex',flexDirection:'column',gap:'8px',alignItems:'stretch',width:'100%'}}><div className="act"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Import a document</span><span className="act__desc">Start from a file</span></span></div><span className="act__action"><Ic n="arrow-right" s={24} /></span></div><div className="act"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Use a model</span><span className="act__desc">Start from a model</span></span></div><span className="act__action"><Ic n="arrow-right" s={24} /></span></div></div></div><div className="desc">Use Click2go when one click moves to the next step.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{pointerEvents:'none'}}><div style={{display:'flex',flexDirection:'column',gap:'8px',alignItems:'stretch',width:'100%'}}><div className="act is-selected"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Email</span><span className="act__desc">Receive the document by email</span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="act-12" defaultChecked tabIndex={-1} /></span></div><div className="act"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Settings</span><span className="act__desc">Change how you are notified</span></span></div><span className="act__action"><Ic n="arrow-right" s={24} /></span></div></div></div><div className="desc">Don't mix a Radio and a Click2go in the same set: the user cannot tell if a card selects or moves on.</div></div>
+</div>
+
+</section>
+
+<section className="block" id="accessibility">
+
+## Accessibility
+
+These roles come from standard patterns. They are not drawn in Figma.
+
+- **Radio**: a set of action cards is a group of radio buttons. Wrap it in a `<fieldset>` with a `<legend>`, and make each card a `<label>` around a real `<input type="radio">` with the same `name`. The whole card is the click target. Arrow keys move the selection and Tab lands once on the group. In the Compact card the input is visually hidden, but it is still a real radio.
+- **Click2go**: the whole card is a link (`<a>`) when it opens another page, or a `<button>` when the wizard moves on in the same page. The arrow is decorative: `aria-hidden="true"`. The accessible name is the title, and the description can be linked with `aria-describedby`.
+- The selected state is never only a color: in the Expanded card the radio is **filled**, and the input exposes `checked` to assistive technology. In the Compact card the hidden radio exposes it.
+- Focus: show the standard [focus ring](/docs/v2/accessibility#focus-ring) around the **whole card** when its input, link or button has focus (use `:focus-within`).
+
+</section>
+
+<section className="block" id="tokens">
+
+## Token reference
+
+<table className="tokens-table">
+<thead><tr><th>Token</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td className="tok">--theme-background</td><td>Fill in Default and Selected</td></tr>
+<tr><td className="tok">--theme-background-highlight</td><td>Fill in Hover (Figma: theme/background-emphasis)</td></tr>
+<tr><td className="tok">--theme-background-accent</td><td>Fill in Active</td></tr>
+<tr><td className="tok">--theme-border</td><td>Border in Default and Hover</td></tr>
+<tr><td className="tok">--nm-checkbox-checked-border</td><td>Border in Selected (Figma: checkbox/yes/border)</td></tr>
+<tr><td className="tok">--theme-foreground-highlight</td><td>Border in Active (the radio bullet is green too, from the Radio tokens)</td></tr>
+<tr><td className="tok">--theme-foreground</td><td>Title and icon</td></tr>
+<tr><td className="tok">--theme-foreground-secondary</td><td>Description</td></tr>
+</tbody>
+</table>
+
+</section>
+
+<section className="block" id="code-usage">
+
+## Implementation
+
+The action card is not available as ready-made classes in `namirial-theme.css` yet: compose it from the tokens above.
+
+```html
+<link rel="stylesheet" href="namirial-theme.css">
+
+<!-- Radio: choose, then confirm with a submit button -->
+<fieldset>
+  <legend>Delivery</legend>
+  <label class="action-card">
+    <span>Email</span>
+    <input type="radio" name="delivery" class="nm-radio" checked>
+  </label>
+</fieldset>
+<button type="submit" class="nm-button nm-button--primary nm-button--md">Continue</button>
+
+<!-- Click2go: one click moves to the next step -->
+<a class="action-card" href="/next-step">
+  <span>Import a document</span>
+  <svg aria-hidden="true">…</svg>
+</a>
+```
+
+</section>

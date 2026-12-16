@@ -1,13 +1,13 @@
 {
   "title": "Data display & Filters",
   "pages": [
-    "list",
-    "table",
-    "filters",
-    "collapse",
-    "tree-view",
-    "tag",
+    "avatar",
     "badge",
-    "avatar"
+    "tag",
+    "list",
+    "filters",
+    "table",
+    "tree-view",
+    "collapse"
   ]
 }

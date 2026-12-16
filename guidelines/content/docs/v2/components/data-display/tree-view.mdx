@@ -1,16 +1,169 @@
 ---
 title: Tree View
-description: Under development
+description: Show nested items that the user can open and close, with a count on each row.
 ---
 
-<Callout type="info">
-  Documentation for this component is currently under development. Please refer to Figma for the time being.
-</Callout>
+import { Ic } from '@/components/nm/icon';
 
-<iframe
-  style={{ border: "1px solid rgba(0, 0, 0, 0.1)" }}
-  width="100%"
-  height="500"
-  src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2F6TgR5olezPffDl3hSnApRR%2FNamirial-Design-Guidelines%3Fnode-id%3D18569-10991%26t%3DA4iJ2DseFw8ujuVP-1"
-  allowFullScreen
-/>
+<p className="eyebrow">Components · Data display</p>
+
+<p className="lede">A tree view is a list of <strong>nested items</strong>. Each item that has children has an arrow that opens or closes them. It lets the user browse a hierarchy and pick one item in it.</p>
+
+<div className="hero-stage">
+<div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center'}}><ul className="tree" role="tree" aria-label="Documents"><li role="treeitem" aria-expanded="true"><div className="tree__row" style={{"--lvl":0}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs tree__toggle" tabIndex={-1} aria-label="Collapse Documents"><Ic n="chevron-down" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs tree__label" tabIndex={-1}>Documents</button><span className="tree__badge"><span className="nm-badge nm-badge--secondary">99+</span></span></div><ul role="group"><li role="treeitem" aria-expanded="false"><div className="tree__row" style={{"--lvl":1}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs tree__toggle" tabIndex={-1} aria-label="Expand Contracts"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs tree__label" tabIndex={-1}>Contracts</button><span className="tree__badge"><span className="nm-badge nm-badge--secondary">12</span></span></div></li><li role="treeitem" aria-expanded="true"><div className="tree__row" style={{"--lvl":1}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs tree__toggle" tabIndex={-1} aria-label="Collapse Invoices"><Ic n="chevron-down" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs tree__label" tabIndex={-1}>Invoices</button><span className="tree__badge"><span className="nm-badge nm-badge--secondary">8</span></span></div><ul role="group"><li role="treeitem" aria-selected="true"><div className="tree__row" style={{"--lvl":2}}><span className="tree__spacer" /><button type="button" className="nm-button nm-button--primary nm-button--xs tree__label" tabIndex={-1}>2026</button></div></li><li role="treeitem"><div className="tree__row" style={{"--lvl":2}}><span className="tree__spacer" /><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs tree__label" tabIndex={-1}>2025</button></div></li></ul></li></ul></li></ul></div>
+</div>
+
+<section className="block" id="overview">
+
+## Overview
+
+### When to use
+
+- To browse a hierarchy of folders, categories or sections, where the user opens only the branches they need.
+- When each item can show a count, such as the number of documents inside.
+
+### When not to use
+
+- For a flat list of items: use the [List](/docs/v2/components/data-display/list).
+- To show or hide a single block of content: use the [Collapse](/docs/v2/components/data-display/collapse), which is a different component.
+- For the main navigation of the product: use the [Sidenav](/docs/v2/components/navigation/sidenav).
+
+</section>
+
+<section className="block" id="anatomy">
+
+## Anatomy
+
+An item is a row `24px` high with three parts, from left to right:
+
+1. the **arrow**, in a `24×24` box. It is a ghost [Button](/docs/v2/components/actions/button) with a `16px` icon. It points **right** when the item is closed and **down** when it is open;
+2. the **label**, also a Button, `12px` SemiBold;
+3. an optional [Badge](/docs/v2/components/data-display/badge) on the right, shaped as a pill (`--radius-full`), for example "99+".
+
+</section>
+
+<section className="block" id="states">
+
+## Item states
+
+The item has two properties, **Active** and **Open**, so there are four combinations.
+
+<div className="hero-stage">
+<div style={{pointerEvents:'none',width:'100%',display:'flex',flexDirection:'column',gap:'12px'}}>
+<div style={{display:'flex',alignItems:'center',gap:'24px',width:'100%'}}><div style={{width:'110px',fontSize:'13px'}}>Closed</div><ul className="tree" role="tree" aria-label="Example"><li role="treeitem" aria-expanded="false"><div className="tree__row" style={{"--lvl":0}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs tree__toggle" tabIndex={-1} aria-label="Expand Folder"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs tree__label" tabIndex={-1}>Folder</button><span className="tree__badge"><span className="nm-badge nm-badge--secondary">3</span></span></div></li></ul></div><div style={{display:'flex',alignItems:'center',gap:'24px',width:'100%'}}><div style={{width:'110px',fontSize:'13px'}}>Open</div><ul className="tree" role="tree" aria-label="Example"><li role="treeitem" aria-expanded="true"><div className="tree__row" style={{"--lvl":0}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs tree__toggle" tabIndex={-1} aria-label="Collapse Folder"><Ic n="chevron-down" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs tree__label" tabIndex={-1}>Folder</button><span className="tree__badge"><span className="nm-badge nm-badge--secondary">3</span></span></div></li></ul></div><div style={{display:'flex',alignItems:'center',gap:'24px',width:'100%'}}><div style={{width:'110px',fontSize:'13px'}}>Closed, active</div><ul className="tree" role="tree" aria-label="Example"><li role="treeitem" aria-expanded="false" aria-selected="true"><div className="tree__row" style={{"--lvl":0}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs tree__toggle" tabIndex={-1} aria-label="Expand Folder"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--primary nm-button--xs tree__label" tabIndex={-1}>Folder</button><span className="tree__badge"><span className="nm-badge nm-badge--secondary">3</span></span></div></li></ul></div><div style={{display:'flex',alignItems:'center',gap:'24px',width:'100%'}}><div style={{width:'110px',fontSize:'13px'}}>Open, active</div><ul className="tree" role="tree" aria-label="Example"><li role="treeitem" aria-expanded="true" aria-selected="true"><div className="tree__row" style={{"--lvl":0}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs tree__toggle" tabIndex={-1} aria-label="Collapse Folder"><Ic n="chevron-down" /></button><button type="button" className="nm-button nm-button--primary nm-button--xs tree__label" tabIndex={-1}>Folder</button><span className="tree__badge"><span className="nm-badge nm-badge--secondary">3</span></span></div></li></ul></div>
+</div>
+</div>
+
+- **Active**: only the **label** is filled, with a dark pill (`--nm-button-primary-active-bg`) and white text (`--nm-button-primary-fg`). The rest of the row and the arrow do not change.
+- **Not active**: the label has no fill and uses the ghost foreground (`--nm-button-ghost-primary-fg`).
+
+Only one item is active at a time. The hover state and the animation when opening and closing are not defined yet.
+
+</section>
+
+<section className="block" id="nesting">
+
+## Nesting
+
+The tree can have as many levels as the content needs. Each level is indented by `16px` (`--spacing-md`).
+
+<div className="hero-stage">
+<div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center'}}><ul className="tree" role="tree" aria-label="Documents"><li role="treeitem" aria-expanded="true"><div className="tree__row" style={{"--lvl":0}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs tree__toggle" tabIndex={-1} aria-label="Collapse Documents"><Ic n="chevron-down" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs tree__label" tabIndex={-1}>Documents</button><span className="tree__badge"><span className="nm-badge nm-badge--secondary">99+</span></span></div><ul role="group"><li role="treeitem" aria-expanded="false"><div className="tree__row" style={{"--lvl":1}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs tree__toggle" tabIndex={-1} aria-label="Expand Contracts"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs tree__label" tabIndex={-1}>Contracts</button><span className="tree__badge"><span className="nm-badge nm-badge--secondary">12</span></span></div></li><li role="treeitem" aria-expanded="true"><div className="tree__row" style={{"--lvl":1}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs tree__toggle" tabIndex={-1} aria-label="Collapse Invoices"><Ic n="chevron-down" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs tree__label" tabIndex={-1}>Invoices</button><span className="tree__badge"><span className="nm-badge nm-badge--secondary">8</span></span></div><ul role="group"><li role="treeitem" aria-selected="true"><div className="tree__row" style={{"--lvl":2}}><span className="tree__spacer" /><button type="button" className="nm-button nm-button--primary nm-button--xs tree__label" tabIndex={-1}>2026</button></div></li><li role="treeitem"><div className="tree__row" style={{"--lvl":2}}><span className="tree__spacer" /><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs tree__label" tabIndex={-1}>2025</button></div></li></ul></li></ul></li></ul></div>
+</div>
+
+The example has four cases: level 0 open, level 1 closed, level 1 open and level 2 with no children.
+
+- An item **without children** is a leaf and has **no arrow**, but its label stays aligned as if the arrow space were there.
+- The Badge is always aligned to the **right** of the row, at every level.
+
+</section>
+
+<section className="block" id="addons">
+
+## Add-ons
+
+The only add-on is the **Badge** on the right, for example a count such as "99+".
+
+- It can count the children of the item, or the children that match a search.
+- It is a separate element from the arrow and the label, aligned to the right edge of the row.
+- There is no other add-on, and no slot for more. If the product needs another element on the row, ask the design team.
+
+</section>
+
+<section className="block" id="dark">
+
+## Light & dark theme
+
+All the colors come from theme tokens, so the tree switches with the theme.
+
+<div className="theme-pair">
+<div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',flexDirection:'column',alignItems:'flex-start'}}><ul className="tree" role="tree" aria-label="Documents"><li role="treeitem" aria-expanded="true"><div className="tree__row" style={{"--lvl":0}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs tree__toggle" tabIndex={-1} aria-label="Collapse Documents"><Ic n="chevron-down" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs tree__label" tabIndex={-1}>Documents</button><span className="tree__badge"><span className="nm-badge nm-badge--secondary">99+</span></span></div><ul role="group"><li role="treeitem" aria-expanded="false"><div className="tree__row" style={{"--lvl":1}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs tree__toggle" tabIndex={-1} aria-label="Expand Contracts"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs tree__label" tabIndex={-1}>Contracts</button><span className="tree__badge"><span className="nm-badge nm-badge--secondary">12</span></span></div></li><li role="treeitem" aria-expanded="true"><div className="tree__row" style={{"--lvl":1}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs tree__toggle" tabIndex={-1} aria-label="Collapse Invoices"><Ic n="chevron-down" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs tree__label" tabIndex={-1}>Invoices</button><span className="tree__badge"><span className="nm-badge nm-badge--secondary">8</span></span></div><ul role="group"><li role="treeitem" aria-selected="true"><div className="tree__row" style={{"--lvl":2}}><span className="tree__spacer" /><button type="button" className="nm-button nm-button--primary nm-button--xs tree__label" tabIndex={-1}>2026</button></div></li><li role="treeitem"><div className="tree__row" style={{"--lvl":2}}><span className="tree__spacer" /><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs tree__label" tabIndex={-1}>2025</button></div></li></ul></li></ul></li></ul></div></div>
+<div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',flexDirection:'column',alignItems:'flex-start'}}><ul className="tree" role="tree" aria-label="Documents"><li role="treeitem" aria-expanded="true"><div className="tree__row" style={{"--lvl":0}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs tree__toggle" tabIndex={-1} aria-label="Collapse Documents"><Ic n="chevron-down" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs tree__label" tabIndex={-1}>Documents</button><span className="tree__badge"><span className="nm-badge nm-badge--secondary">99+</span></span></div><ul role="group"><li role="treeitem" aria-expanded="false"><div className="tree__row" style={{"--lvl":1}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs tree__toggle" tabIndex={-1} aria-label="Expand Contracts"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs tree__label" tabIndex={-1}>Contracts</button><span className="tree__badge"><span className="nm-badge nm-badge--secondary">12</span></span></div></li><li role="treeitem" aria-expanded="true"><div className="tree__row" style={{"--lvl":1}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs tree__toggle" tabIndex={-1} aria-label="Collapse Invoices"><Ic n="chevron-down" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs tree__label" tabIndex={-1}>Invoices</button><span className="tree__badge"><span className="nm-badge nm-badge--secondary">8</span></span></div><ul role="group"><li role="treeitem" aria-selected="true"><div className="tree__row" style={{"--lvl":2}}><span className="tree__spacer" /><button type="button" className="nm-button nm-button--primary nm-button--xs tree__label" tabIndex={-1}>2026</button></div></li><li role="treeitem"><div className="tree__row" style={{"--lvl":2}}><span className="tree__spacer" /><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs tree__label" tabIndex={-1}>2025</button></div></li></ul></li></ul></li></ul></div></div>
+</div>
+
+</section>
+
+<section className="block" id="dodont">
+
+## Do & don't
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{pointerEvents:'none'}}><ul className="tree" role="tree" aria-label="Documents"><li role="treeitem" aria-expanded="false" aria-selected="true"><div className="tree__row" style={{"--lvl":0}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs tree__toggle" tabIndex={-1} aria-label="Expand Contracts"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--primary nm-button--xs tree__label" tabIndex={-1}>Contracts</button><span className="tree__badge"><span className="nm-badge nm-badge--secondary">12</span></span></div></li><li role="treeitem" aria-expanded="false"><div className="tree__row" style={{"--lvl":0}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs tree__toggle" tabIndex={-1} aria-label="Expand Invoices"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs tree__label" tabIndex={-1}>Invoices</button><span className="tree__badge"><span className="nm-badge nm-badge--secondary">8</span></span></div></li></ul></div><div className="desc">Mark one item as active.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{pointerEvents:'none'}}><ul className="tree" role="tree" aria-label="Documents"><li role="treeitem" aria-expanded="false" aria-selected="true"><div className="tree__row" style={{"--lvl":0}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs tree__toggle" tabIndex={-1} aria-label="Expand Contracts"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--primary nm-button--xs tree__label" tabIndex={-1}>Contracts</button><span className="tree__badge"><span className="nm-badge nm-badge--secondary">12</span></span></div></li><li role="treeitem" aria-expanded="false" aria-selected="true"><div className="tree__row" style={{"--lvl":0}}><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--xs tree__toggle" tabIndex={-1} aria-label="Expand Invoices"><Ic n="chevron-right" /></button><button type="button" className="nm-button nm-button--primary nm-button--xs tree__label" tabIndex={-1}>Invoices</button><span className="tree__badge"><span className="nm-badge nm-badge--secondary">8</span></span></div></li></ul></div><div className="desc">Don't mark more than one item as active.</div></div>
+</div>
+
+</section>
+
+<section className="block" id="accessibility">
+
+## Accessibility
+
+These roles come from the standard tree view pattern.
+
+- **Container**: `role="tree"` with an `aria-label` that says what it contains. Each item is `role="treeitem"`, and the children are in a `role="group"` inside the parent item.
+- **Items with children**: `aria-expanded="true"` when open and `"false"` when closed. Leaves have no `aria-expanded`.
+- **Active item**: `aria-selected="true"` on the selected item, the one with the dark pill. If the tree is used as navigation, use `aria-current="page"` instead of `aria-selected`.
+- **Levels**: `aria-level`, `aria-setsize` and `aria-posinset` are only needed when the children are not in the DOM, for example when they are loaded on opening.
+- **Arrow**: it is not a separate control to reach with Tab. It opens and closes the item, and its icon is `aria-hidden="true"`.
+- **Badge**: it is read together with the label, for example with `aria-describedby`, with a text that says what is counted. "99+" alone does not say it, so use a text such as "more than 99 documents".
+- **Keyboard**: only one element of the tree has `tabindex="0"` (roving focus) and the others have `-1`. Arrow Up and Arrow Down move between the visible items. Arrow Right opens a closed item, or moves to its first child. Arrow Left closes an open item, or moves to the parent. Home and End go to the first and last item. Enter or Space activate the item.
+- **Focus**: the standard [focus ring](/docs/v2/accessibility#focus-ring) of the design system. It is not drawn in Figma for this component.
+
+</section>
+
+<section className="block" id="tokens">
+
+## Token reference
+
+<table className="tokens-table">
+<thead><tr><th>Token</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td className="tok">--nm-button-ghost-primary-fg</td><td>Arrow and label, not active</td></tr>
+<tr><td className="tok">--nm-button-primary-active-bg</td><td>Label fill, active</td></tr>
+<tr><td className="tok">--nm-button-primary-fg</td><td>Label text, active</td></tr>
+<tr><td className="tok">--nm-badge-bg, --nm-badge-fg</td><td>Badge</td></tr>
+</tbody>
+</table>
+
+</section>
+
+<section className="block" id="code-usage">
+
+## Implementation
+
+The tree view is not available as ready-made classes in `namirial-theme.css` yet: compose it from ghost [Buttons](/docs/v2/components/actions/button), a [Badge](/docs/v2/components/data-display/badge) and the indentation described above.
+
+```html
+<link rel="stylesheet" href="namirial-theme.css">
+
+<ul role="tree" aria-label="Documents">
+  <li role="treeitem" aria-expanded="true">
+    <div class="row"><!-- arrow, label, badge --></div>
+    <ul role="group">
+      <li role="treeitem" aria-selected="true">…</li>
+    </ul>
+  </li>
+</ul>
+```
+
+</section>

@@ -8,10 +8,10 @@ import { Anatomy } from '@/components/nm/anatomy';
 
 <p className="eyebrow">Components · Messaging</p>
 
-<p className="lede">An alert is a bordered, page-level banner that surfaces information the user should notice but isn't required to act on immediately. Namirial alerts are built from <code>--nm-alert-*</code> tokens defined in <code>namirial-theme.css</code>, ship at a single fixed size, and default to the <code>info</code> intent when no modifier is applied.</p>
+<p className="lede">An alert is a bordered, page-level banner that surfaces information the user should notice but isn't required to act on immediately. Namirial alerts are built from <code>--nm-alert-*</code> tokens defined in <code>namirial-theme.css</code>, ship at a single fixed size, and always carry one of the intents: there is no alert without an intent.</p>
 
 <div className="hero-stage">
-  <div className="nm-alert" style={{width:'340px'}}>
+  <div className="nm-alert nm-alert--info" style={{width:'340px'}}>
     <span className="nm-alert__icon"><Ic n="info" s={24} /></span>
     <span className="nm-alert__body">Your session will expire in 5 minutes.</span>
   </div>
@@ -33,6 +33,7 @@ Use an alert when:
 
 - The information applies to the whole page or section, not a single field (system status, an expired session, a pending review).
 - The message should persist until the user deals with it or navigates away — not vanish after a few seconds.
+- The action needs prominent feedback because nothing else on the page shows the result (for example, saving changes without navigating away).
 
 Consider another component when:
 
@@ -56,7 +57,7 @@ An alert is a single-row container with a leading icon, a text body, and an opti
     { label: 'Close', side: 'top', target: '.nm-alert__close', at: 'top' },
   ]}
 >
-  <div className="nm-alert" style={{width:'360px'}}>
+  <div className="nm-alert nm-alert--info" style={{width:'360px'}}>
     <span className="nm-alert__icon"><Ic n="info" s={24} /></span>
     <span className="nm-alert__body">Your plan renews on <span className="nm-alert__link">March 12</span>.</span>
     <button type="button" className="nm-alert__close" aria-label="Dismiss" tabIndex={-1}><Ic n="x" s={16} /></button>
@@ -81,17 +82,32 @@ An alert is a single-row container with a leading icon, a text body, and an opti
 
 ## Intent variants
 
-An alert ships seven intents. With no modifier class, `.nm-alert` renders as `info` — the same as adding `nm-alert--info` explicitly.
+An alert has four intents: `info`, `positive`, `warning` and `negative`. The intent class is required: there is no alert without an intent.
 
 <div className="example stacked">
-  <div className="nm-alert nm-alert--primary" style={{width:'320px'}}><span className="nm-alert__icon"><Ic n="megaphone" s={24} /></span><span className="nm-alert__body">Primary — general product messaging.</span></div>
-  <div className="nm-alert nm-alert--secondary" style={{width:'320px'}}><span className="nm-alert__icon"><Ic n="info" s={24} /></span><span className="nm-alert__body">Secondary — lower-emphasis note.</span></div>
-  <div className="nm-alert nm-alert--accent" style={{width:'320px'}}><span className="nm-alert__icon"><Ic n="sparkles" s={24} /></span><span className="nm-alert__body">Accent — highlight a new feature.</span></div>
-  <div className="nm-alert nm-alert--info" style={{width:'320px'}}><span className="nm-alert__icon"><Ic n="info" s={24} /></span><span className="nm-alert__body">Info — neutral, default intent.</span></div>
+  <div className="nm-alert nm-alert--info" style={{width:'320px'}}><span className="nm-alert__icon"><Ic n="info" s={24} /></span><span className="nm-alert__body">Info — neutral.</span></div>
   <div className="nm-alert nm-alert--positive" style={{width:'320px'}}><span className="nm-alert__icon"><Ic n="circle-check" s={24} /></span><span className="nm-alert__body">Positive — confirms a successful state.</span></div>
   <div className="nm-alert nm-alert--warning" style={{width:'320px'}}><span className="nm-alert__icon"><Ic n="alert-triangle" s={24} /></span><span className="nm-alert__body">Warning — needs attention soon.</span></div>
   <div className="nm-alert nm-alert--negative" style={{width:'320px'}}><span className="nm-alert__icon"><Ic n="alert-circle" s={24} /></span><span className="nm-alert__body">Negative — something failed or is blocked.</span></div>
 </div>
+
+</section>
+
+<section className="block" id="position">
+
+## Position & full width
+
+An alert has no width, position or placement logic of its own: it is a flex row with intrinsic sizing, and the markup around it decides where it sits.
+
+#### Positions
+
+- **Page banner:** above the main content.
+- **Section or inline banner:** scoped to a section, a card or a form.
+- **Inside a dialog:** in `.nm-dialog__body`, inheriting the dialog's width.
+
+#### Full width
+
+`.nm-alert` sets no `width`, so it fills 100% of its parent. Don't give it a fixed width: let it follow its container at every breakpoint. On very large screens, cap it with a max-width and center it, because a full-bleed alert gets a line length that is hard to read.
 
 </section>
 
@@ -220,7 +236,7 @@ No JavaScript is required for a static alert — it's a styled `<div>` with a te
 
 | Class | Values | Default |
 |-------|--------|---------|
-| `nm-alert--{intent}` | primary · secondary · accent · info · positive · negative · warning — omit for `info` | — (`info`) |
+| `nm-alert--{intent}` | info · positive · warning · negative — required, an alert always has an intent | — |
 | `nm-alert__icon` | Leading icon slot, 24×24px | — |
 | `nm-alert__link` | Inline emphasized link inside the body | — |
 | `nm-alert__close` | Dismiss button, 24×24px, must be a `<button>` | — |

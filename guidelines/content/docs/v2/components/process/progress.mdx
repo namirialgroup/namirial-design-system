@@ -1,8 +1,132 @@
 ---
 title: Progress
-description: Coming soon.
+description: Show how far an operation has gone, as a percentage.
 ---
 
-<Callout type="info">
-  Documentation for this component is currently under development.  Check back soon.
-</Callout>
+<p className="eyebrow">Components · Process</p>
+
+<p className="lede">The <strong>Progress</strong> is a horizontal bar that shows how much of an operation is done, together with the value in percent.</p>
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center',gap:'48px',flexWrap:'wrap',alignItems:'center'}}><div className="prg-col"><div className="prg" style={{width:'288px'}} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={0} aria-label="Upload progress"><span className="prg__track"><span className="prg__fill" style={{width:'0%'}} /></span><span className="prg__label">0%</span></div><div className="prg" style={{width:'288px'}} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={20} aria-label="Upload progress"><span className="prg__track"><span className="prg__fill" style={{width:'20%'}} /></span><span className="prg__label">20%</span></div><div className="prg" style={{width:'288px'}} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={60} aria-label="Upload progress"><span className="prg__track"><span className="prg__fill" style={{width:'60%'}} /></span><span className="prg__label">60%</span></div><div className="prg" style={{width:'288px'}} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={100} aria-label="Upload progress"><span className="prg__track"><span className="prg__fill" style={{width:'100%'}} /></span><span className="prg__label">100%</span></div></div></div></div>
+
+<section className="block" id="overview">
+
+## Overview
+
+### When to use
+
+- For an operation with a measurable progress, such as the upload of a file or an import.
+- When the user needs to know how much is done and how much is left.
+
+### When not to use
+
+- For the stages of a process with names, such as a wizard: use the [Steps](/docs/v2/components/process/steps).
+- For a sequence of events in time: use the [Timeline](/docs/v2/components/process/timeline).
+
+</section>
+
+<section className="block" id="anatomy">
+
+## Anatomy
+
+The Progress has two parts, `8px` apart (`--spacing-xs`):
+
+1. the **bar**, `12px` high, with fully rounded ends (`--radius-full`) and a `1px` border. It has a **track** and a **fill** inside;
+2. the **label** with the value, such as `20%`, in `14px` Regular.
+
+The fill grows from the left and is cut by the rounded shape of the bar, so its right end is straight. At `0%` the fill is hidden and only the empty track is visible.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center',gap:'48px',flexWrap:'wrap',alignItems:'center'}}><div className="prg-col"><div className="prg" style={{width:'288px'}} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={40} aria-label="Upload progress"><span className="prg__track"><span className="prg__fill" style={{width:'40%'}} /></span><span className="prg__label">40%</span></div></div></div></div>
+
+The bar takes all the width left by the label, so the Progress adapts to the container. Give the container the width you need.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center',gap:'48px',flexWrap:'wrap',alignItems:'center'}}><div className="prg-col"><div className="prg" style={{width:'160px'}} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={40} aria-label="Upload progress"><span className="prg__track"><span className="prg__fill" style={{width:'40%'}} /></span><span className="prg__label">40%</span></div><div className="prg" style={{width:'288px'}} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={40} aria-label="Upload progress"><span className="prg__track"><span className="prg__fill" style={{width:'40%'}} /></span><span className="prg__label">40%</span></div><div className="prg" style={{width:'480px'}} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={40} aria-label="Upload progress"><span className="prg__track"><span className="prg__fill" style={{width:'40%'}} /></span><span className="prg__label">40%</span></div></div></div></div>
+
+</section>
+
+<section className="block" id="values">
+
+## Values
+
+The fill width is the value of the progress: `0%` is an empty track, `100%` is a full one. The label always shows the same value.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center',gap:'48px',flexWrap:'wrap',alignItems:'center'}}><div className="prg-col"><div className="prg" style={{width:'288px'}} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={0} aria-label="Upload progress"><span className="prg__track"><span className="prg__fill" style={{width:'0%'}} /></span><span className="prg__label">0%</span></div><div className="prg" style={{width:'288px'}} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={20} aria-label="Upload progress"><span className="prg__track"><span className="prg__fill" style={{width:'20%'}} /></span><span className="prg__label">20%</span></div><div className="prg" style={{width:'288px'}} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={60} aria-label="Upload progress"><span className="prg__track"><span className="prg__fill" style={{width:'60%'}} /></span><span className="prg__label">60%</span></div><div className="prg" style={{width:'288px'}} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={100} aria-label="Upload progress"><span className="prg__track"><span className="prg__fill" style={{width:'100%'}} /></span><span className="prg__label">100%</span></div></div></div></div>
+
+</section>
+
+<section className="block" id="dark">
+
+## Light & dark theme
+
+In Figma the Progress uses the same colors for the track, the border and the fill in light and in dark theme. Only the label follows the theme.
+
+<div className="theme-pair">
+<div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',alignItems:'stretch'}}><div className="prg-col"><div className="prg" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={0} aria-label="Upload progress"><span className="prg__track"><span className="prg__fill" style={{width:'0%'}} /></span><span className="prg__label">0%</span></div><div className="prg" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={20} aria-label="Upload progress"><span className="prg__track"><span className="prg__fill" style={{width:'20%'}} /></span><span className="prg__label">20%</span></div><div className="prg" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={60} aria-label="Upload progress"><span className="prg__track"><span className="prg__fill" style={{width:'60%'}} /></span><span className="prg__label">60%</span></div><div className="prg" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={100} aria-label="Upload progress"><span className="prg__track"><span className="prg__fill" style={{width:'100%'}} /></span><span className="prg__label">100%</span></div></div></div></div>
+<div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',alignItems:'stretch'}}><div className="prg-col"><div className="prg" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={0} aria-label="Upload progress"><span className="prg__track"><span className="prg__fill" style={{width:'0%'}} /></span><span className="prg__label">0%</span></div><div className="prg" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={20} aria-label="Upload progress"><span className="prg__track"><span className="prg__fill" style={{width:'20%'}} /></span><span className="prg__label">20%</span></div><div className="prg" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={60} aria-label="Upload progress"><span className="prg__track"><span className="prg__fill" style={{width:'60%'}} /></span><span className="prg__label">60%</span></div><div className="prg" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={100} aria-label="Upload progress"><span className="prg__track"><span className="prg__fill" style={{width:'100%'}} /></span><span className="prg__label">100%</span></div></div></div></div>
+</div>
+
+</section>
+
+<section className="block" id="dodont">
+
+## Do & don't
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{pointerEvents:'none'}}><div className="prg-col"><div className="prg" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={60} aria-label="Upload progress"><span className="prg__track"><span className="prg__fill" style={{width:'60%'}} /></span><span className="prg__label">60%</span></div></div></div><div className="desc">Show the value next to the bar.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{pointerEvents:'none'}}><div className="prg" style={{width:'288px'}}><span className="prg__track"><span className="prg__fill" style={{width:'60%'}} /></span></div></div><div className="desc">Don't leave the bar without a value: the user cannot tell exactly how much is done.</div></div>
+</div>
+
+</section>
+
+<section className="block" id="accessibility">
+
+## Accessibility
+
+These roles come from standard patterns. They are not drawn in Figma.
+
+- The bar has `role="progressbar"` with `aria-valuemin="0"`, `aria-valuemax="100"` and `aria-valuenow` set to the current value.
+- Give it an accessible name that says what is progressing, with `aria-label` or `aria-labelledby`, for example "Upload progress".
+- The visible label repeats the value, so it can be hidden from assistive technology or left as it is. Do not rely on the fill color alone: the percentage is always written.
+- Do not update `aria-valuenow` on every tick: a screen reader that announces each change is a distraction. When the operation ends, tell it in a polite live region (`aria-live="polite"`), for example "Upload complete".
+
+</section>
+
+<section className="block" id="tokens">
+
+## Token reference
+
+In Figma the Progress is bound **directly to primitives**, with no semantic variable, and it has no dark values. The table gives the variable of each part. None of them is in `namirial-theme.css` as a Progress token.
+
+<table className="tokens-table">
+<thead><tr><th>Figma variable</th><th>Role</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td className="tok">palette/neutral/neutral-50</td><td>Track fill</td><td>neutral-50</td></tr>
+<tr><td className="tok">color/basic/basic-900-50</td><td>Track border</td><td>basic-900 with transparency</td></tr>
+<tr><td className="tok">palette/accent/accent-600</td><td>Fill</td><td>accent-600</td></tr>
+<tr><td className="tok">--theme-foreground</td><td>Label</td><td>theme token</td></tr>
+<tr><td className="tok">--spacing-xs</td><td>Gap between the bar and the label</td><td>8px</td></tr>
+<tr><td className="tok">--radius-full</td><td>Bar corners</td><td>fully rounded</td></tr>
+</tbody>
+</table>
+
+</section>
+
+<section className="block" id="code-usage">
+
+## Implementation
+
+The Progress is not available as ready-made classes in `namirial-theme.css` yet: compose it from the tokens above.
+
+```html
+<link rel="stylesheet" href="namirial-theme.css">
+
+<div class="progress">
+  <div class="progress__bar" role="progressbar" aria-label="Upload progress"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="20">
+    <div class="progress__fill" style="width: 20%"></div>
+  </div>
+  <span class="progress__label">20%</span>
+</div>
+```
+
+</section>

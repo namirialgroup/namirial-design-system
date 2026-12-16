@@ -1,8 +1,406 @@
 ---
 title: Upload
-description: Coming soon.
+description: Let users add files with a drag-and-drop area and manage them in a file list.
 ---
 
-<Callout type="info">
-  This page hasn't been ported from the Docusaurus site yet. Check back soon.
-</Callout>
+import { Ic } from '@/components/nm/icon';
+
+<p className="eyebrow">Components · Form</p>
+
+<p className="lede">Upload lets users add one or more files and review what they have added. It has two parts that work together: a <strong>drag-and-drop area</strong> that receives the files, and a <strong>file list</strong> that shows each file with its status and actions. Both are built from the input, theme and button tokens defined in <code>namirial-theme.css</code>; there are no upload-specific tokens or classes yet.</p>
+
+<div className="hero-stage">
+  <div className="upload-drop" style={{pointerEvents:'none'}}>
+    <span className="upload-drop__icon"><Ic n="image" s={32} /></span>
+    <p className="upload-drop__title">Upload your logo</p>
+    <p className="upload-drop__text">Drag and drop your logo here</p>
+    <button type="button" className="nm-button nm-button--primary nm-button--sm" tabIndex={-1}>Upload</button>
+    <p className="upload-drop__help">PNG or SVG, up to 2 MB</p>
+  </div>
+</div>
+
+<section className="block" id="overview">
+
+## Overview
+
+### When to use
+
+- The user needs to attach one or more files to a form or a flow: a logo, a document to sign, a profile picture, a supporting attachment.
+- The user needs to see, check and remove what they have already added.
+
+### When not to use
+
+- To pick a value from a fixed list: use [Select](/docs/v2/components/form/select), [Radio](/docs/v2/components/form/radio) or [Checkbox](/docs/v2/components/form/checkbox).
+- To start a single immediate action such as a download: use a [Button](/docs/v2/components/actions/button).
+
+### Two parts
+
+- **Drag-and-drop area:** the target for dropped files, with an **Upload** button that opens the native file picker. The area is never drag-only: the button must always work from the keyboard.
+- **File list:** one row per file, with a thumbnail, the name, the size and the actions that apply to its current state.
+
+</section>
+
+<section className="block" id="anatomy">
+
+## Anatomy
+
+### Drag-and-drop area
+
+A dashed container, centered content, in this order: an icon, a title, an instruction, the **Upload** button and a help text.
+
+#### Tokens and values that drive each part
+
+| Part | Role | Source |
+|------|------|--------|
+| Container | Fill | `--theme-background` |
+| Container | Border | Dashed, `--nm-input-border` |
+| Container | Radius | `--radius-xl` (24px) |
+| Title | Color / style | `--theme-foreground-secondary`, 16px / 600 |
+| Instruction | Color / style | `--theme-foreground`, 16px / 400 |
+| Upload button | Component | [Button](/docs/v2/components/actions/button), `primary`, `sm` |
+| Help text | Color / style | `--theme-foreground-muted`, 12px / 400 |
+
+The help text always states the **size limit** and the **accepted formats**.
+
+### File list
+
+A heading, a secondary **Upload** button, then the list container with one row per file.
+
+| Part | Role | Source |
+|------|------|--------|
+| Heading | Style | 16px / 600 ("Uploaded files") |
+| Upload button | Component | [Button](/docs/v2/components/actions/button), `secondary`, `sm`, with an upload icon |
+| List container | Fill / border | `--theme-background`, `--theme-border` |
+| List container | Radius / padding | `--radius-lg` (20px) · `padding: 12px` |
+| Row | Height / gap | `40px` · `12px` between rows |
+| Thumbnail | Border | `--theme-border` (state color on warning and error) |
+| File name | Style | 16px / 400 |
+| File size | Color / style | `--theme-foreground-muted`, 12px / 400 |
+| Actions | Component | Ghost icon buttons, `xs` |
+
+</section>
+
+<section className="block" id="texts">
+
+## Write the texts
+
+The texts in the drag-and-drop area are a default. Replace the generic noun with what the user is really expected to upload, and keep the same structure and tone.
+
+| Generic | Specific |
+|---------|----------|
+| Upload your file/document/picture(s) | Upload your logo |
+| Drag and drop your file(s) here | Drag and drop your logo here |
+| Information about size limit and file format | PNG or SVG, up to 2 MB |
+
+Use the plural form `(s)` only when more than one file is accepted.
+
+</section>
+
+<section className="block" id="states">
+
+## Drag-and-drop states
+
+The area has four states. There is **no disabled state**: when the user cannot add more files, show the file list with the limit message instead of greying the area out.
+
+<div className="example" style={{alignItems:'stretch'}}>
+  <div className="upload-drop" style={{pointerEvents:'none'}}>
+    <span className="upload-drop__icon"><Ic n="image" s={32} /></span>
+    <p className="upload-drop__title">Default</p>
+    <p className="upload-drop__text">White fill, dashed border</p>
+    <button type="button" className="nm-button nm-button--primary nm-button--sm" tabIndex={-1}>Upload</button>
+  </div>
+  <div className="upload-drop upload-drop--hover" style={{pointerEvents:'none'}}>
+    <span className="upload-drop__icon"><Ic n="image" s={32} /></span>
+    <p className="upload-drop__title">Hover</p>
+    <p className="upload-drop__text">Fill <code>--nm-input-bg-hover</code></p>
+    <button type="button" className="nm-button nm-button--primary nm-button--sm" tabIndex={-1}>Upload</button>
+  </div>
+</div>
+
+<div className="example" style={{alignItems:'stretch'}}>
+  <div className="upload-drop upload-drop--active" style={{pointerEvents:'none'}}>
+    <span className="upload-drop__icon"><Ic n="image" s={32} /></span>
+    <p className="upload-drop__title">Active</p>
+    <p className="upload-drop__text">Ring <code>--nm-input-active-ring</code></p>
+    <button type="button" className="nm-button nm-button--primary nm-button--sm" tabIndex={-1}>Upload</button>
+  </div>
+  <div className="upload-drop upload-drop--readonly" style={{pointerEvents:'none'}}>
+    <span className="upload-drop__icon"><Ic n="image" s={32} /></span>
+    <p className="upload-drop__title">Read-only</p>
+    <p className="upload-drop__text">Fill <code>--nm-input-bg-readonly</code></p>
+  </div>
+</div>
+
+| State | When | Appearance |
+|-------|------|------------|
+| Default | At rest | `--theme-background` fill, dashed `--nm-input-border` |
+| Hover | Pointer over the area | Fill `--nm-input-bg-hover` |
+| Active | A file is being dragged over the area, or the area is in use | 2px outer ring in `--nm-input-active-ring`, no blur |
+| Read-only | Files are visible but cannot be changed | Fill `--nm-input-bg-readonly`, dashed border kept, no **Upload** button |
+
+</section>
+
+<section className="block" id="file-list">
+
+## File list
+
+<div className="example" style={{alignItems:'flex-start'}}>
+  <div className="upload-files" style={{pointerEvents:'none'}}>
+    <h4 className="upload-files__heading">Uploaded files</h4>
+    <div><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}><Ic n="upload" /> Upload</button></div>
+    <div className="upload-files__list">
+      <div className="upload-file">
+        <span className="upload-file__thumb"><Ic n="image" s={20} /></span>
+        <div className="upload-file__main"><span className="upload-file__name">Image_1.png</span><span className="upload-file__meta">240 KB</span></div>
+        <span className="upload-file__actions">
+          <button type="button" className="nm-button nm-button--ghost nm-button--secondary nm-button--xs nm-button--icon-only" aria-label="Preview Image_1" tabIndex={-1}><Ic n="eye" /></button>
+          <button type="button" className="nm-button nm-button--ghost nm-button--secondary nm-button--xs nm-button--icon-only" aria-label="Delete Image_1" tabIndex={-1}><Ic n="trash-2" /></button>
+        </span>
+      </div>
+      <div className="upload-file">
+        <span className="upload-file__thumb"><Ic n="image" s={20} /></span>
+        <div className="upload-file__main"><span className="upload-file__name">Image_2.png</span><span className="upload-file__meta"><Ic n="loader-circle" s={12} /> 1.2 MB</span></div>
+        <span className="upload-file__actions">
+          <button type="button" className="nm-button nm-button--ghost nm-button--secondary nm-button--xs nm-button--icon-only" aria-label="Cancel upload of Image_2" tabIndex={-1}><Ic n="x" /></button>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+### Row states
+
+<div className="example" style={{alignItems:'flex-start'}}>
+  <div className="upload-files" style={{pointerEvents:'none'}}>
+    <div className="upload-files__list">
+      <div className="upload-file upload-file--warning">
+        <span className="upload-file__thumb"><Ic n="image" s={20} /></span>
+        <div className="upload-file__main"><span className="upload-file__name">Image_3.png</span><span className="upload-file__meta"><Ic n="info" s={12} /> 380 KB</span></div>
+        <span className="upload-file__actions">
+          <button type="button" className="nm-button nm-button--ghost nm-button--secondary nm-button--xs nm-button--icon-only" aria-label="Preview Image_3" tabIndex={-1}><Ic n="eye" /></button>
+          <button type="button" className="nm-button nm-button--ghost nm-button--secondary nm-button--xs nm-button--icon-only" aria-label="Delete Image_3" tabIndex={-1}><Ic n="trash-2" /></button>
+        </span>
+      </div>
+      <div className="upload-file upload-file--error">
+        <span className="upload-file__thumb"><Ic n="image" s={20} /></span>
+        <div className="upload-file__main"><span className="upload-file__name">Image_4.png</span><span className="upload-file__meta"><Ic n="alert-circle" s={12} /> Upload failed</span></div>
+        <span className="upload-file__actions">
+          <button type="button" className="nm-button nm-button--ghost nm-button--secondary nm-button--xs nm-button--icon-only" aria-label="Delete Image_4" tabIndex={-1}><Ic n="trash-2" /></button>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+| State | Appearance | Actions |
+|-------|------------|---------|
+| Normal | Default colors | Preview (eye) and delete (trash) |
+| Uploading | Spinner next to the size | A single cancel (X) action instead of preview and delete |
+| Warning | Thumbnail border, icons and the info icon in `--theme-foreground-warning`; a tooltip explains the problem, for example "File name already in use. Please rename and re-upload." | Preview and delete |
+| Error | Thumbnail border and icons in `--theme-foreground-negative`, with a message | Delete |
+
+Warning and error rows use the same feedback colors as the validation states of [Input](/docs/v2/components/form/input). Every warning or error row needs an **icon and text**: color alone is never enough.
+
+### List variants
+
+<div className="example" style={{alignItems:'flex-start'}}>
+  <div className="upload-files" style={{pointerEvents:'none'}}>
+    <h4 className="upload-files__heading">Uploaded files</h4>
+    <p className="upload-files__empty">No files have been uploaded yet. Click the button below to upload your first file.</p>
+    <div><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}><Ic n="upload" /> Upload file</button></div>
+  </div>
+  <div className="upload-files" style={{pointerEvents:'none'}}>
+    <h4 className="upload-files__heading">Uploaded files</h4>
+    <p className="upload-files__limit">Upload file limit reached</p>
+    <div className="upload-files__list">
+      <div className="upload-file">
+        <span className="upload-file__thumb"><Ic n="image" s={20} /></span>
+        <div className="upload-file__main"><span className="upload-file__name">Image_1.png</span><span className="upload-file__meta">240 KB</span></div>
+        <span className="upload-file__actions">
+          <button type="button" className="nm-button nm-button--ghost nm-button--secondary nm-button--xs nm-button--icon-only" aria-label="Preview Image_1" tabIndex={-1}><Ic n="eye" /></button>
+          <button type="button" className="nm-button nm-button--ghost nm-button--secondary nm-button--xs nm-button--icon-only" aria-label="Delete Image_1" tabIndex={-1}><Ic n="trash-2" /></button>
+        </span>
+      </div>
+    </div>
+  </div>
+  <div className="upload-files" style={{pointerEvents:'none'}}>
+    <div className="upload-files__list upload-files__list--readonly">
+      <div className="upload-file">
+        <span className="upload-file__thumb"><Ic n="image" s={20} /></span>
+        <div className="upload-file__main"><span className="upload-file__name">Image_1.png</span><span className="upload-file__meta">240 KB</span></div>
+        <span className="upload-file__actions">
+          <button type="button" className="nm-button nm-button--ghost nm-button--secondary nm-button--xs nm-button--icon-only" aria-label="Preview Image_1" tabIndex={-1}><Ic n="eye" /></button>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+| Variant | What changes |
+|---------|--------------|
+| Empty | No list container. The heading, an explanation and a secondary **Upload file** button |
+| Limit reached | The **Upload** button is replaced by the bold message "Upload file limit reached", then the list. The button is removed, never shown disabled |
+| Read-only | List fill `--theme-background-secondary`, no heading, only the preview (eye) action on each row |
+
+</section>
+
+<section className="block" id="dark">
+
+## Light & dark theme
+
+Every color comes from a theme or input token, so both parts switch with the theme. No upload-specific override is needed.
+
+<div className="theme-pair">
+  <div className="theme-card" data-theme="light">
+    <div className="theme-label">Light <span>data-theme="light"</span></div>
+    <div className="theme-frame" style={{flexDirection:'column',alignItems:'stretch',gap:'16px',pointerEvents:'none'}}>
+      <div className="upload-drop" style={{maxWidth:'none'}}>
+        <span className="upload-drop__icon"><Ic n="image" s={32} /></span>
+        <p className="upload-drop__title">Upload your logo</p>
+        <p className="upload-drop__text">Drag and drop your logo here</p>
+        <button type="button" className="nm-button nm-button--primary nm-button--sm" tabIndex={-1}>Upload</button>
+        <p className="upload-drop__help">PNG or SVG, up to 2 MB</p>
+      </div>
+      <div className="upload-files" style={{maxWidth:'none'}}>
+        <div className="upload-files__list">
+          <div className="upload-file">
+            <span className="upload-file__thumb"><Ic n="image" s={20} /></span>
+            <div className="upload-file__main"><span className="upload-file__name">Image_1.png</span><span className="upload-file__meta">240 KB</span></div>
+          </div>
+          <div className="upload-file upload-file--warning">
+            <span className="upload-file__thumb"><Ic n="image" s={20} /></span>
+            <div className="upload-file__main"><span className="upload-file__name">Image_3.png</span><span className="upload-file__meta"><Ic n="info" s={12} /> 380 KB</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div className="theme-card" data-theme="dark">
+    <div className="theme-label">Dark <span>data-theme="dark"</span></div>
+    <div className="theme-frame" style={{flexDirection:'column',alignItems:'stretch',gap:'16px',pointerEvents:'none'}}>
+      <div className="upload-drop" style={{maxWidth:'none'}}>
+        <span className="upload-drop__icon"><Ic n="image" s={32} /></span>
+        <p className="upload-drop__title">Upload your logo</p>
+        <p className="upload-drop__text">Drag and drop your logo here</p>
+        <button type="button" className="nm-button nm-button--primary nm-button--sm" tabIndex={-1}>Upload</button>
+        <p className="upload-drop__help">PNG or SVG, up to 2 MB</p>
+      </div>
+      <div className="upload-files" style={{maxWidth:'none'}}>
+        <div className="upload-files__list">
+          <div className="upload-file">
+            <span className="upload-file__thumb"><Ic n="image" s={20} /></span>
+            <div className="upload-file__main"><span className="upload-file__name">Image_1.png</span><span className="upload-file__meta">240 KB</span></div>
+          </div>
+          <div className="upload-file upload-file--warning">
+            <span className="upload-file__thumb"><Ic n="image" s={20} /></span>
+            <div className="upload-file__main"><span className="upload-file__name">Image_3.png</span><span className="upload-file__meta"><Ic n="info" s={12} /> 380 KB</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p className="caption">Both previews are locked — they don't follow the page theme switcher.</p>
+
+</section>
+
+<section className="block" id="dodont">
+
+## Do & don't
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{pointerEvents:'none'}}><div className="upload-drop" style={{padding:'16px',maxWidth:'240px'}}><p className="upload-drop__title">Upload your logo</p><button type="button" className="nm-button nm-button--primary nm-button--sm" tabIndex={-1}>Upload</button><p className="upload-drop__help">PNG or SVG, up to 2 MB</p></div></div><div className="desc">Say what is expected and state the size limit and the accepted formats.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{pointerEvents:'none'}}><div className="upload-drop" style={{padding:'16px',maxWidth:'240px'}}><p className="upload-drop__title">Upload your file/document/picture(s)</p><button type="button" className="nm-button nm-button--primary nm-button--sm" tabIndex={-1}>Upload</button></div></div><div className="desc">Don't leave the generic text: it doesn't tell users what to add or what is allowed.</div></div>
+</div>
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{pointerEvents:'none'}}><div className="upload-drop" style={{padding:'16px',maxWidth:'240px'}}><p className="upload-drop__title">Upload your logo</p><button type="button" className="nm-button nm-button--primary nm-button--sm" tabIndex={-1}>Upload</button><p className="upload-drop__help">PNG or SVG, up to 2 MB</p></div></div><div className="desc">Always put an <strong>Upload</strong> button in the area: it is the alternative to dragging, for keyboard and touch users.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{pointerEvents:'none'}}><div className="upload-drop" style={{padding:'16px',maxWidth:'240px'}}><p className="upload-drop__title">Upload your logo</p><p className="upload-drop__text">Drag and drop your logo here</p><p className="upload-drop__help">PNG or SVG, up to 2 MB</p></div></div><div className="desc">Don't make the area drag-only: without the button, keyboard and touch users can't add a file.</div></div>
+</div>
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{pointerEvents:'none'}}><div className="upload-files" style={{maxWidth:'260px'}}><p className="upload-files__limit">Upload file limit reached</p><div className="upload-files__list"><div className="upload-file"><span className="upload-file__thumb"><Ic n="image" s={20} /></span><div className="upload-file__main"><span className="upload-file__name">Image_1.png</span><span className="upload-file__meta">240 KB</span></div></div></div></div></div><div className="desc">When the limit is reached, show the file list with a message that says why.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{pointerEvents:'none'}}><div className="upload-drop" style={{padding:'16px',maxWidth:'240px',opacity:0.5}}><p className="upload-drop__title">Upload your logo</p><button type="button" className="nm-button nm-button--primary nm-button--sm" tabIndex={-1}>Upload</button></div></div><div className="desc">Don't grey the area out: the design system has no disabled state.</div></div>
+</div>
+
+</section>
+
+<section className="block" id="a11y">
+
+## Accessibility
+
+#### Keyboard
+
+- The **Upload** button is a real `<button>`: it is reachable with Tab, opens the native file picker with Space or Enter, and shows the focus ring. The area is never drag-only.
+- Row actions are real buttons in the normal tab order.
+
+#### Names and announcements
+
+- Icon-only row actions need an `aria-label` that names the action and the file: "Preview Image_1", "Delete Image_1", "Cancel upload of Image_4".
+- Announce progress, completion and errors in an `aria-live="polite"` region.
+- Warning and error rows pair color with an icon and text, never color alone.
+
+#### Files and formats
+
+- State the accepted formats and the size limit in the help text, and link it to the **Upload** button with `aria-describedby`.
+- Use `<input type="file">` (hidden) behind the **Upload** button, which calls its `click()`, with `multiple` only when more than one file is accepted and `accept` for the allowed formats.
+
+</section>
+
+<section className="block" id="tokens">
+
+## Token reference
+
+Upload has no tokens of its own. It reuses these tokens:
+
+<table className="tokens-table">
+<thead><tr><th>Token</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td className="tok">--theme-background</td><td>Drop area and list fill</td></tr>
+<tr><td className="tok">--theme-background-secondary</td><td>Read-only list fill, thumbnail fill</td></tr>
+<tr><td className="tok">--theme-border</td><td>List and thumbnail border</td></tr>
+<tr><td className="tok">--theme-foreground</td><td>Instruction, file name</td></tr>
+<tr><td className="tok">--theme-foreground-secondary</td><td>Area title</td></tr>
+<tr><td className="tok">--theme-foreground-muted</td><td>Help text, file size</td></tr>
+<tr><td className="tok">--theme-foreground-warning</td><td>Warning row</td></tr>
+<tr><td className="tok">--theme-foreground-negative</td><td>Error row</td></tr>
+<tr><td className="tok">--nm-input-border</td><td>Dashed border of the drop area</td></tr>
+<tr><td className="tok">--nm-input-bg-hover</td><td>Drop area fill, hover</td></tr>
+<tr><td className="tok">--nm-input-bg-readonly</td><td>Drop area fill, read-only</td></tr>
+<tr><td className="tok">--nm-input-active-ring</td><td>Ring of the drop area in use</td></tr>
+</tbody>
+</table>
+
+</section>
+
+<section className="block" id="code-usage">
+
+## Implementation
+
+The drag-and-drop area and the file list are not available as ready-made classes in `namirial-theme.css` yet: compose them from the tokens above, using the [Button](/docs/v2/components/actions/button) component for the actions. The markup below shows the structure and the accessibility hooks.
+
+```html
+<link rel="stylesheet" href="namirial-theme.css">
+
+<div class="drop-area">
+  <p>Upload your logo</p>
+  <p>Drag and drop your logo here</p>
+  <input type="file" id="logo" accept=".png,.svg" hidden>
+  <button type="button" class="nm-button nm-button--primary nm-button--sm" aria-describedby="logo-help"
+          onclick="document.getElementById('logo').click()">Upload</button>
+  <p id="logo-help">PNG or SVG, up to 2 MB</p>
+</div>
+
+<div aria-live="polite">
+  <h4>Uploaded files</h4>
+  <ul>
+    <li>
+      Image_1.png <span>240 KB</span>
+      <button type="button" class="nm-button nm-button--ghost nm-button--secondary nm-button--xs nm-button--icon-only" aria-label="Delete Image_1">…</button>
+    </li>
+  </ul>
+</div>
+```
+
+</section>

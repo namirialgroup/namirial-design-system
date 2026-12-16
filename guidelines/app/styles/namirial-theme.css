@@ -408,8 +408,8 @@
   --theme-background-highlight: var(--palette-neutral-50);
   --theme-background-transparent: color-mix(in srgb, var(--palette-surface-50) 0%, transparent);
   --theme-foreground: var(--palette-surface-900);
-  --theme-foreground-secondary: var(--palette-neutral-600);
-  --theme-foreground-muted: var(--palette-surface-500);
+  --theme-foreground-secondary: var(--palette-neutral-700);
+  --theme-foreground-muted: var(--palette-surface-600);
   --theme-foreground-highlight: var(--palette-accent-700);
   --theme-foreground-info: var(--palette-info-700);
   --theme-foreground-positive: var(--palette-positive-700);
@@ -431,8 +431,8 @@
   --theme-background-highlight: var(--palette-neutral-950);
   --theme-background-transparent: color-mix(in srgb, var(--palette-surface-900) 0%, transparent);
   --theme-foreground: var(--palette-surface-50);
-  --theme-foreground-secondary: var(--palette-neutral-400);
-  --theme-foreground-muted: var(--palette-surface-400);
+  --theme-foreground-secondary: var(--palette-neutral-300);
+  --theme-foreground-muted: var(--palette-surface-300);
   --theme-foreground-highlight: var(--palette-accent-300);
   --theme-foreground-info: var(--palette-info-200);
   --theme-foreground-positive: var(--palette-positive-200);
@@ -3141,37 +3141,37 @@
   --nm-toast-additional: var(--callout-primary-additional);
 }
 .nm-toast--secondary {
-  --nm-toast-bg: var(--callout-secondary-background);
+  --nm-toast-bg: var(--theme-background);
   --nm-toast-border: var(--callout-secondary-additional);
   --nm-toast-fg: var(--callout-secondary-foreground);
   --nm-toast-additional: var(--callout-secondary-additional);
 }
 .nm-toast--accent {
-  --nm-toast-bg: var(--callout-accent-background);
+  --nm-toast-bg: var(--theme-background);
   --nm-toast-border: var(--callout-accent-additional);
   --nm-toast-fg: var(--callout-accent-foreground);
   --nm-toast-additional: var(--callout-accent-additional);
 }
 .nm-toast--info {
-  --nm-toast-bg: var(--callout-info-background);
+  --nm-toast-bg: var(--theme-background);
   --nm-toast-border: var(--callout-info-additional);
   --nm-toast-fg: var(--callout-info-foreground);
   --nm-toast-additional: var(--callout-info-additional);
 }
 .nm-toast--positive {
-  --nm-toast-bg: var(--callout-positive-background);
+  --nm-toast-bg: var(--theme-background);
   --nm-toast-border: var(--callout-positive-additional);
   --nm-toast-fg: var(--callout-positive-foreground);
   --nm-toast-additional: var(--callout-positive-additional);
 }
 .nm-toast--negative {
-  --nm-toast-bg: var(--callout-negative-background);
+  --nm-toast-bg: var(--theme-background);
   --nm-toast-border: var(--callout-negative-additional);
   --nm-toast-fg: var(--callout-negative-foreground);
   --nm-toast-additional: var(--callout-negative-additional);
 }
 .nm-toast--warning {
-  --nm-toast-bg: var(--callout-warning-background);
+  --nm-toast-bg: var(--theme-background);
   --nm-toast-border: var(--callout-warning-additional);
   --nm-toast-fg: var(--callout-warning-foreground);
   --nm-toast-additional: var(--callout-warning-additional);
