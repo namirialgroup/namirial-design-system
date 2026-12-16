@@ -1,0 +1,220 @@
+---
+title: Bottom nav
+description: The main navigation of a mobile app, a floating bar at the bottom of the screen with the main areas and, optionally, one round action.
+---
+
+import { Ic } from '@/components/nm/icon';
+
+<p className="eyebrow">Components · Navigation</p>
+
+<p className="lede">The <strong>bottom nav</strong> is the main navigation of a <strong>mobile app</strong>. It floats at the bottom of the screen, shows the main areas with an icon and a label, and highlights the one the user is in. Next to it there can be one round button for the main action of the app.</p>
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center'}}><div className="bnav"><div className="bnav__list"><span className="bnav__item is-active"><Ic n="house" s={24} /><span>Home</span></span><span className="bnav__item"><Ic n="circle-user" s={24} /><span>Identity</span></span><span className="bnav__item"><Ic n="calendar-sync" s={24} /><span>Subs</span></span></div><span className="nm-button nm-button--secondary bnav__action"><Ic n="qr-code" s={32} /></span></div></div></div>
+
+<section className="block" id="overview">
+
+## Overview
+
+### When to use
+
+- As the **main navigation** of a mobile app, to move between a few areas that the user visits often, such as Home, Identity and Subscription.
+- When the user must reach every area with one tap, from any screen.
+
+### When not to use
+
+- On desktop, or on a wide screen: use the [Sidenav](/docs/v2/components/navigation/sidenav).
+- To switch between views of the same page: use the [Tabs](/docs/v2/components/navigation/tabs).
+- For a second level of navigation inside an area.
+
+</section>
+
+<section className="block" id="anatomy">
+
+## Anatomy
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center'}}><div className="bnav"><div className="bnav__list"><span className="bnav__item is-active"><Ic n="house" s={24} /><span>Home</span></span><span className="bnav__item"><Ic n="circle-user" s={24} /><span>Identity</span></span><span className="bnav__item"><Ic n="calendar-sync" s={24} /><span>Subs</span></span></div><span className="nm-button nm-button--secondary bnav__action"><Ic n="qr-code" s={32} /></span></div></div></div>
+
+The bar has two parts:
+
+1. the **menu list**, a pill with the items. It takes all the width that is left and is `56px` high, with `2px` of padding;
+2. the optional **action button**, a round button of `56px`, `16px` away from the list.
+
+The two parts float on the page: they have a shadow and are `16px` from the sides of the screen. The whole bar is as wide as the screen minus these margins, and stays above the content.
+
+### Item
+
+An item has an **icon** of `24px` and a **label**, one above the other, `2px` apart. The label is `14px` and visible whenever the bar is at its full size: see [Scroll](#scroll). Use **one short word**, so that the label does not wrap. When the word is too long, shorten it, for example "Subs" for Subscription.
+
+All the items have **the same width**: they share the width of the list equally. Each item is `52px` high and has a full radius.
+
+The **number of items** depends on the action button:
+
+| Bar | Maximum number of items |
+| --- | --- |
+| Without the action button | 5 |
+| With the action button | 3 |
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center'}}><div className="bnav"><div className="bnav__list"><span className="bnav__item"><span className="bnav__icon"><Ic n="house" s={24} /></span><span>Home</span></span><span className="bnav__item"><span className="bnav__icon"><Ic n="circle-user" s={24} /></span><span>Identity</span></span><span className="bnav__item is-active"><span className="bnav__icon"><Ic n="calendar-sync" s={24} /></span><span>Subs</span></span><span className="bnav__item"><span className="bnav__icon"><Ic n="bell" s={24} /></span><span>Alerts</span></span><span className="bnav__item"><span className="bnav__icon"><Ic n="settings" s={24} /></span><span>Settings</span></span></div></div></div></div>
+<p className="caption">The bar without the action button can have up to five items.</p>
+
+</section>
+
+<section className="block" id="states">
+
+## States
+
+An item is **active** or **inactive**.
+
+| State | Background | Label and icon | Label weight |
+| --- | --- | --- | --- |
+| Active | `--theme-background-highlight` | `--theme-foreground-highlight` | Bold |
+| Inactive | none | `--theme-foreground` | SemiBold |
+
+Exactly **one item is active**: the area where the user is. The active item is distinguished by its fill, by the color and by the Bold weight, not by the color alone.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center'}}><div className="bnav"><div className="bnav__list"><span className="bnav__item"><Ic n="house" s={24} /><span>Home</span></span><span className="bnav__item is-active"><Ic n="circle-user" s={24} /><span>Identity</span></span><span className="bnav__item"><Ic n="calendar-sync" s={24} /><span>Subs</span></span></div><span className="nm-button nm-button--secondary bnav__action"><Ic n="qr-code" s={32} /></span></div></div></div>
+
+<p className="caption">The second item is active.</p>
+
+</section>
+
+<section className="block" id="action">
+
+## Action button
+
+The round button is optional. Use it only **when the app needs it**. It is the **main action of the whole app**, not of the current screen: it stays **fixed** when the user moves from one area to another. For example, scanning a QR code. It is not an area: it does not become active and it does not change the page, it starts the action.
+
+- It has an **icon only**, of `32px`, so it needs an accessible name (see [Accessibility](#accessibility)).
+- It uses the secondary style of the [Button](/docs/v2/components/actions/button) with a full radius.
+- Without the action button the list takes the whole width, and it can have more items (see [Anatomy](#anatomy)).
+- With the action button the list has at most three items.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center'}}><div className="bnav"><div className="bnav__list"><span className="bnav__item is-active"><Ic n="house" s={24} /><span>Home</span></span><span className="bnav__item"><Ic n="circle-user" s={24} /><span>Identity</span></span><span className="bnav__item"><Ic n="calendar-sync" s={24} /><span>Subs</span></span></div></div></div></div>
+
+<p className="caption">The bar without the action button.</p>
+
+</section>
+
+<section className="block" id="scroll">
+
+## Scroll
+
+When the user **scrolls down**, the bar **stays visible** but gets **smaller**: the labels are hidden and only the icons remain, and the action button gets smaller with the list. The **vertical padding of an item** goes from `4px` (`--spacing-3xs`) to `2px` (`--spacing-4xs`). The size of the bar is the result of the elements inside it, so with a `24px` icon each item is `28px` high and the list, with its `2px` of padding, is `32px` high. The icon of the action button goes from `32px` to `24px`, and the button takes the height of the list.
+
+As soon as the user **scrolls up**, the bar goes back to its **full size** and the labels are shown again.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center'}}><div className="bnav bnav--compact"><div className="bnav__list"><span className="bnav__item is-active"><span className="bnav__icon"><Ic n="house" s={24} /></span></span><span className="bnav__item"><span className="bnav__icon"><Ic n="circle-user" s={24} /></span></span><span className="bnav__item"><span className="bnav__icon"><Ic n="calendar-sync" s={24} /></span></span></div><span className="nm-button nm-button--secondary bnav__action"><Ic n="qr-code" s={24} /></span></div></div></div>
+
+<p className="caption">The compact bar, with the labels hidden and the smaller action button.</p>
+
+The items keep their accessible name even when the label is hidden: see [Accessibility](#accessibility).
+
+</section>
+
+<section className="block" id="badge">
+
+## Badge
+
+An item can show a **dot [badge](/docs/v2/components/data-display/badge) in the accent color**, to tell the user that something in that area needs attention, such as an unread notification. The dot is anchored to the icon of the item and it stays visible in the compact bar.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center'}}><div className="bnav"><div className="bnav__list"><span className="bnav__item is-active"><span className="bnav__icon"><Ic n="house" s={24} /></span><span>Home</span></span><span className="bnav__item"><span className="bnav__icon"><Ic n="circle-user" s={24} /><span className="nm-badge nm-badge--dot nm-badge--accent"></span></span><span>Identity</span></span><span className="bnav__item"><span className="bnav__icon"><Ic n="calendar-sync" s={24} /></span><span>Subs</span></span></div></div></div></div>
+<p className="caption">A dot on the Identity item.</p>
+
+</section>
+
+<section className="block" id="dark">
+
+## Light & dark theme
+
+Every color comes from a theme token, so the bar switches with the theme. No override is needed.
+
+<div className="theme-pair">
+<div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none'}}><div className="bnav"><div className="bnav__list"><span className="bnav__item is-active"><Ic n="house" s={24} /><span>Home</span></span><span className="bnav__item"><Ic n="circle-user" s={24} /><span>Identity</span></span><span className="bnav__item"><Ic n="calendar-sync" s={24} /><span>Subs</span></span></div><span className="nm-button nm-button--secondary bnav__action"><Ic n="qr-code" s={32} /></span></div></div></div>
+<div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none'}}><div className="bnav"><div className="bnav__list"><span className="bnav__item is-active"><Ic n="house" s={24} /><span>Home</span></span><span className="bnav__item"><Ic n="circle-user" s={24} /><span>Identity</span></span><span className="bnav__item"><Ic n="calendar-sync" s={24} /><span>Subs</span></span></div><span className="nm-button nm-button--secondary bnav__action"><Ic n="qr-code" s={32} /></span></div></div></div>
+</div>
+
+</section>
+
+<section className="block" id="dodont">
+
+## Do & don't
+
+**Do**
+
+* Use it only for the main areas of the app, and keep the same items on every screen.
+* Use one short word as label, so that it does not wrap.
+* Respect the maximum number of items: five without the action button, three with it.
+* Mark the current area as active, with one item at a time.
+* Give the action button an accessible name.
+
+**Don't**
+
+* Do not use it on desktop: use the Sidenav.
+* Do not use an item for an action: actions go in the round button, and there is only one.
+* Do not hide the labels when the bar is at its full size: they are hidden only while the user scrolls down.
+* Do not use the action button for the action of a single screen: it is the main action of the app.
+* Do not use it for a second level of navigation.
+
+</section>
+
+<section className="block" id="accessibility">
+
+## Accessibility
+
+- The bar is a `<nav>` with an `aria-label` that names it, for example "Main". The items are links in a list.
+- The active item has `aria-current="page"`. The other items do not have it.
+- Every item has a label. When the label is hidden in the compact bar, keep it for assistive technology (visually hidden text or an `aria-label`), so the name does not change with the scroll.
+- A dot badge needs a text alternative, visually hidden, that says what changed, for example "New notifications".
+- The action button is a `<button>` with an `aria-label` that says what it does, for example "Scan a QR code", because it has only an icon.
+- The items are `52px` high and at least as wide as a third of the list, well above the minimum size of a touch target (WCAG 2.5.8).
+- The label and the icon keep the contrast of the theme tokens in the active and in the inactive state (WCAG 1.4.3 and 1.4.11).
+
+</section>
+
+<section className="block" id="tokens">
+
+## Token reference
+
+<table className="tokens-table">
+<thead><tr><th>Token</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td className="tok">--theme-background</td><td>Background of the menu list</td></tr>
+<tr><td className="tok">--theme-background-highlight</td><td>Background of the active item</td></tr>
+<tr><td className="tok">--theme-foreground</td><td>Label and icon of the inactive items</td></tr>
+<tr><td className="tok">--theme-foreground-highlight</td><td>Label and icon of the active item</td></tr>
+<tr><td className="tok">--theme-shadow</td><td>Shadow of the list and of the action button</td></tr>
+<tr><td className="tok">--radius-full</td><td>Corners of the list, of the items and of the action button</td></tr>
+<tr><td className="tok">--size-element-4xl</td><td>Height of the list, size of the action button</td></tr>
+<tr><td className="tok">--spacing-md</td><td>Space between the list and the action button</td></tr>
+<tr><td className="tok">--spacing-4xs</td><td>Padding of the list, space between the icon and the label, vertical padding of an item in the compact bar</td></tr>
+<tr><td className="tok">--spacing-3xs</td><td>Space between the items, padding of an item (vertical in the full-size bar)</td></tr>
+<tr><td className="tok">--size-element-lg</td><td>Icon of an item, and icon of the action button in the compact bar</td></tr>
+<tr><td className="tok">--size-element-xl</td><td>Icon of the action button</td></tr>
+<tr><td className="tok">--font-size-sm</td><td>Label of an item</td></tr>
+</tbody>
+</table>
+
+</section>
+
+<section className="block" id="code-usage">
+
+## Implementation
+
+The bottom nav is not available as ready-made classes in `namirial-theme.css` yet: compose it from the tokens above.
+
+```html
+<link rel="stylesheet" href="namirial-theme.css">
+
+<div class="bottom-nav">
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="/home" aria-current="page">Home</a></li>
+      <li><a href="/identity">Identity</a></li>
+      <li><a href="/subscription">Subs</a></li>
+    </ul>
+  </nav>
+  <button type="button" class="nm-button nm-button--secondary" aria-label="Scan a QR code">…</button>
+</div>
+```
+
+</section>

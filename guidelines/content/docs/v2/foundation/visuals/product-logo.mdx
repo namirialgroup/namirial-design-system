@@ -1,0 +1,127 @@
+---
+title: Product logo
+description: The Namirial logo with the product name, in the enterprise version with a tag and in the two consumer exceptions, PEC and Sign.
+---
+
+import { SidenavLogo } from '@/components/nm/sidenav-logo';
+import { ConsumerProductLogo } from '@/components/nm/consumer-product-logo';
+
+<p className="eyebrow">Visuals</p>
+
+<p className="lede">The product logo is the Namirial logo with the name of the product. Most products use the <strong>enterprise</strong> logo, with a <strong>product tag</strong> below the wordmark. Two consumer products, <strong>PEC</strong> and <strong>Sign</strong>, are the exception: their name is part of the logotype. The logo sits at the top of the <a href="/docs/v2/components/navigation/sidenav">Sidenav</a> and of the <a href="/docs/v2/patterns/page-templates/public-page">Public page</a>.</p>
+
+<section className="block" id="views">
+
+## Enterprise logo
+
+The default for every product. It has two views: **full** and **symbol only**.
+
+| View | Content | Size | Where |
+| --- | --- | --- | --- |
+| Full | Namirial logo (target and wordmark) with the product tag below | Logo `148×28` | Sidenav expanded, Public page |
+| Symbol only | Namirial target alone, without wordmark or tag | `36×36` | Sidenav collapsed |
+
+<div className="theme-pair">
+<div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none'}}><div className="sidenav__logo"><div className="sidenav__logo-stack"><SidenavLogo /><span className="sidenav__logo-tag">product name</span></div></div><div className="sidenav__logo"><SidenavLogo symbolOnly /></div></div></div>
+<div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none'}}><div className="sidenav__logo"><div className="sidenav__logo-stack"><SidenavLogo /><span className="sidenav__logo-tag">product name</span></div></div><div className="sidenav__logo"><SidenavLogo symbolOnly /></div></div></div>
+</div>
+
+</section>
+
+<section className="block" id="consumer">
+
+## Consumer logos: PEC and Sign
+
+PEC and Sign are the only exceptions. The product name is written in the logotype, right after the wordmark and in green, so there is **no product tag**. They have a single view: the symbol-only view is not defined for them.
+
+| Product | Size | Wordmark | Product name |
+| --- | --- | --- | --- |
+| PEC | `196×27.8` | `currentColor` | Brand green, `pec` |
+| Sign | `196×30` | `currentColor` | Brand green, `sign` |
+
+<div className="theme-pair">
+<div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none'}}><div className="sidenav__logo"><ConsumerProductLogo product="pec" /></div><div className="sidenav__logo"><ConsumerProductLogo product="sign" /></div></div></div>
+<div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none'}}><div className="sidenav__logo"><ConsumerProductLogo product="pec" /></div><div className="sidenav__logo"><ConsumerProductLogo product="sign" /></div></div></div>
+</div>
+
+The wordmark follows the theme like the enterprise logo. The product name keeps the same green in light and dark.
+
+</section>
+
+<section className="block" id="anatomy">
+
+## Anatomy
+
+The wordmark and the symbol are one vector with a single fill, `currentColor`, so they take the colour of the text around them: `--theme-foreground`, which is dark in light theme and light in dark theme. No other colour version is used. In the consumer logos only the product name has its own colour, the brand green.
+
+The **product tag** of the enterprise logo is a small label right below the wordmark, aligned to its right edge. It carries the name of the product and is the only part that changes from one product to another.
+
+| Part | Specification |
+| --- | --- |
+| Tag text | 14px Regular, `--font-size-sm` |
+| Tag padding | `2px 4px 4px`: `--spacing-4xs`, `--spacing-3xs`, `--spacing-3xs` |
+| Tag radius | `--radius-5xs` (2px) |
+| Tag fill | `--logo-tag-background` |
+| Tag text colour | `--logo-tag-foreground` |
+
+The two tag colours are the same in light and dark.
+
+</section>
+
+<section className="block" id="contrast">
+
+## Colour and contrast
+
+The green of the product name in Sign, PEC and Wallet is fixed by the brand identity and is used as it is, also on a light background.
+
+WCAG 2.x (success criteria 1.4.3 and 1.4.11) and the European regulations (EAA and EN 301 549) exempt logos and brand names from the minimum contrast requirements, so the logo does not break the legal compliance.
+
+The exemption covers the logo only. Do not use the same hex value for functional text or for interactive components of the interface: they must meet the contrast requirements.
+
+</section>
+
+<section className="block" id="usage">
+
+## Usage
+
+* Use the full view wherever there is room for it, and the symbol only when the space is reduced to the collapsed Sidenav.
+* Keep the clear space of the [Logo](/docs/v2/foundation/visuals/logo#clear-space) around the logo, tag included.
+* Write the product name in the tag as a short noun, in the language of the interface, without the word "Namirial".
+
+**Don't**
+
+* Do not recolour the logo, the tag or the product name.
+* Do not add a tag to PEC and Sign, and do not write their name in a tag.
+* Do not put the tag above or to the left of the wordmark.
+* Do not use the symbol only where the full logo fits.
+* Do not rebuild the logo: use the `SidenavLogo` and `ConsumerProductLogo` components, or the approved vector files.
+
+</section>
+
+<section className="block" id="implementation">
+
+## Implementation
+
+```tsx
+import { SidenavLogo } from '@/components/nm/sidenav-logo';
+import { ConsumerProductLogo } from '@/components/nm/consumer-product-logo';
+
+<div className="sidenav__logo">
+  <div className="sidenav__logo-stack">
+    <SidenavLogo />
+    <span className="sidenav__logo-tag">product name</span>
+  </div>
+</div>
+
+{/* Collapsed view */}
+<div className="sidenav__logo">
+  <SidenavLogo symbolOnly />
+</div>
+
+{/* Consumer logos: PEC and Sign */}
+<div className="sidenav__logo">
+  <ConsumerProductLogo product="pec" />
+</div>
+```
+
+</section>

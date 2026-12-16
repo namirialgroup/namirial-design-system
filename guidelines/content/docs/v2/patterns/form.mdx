@@ -1,16 +1,197 @@
 ---
 title: Form
-description: Draft
+description: How to mark required and optional fields, and how to lay out the fields of a form on desktop and on mobile.
 ---
+
+import { Ic } from '@/components/nm/icon';
+
+<p className="eyebrow">Patterns</p>
+
+<p className="lede">A form is a group of fields that the user fills in to complete a task. This pattern defines how to <strong>mark required and optional fields</strong> and how to <strong>lay out the fields</strong>: the maximum width on desktop, the address row and the stacked layout on small containers.</p>
+
+<section className="block" id="required-optional">
 
 ## Marking required and optional fields
 
-- **Use of asterisks**: it is forbidden to indicate mandatory fields with an asterisk; instead, the indication `(required)` should be used.
-- **Forms where most fields are mandatory**: it is advisable to state at the beginning of the form "All fields are required" or "All fields are required unless otherwise indicated", marking the few optional fields with `(optional)`.
-- **Forms where most fields are optional**: state "All fields are optional unless otherwise indicated", marking the few mandatory fields with `(required)`. In this case, it's also worth evaluating whether it really makes sense to ask for so many optional fields.
+- **Do not use asterisks.** It is forbidden to indicate mandatory fields with an asterisk. Use the label `(required)` instead.
+- **Most fields are mandatory.** State at the beginning of the form "All fields are required" or "All fields are required unless otherwise indicated", and mark the few optional fields with `(optional)`.
+- **Most fields are optional.** State "All fields are optional unless otherwise indicated" and mark the few mandatory fields with `(required)`. In this case, also evaluate whether it really makes sense to ask for so many optional fields.
 
-## Organizing fields and sections
+The marks are part of the label: see the [Input](/docs/v2/components/form/input#label) component.
 
-<Callout type="info">
-  This section is under development. Check back soon.
-</Callout>
+</section>
+
+<section className="block" id="layout">
+
+## Layout
+
+The layout depends on the width of the **form container**, not on the width of the screen. This way the same form works in a page, in a [Drawer](/docs/v2/components/wrapper/drawer) and in a dialog.
+
+| Rule | Value | Token |
+| --- | --- | --- |
+| Maximum width of the form | `800px` | `--size-layout-xl` |
+| Container wider than this: 2 columns. This width or less: 1 column, stacked | `480px` | `--size-layout-md` |
+| Space between columns | `16px` | `--spacing-md` |
+| Space between rows | `24px` | `--spacing-lg` |
+
+- Above `--size-layout-md` the fields are on **two columns**. A field that needs more room, or that is the only one of its kind, takes both columns.
+- At `--size-layout-md` or less the fields are **stacked**: one column, every field on its own row and as wide as the form. The order of the fields does not change.
+- The form never grows over `--size-layout-xl`. On a wider page it stays at that width, aligned with the content around it.
+- Two fields side by side take 50% of the row each, with the gap between them. A short field that is related to another is the **exception**: see [Exception: short fields](#exception-short-fields).
+- A field takes the whole width of its column. Do not set a different width on a single field to suggest the length of its value.
+
+<div className="frm-frame"><div style={{pointerEvents:'none'}}>
+<div className="frm">
+<p className="frm__note">All fields are required unless otherwise indicated.</p>
+<div className="frm__grid">
+<div className="nm-input nm-input--md"><label className="nm-input__label">First name</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div>
+<div className="nm-input nm-input--md"><label className="nm-input__label">Last name</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div>
+<div className="nm-input nm-input--md"><label className="nm-input__label">Email address</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div>
+<div className="nm-input nm-input--md"><label className="nm-input__label">Phone number<span className="nm-input__optional">(optional)</span></label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div>
+</div>
+</div>
+</div></div>
+
+<p className="caption">Form at the maximum width, 800px, on two columns. The short fields are shown in the address example below.</p>
+
+</section>
+
+<section className="block" id="short-fields">
+
+## Exception: short fields
+
+Two fields side by side normally take 50% of the row each. A field whose value is short, such as a street number, a postal code or a province, is the exception: it can take **less** than half, so that more fields share the same row and the form does not grow in height for no reason.
+
+**A short field shares the row with the field it is related to.** It is not enough that two fields are small: the short field completes or qualifies the other one, as the street number does with the street, or the province with the city. Two unrelated short fields are not put side by side only because they are small.
+
+- **Two columns:** the short field takes the width it needs and the field it is related to takes the rest of the row.
+- **Stacked:** a group of related short fields does not go to one field per row. It keeps **two fields on each row**, the short field next to the field it is related to.
+- **The label stays on one line.** A short field is never narrower than its label: the label cannot wrap onto two lines. If it does not fit, give the field more room or use a shorter label, such as "ZIP code" instead of "Postal code".
+- Do not put too many fields on the same row: the form must stay easy to scan.
+
+### Example: the address
+
+The address is the typical case, because most of its fields are short and related to each other: the number to the street, the postal code and the province to the city. It is a **group** of fields, introduced by the legend "Address", and it takes both columns.
+
+| Layout | Rows |
+| --- | --- |
+| Two columns | Street, number and postal code on the first row. City, province and country on the second. |
+| Stacked | Street and number. Postal code and city. Province and country. |
+
+<div className="frm-frame"><div style={{pointerEvents:'none'}}>
+<div className="frm">
+<div className="frm__grid">
+<fieldset className="frm__group">
+<legend className="frm__legend">Address</legend>
+<div className="frm__row frm__row--address">
+<div className="nm-input nm-input--md frm__area-street"><label className="nm-input__label">Street</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div>
+<div className="nm-input nm-input--md frm__area-number"><label className="nm-input__label">Number</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div>
+<div className="nm-input nm-input--md frm__area-postal"><label className="nm-input__label">Postal code</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div>
+<div className="nm-input nm-input--md frm__area-city"><label className="nm-input__label">City</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div>
+<div className="nm-input nm-input--select nm-input--md frm__area-province"><label className="nm-input__label">Province</label><div className="nm-input__container" role="combobox" aria-expanded="false"><span className="nm-input__select-value">MI</span><span className="nm-input__icon-trailing"><Ic n="chevron-down" /></span></div></div>
+<div className="nm-input nm-input--select nm-input--md frm__area-country"><label className="nm-input__label">Country</label><div className="nm-input__container" role="combobox" aria-expanded="false"><span className="nm-input__select-value">Italy</span><span className="nm-input__icon-trailing"><Ic n="chevron-down" /></span></div></div>
+</div>
+</fieldset>
+</div>
+</div>
+</div></div>
+
+<p className="caption">The exception applied to the address, at 800px: three fields on each row, with different widths.</p>
+
+<div className="frm-frame" style={{width:'var(--size-layout-md)',maxWidth:'100%'}}><div style={{pointerEvents:'none'}}>
+<div className="frm">
+<div className="frm__grid">
+<fieldset className="frm__group">
+<legend className="frm__legend">Address</legend>
+<div className="frm__row frm__row--address">
+<div className="nm-input nm-input--md frm__area-street"><label className="nm-input__label">Street</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div>
+<div className="nm-input nm-input--md frm__area-number"><label className="nm-input__label">Number</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div>
+<div className="nm-input nm-input--md frm__area-postal"><label className="nm-input__label">Postal code</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div>
+<div className="nm-input nm-input--md frm__area-city"><label className="nm-input__label">City</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div>
+<div className="nm-input nm-input--select nm-input--md frm__area-province"><label className="nm-input__label">Province</label><div className="nm-input__container" role="combobox" aria-expanded="false"><span className="nm-input__select-value">MI</span><span className="nm-input__icon-trailing"><Ic n="chevron-down" /></span></div></div>
+<div className="nm-input nm-input--select nm-input--md frm__area-country"><label className="nm-input__label">Country</label><div className="nm-input__container" role="combobox" aria-expanded="false"><span className="nm-input__select-value">Italy</span><span className="nm-input__icon-trailing"><Ic n="chevron-down" /></span></div></div>
+</div>
+</fieldset>
+</div>
+</div>
+</div></div>
+
+<p className="caption">The exception applied to the address, at 480px: stacked, but two fields on each row.</p>
+
+The proportions in the example are a starting point: choose them from the longest value the field can take and from the length of its label, which must stay on one line. The order of the fields is the same in the two layouts.
+
+Group related fields with a `fieldset` and a `legend`, so that a screen reader announces the name of the group with every field.
+
+</section>
+
+<section className="block" id="stacked">
+
+## Stacked layout
+
+The same form in a container of `--size-layout-md` (480px), such as a Drawer or a mobile screen: one column, every field on its own row, except a group of short fields, which keeps two fields on each row: see the address example.
+
+<div className="frm-frame" style={{width:'var(--size-layout-md)',maxWidth:'100%'}}><div style={{pointerEvents:'none'}}>
+<div className="frm">
+<p className="frm__note">All fields are required unless otherwise indicated.</p>
+<div className="frm__grid">
+<div className="nm-input nm-input--md"><label className="nm-input__label">First name</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div>
+<div className="nm-input nm-input--md"><label className="nm-input__label">Last name</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div>
+<div className="nm-input nm-input--md"><label className="nm-input__label">Email address</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div>
+<div className="nm-input nm-input--md"><label className="nm-input__label">Phone number<span className="nm-input__optional">(optional)</span></label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div>
+</div>
+</div>
+</div></div>
+
+<p className="caption">Form at 480px, stacked.</p>
+
+</section>
+
+<section className="block" id="submit">
+
+## Submit button
+
+A form has **one submit button**, the primary action of the form.
+
+- The submit button is **always enabled**, even when the form is not complete.
+- When the form is incomplete or has invalid values, clicking the button **runs the validation** and shows why the form cannot be sent: every field that needs attention gets its own message, telling the user what to do.
+- Move the focus to the first field with an error, so that keyboard and screen reader users arrive where they have to act.
+- A **disabled submit button is not acceptable**. A disabled button gives no feedback, cannot be focused and is invisible to screen readers. See the [Disabled](/docs/v2/patterns/disabled#buttons) pattern.
+
+<div className="frm-frame" style={{width:'var(--size-layout-md)',maxWidth:'100%'}}><div style={{pointerEvents:'none'}}>
+<div className="frm">
+<p className="frm__note">All fields are required unless otherwise indicated.</p>
+<div className="frm__grid">
+<div className="nm-input nm-input--md nm-input--error"><label className="nm-input__label">First name</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /><span className="nm-input__icon-status"><Ic n="alert-circle" /></span></div><span className="nm-input__help">Enter your first name.</span></div>
+<div className="nm-input nm-input--md"><label className="nm-input__label">Last name</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="Rossi" tabIndex={-1} /></div></div>
+<div className="nm-input nm-input--md nm-input--error"><label className="nm-input__label">Email address</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="anna@" tabIndex={-1} /><span className="nm-input__icon-status"><Ic n="alert-circle" /></span></div><span className="nm-input__help">Enter a valid email address.</span></div>
+<div className="nm-input nm-input--md"><label className="nm-input__label">Phone number<span className="nm-input__optional">(optional)</span></label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div>
+</div>
+<div style={{display:'flex',marginTop:'var(--spacing-lg)'}}><button type="button" className="nm-button nm-button--primary nm-button--md" tabIndex={-1}>Continue</button></div>
+</div>
+</div></div>
+
+<p className="caption">The form after a click on Continue with two fields to fix: each one says what is wrong.</p>
+
+</section>
+
+<section className="block" id="do-dont">
+
+## Do and don't
+
+**Do**
+
+* Say at the beginning of the form whether the fields are required or optional, and mark only the exceptions.
+* Keep the same order of the fields in the two layouts.
+* Give less than half of the row to a field with a short value, and keep it on the row of the fields it goes with.
+* Group the related fields, such as the address, in a `fieldset` with a `legend`.
+
+**Don't**
+
+* Do not mark the required fields with an asterisk.
+* Do not disable the submit button: let it validate the form and explain what is missing.
+* Do not mark every field: if all of them have the same status, say it once.
+* Do not make the form wider than `--size-layout-xl`.
+* Do not change the width of single fields to match the length of their content.
+* Do not put too many fields on the same row: the form must stay easy to scan. The address example has three on each row.
+
+</section>

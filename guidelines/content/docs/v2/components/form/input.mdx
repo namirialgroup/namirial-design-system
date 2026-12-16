@@ -48,16 +48,6 @@ Consider another component when:
 - Users need to enter longer or multi-line content (use Textarea).
 - The value requires a specialised input pattern or interaction (e.g. Code, Search).
 
-**Required fields** <br/>
-Do not indicate required fields with an asterisk (*). Use the label “(required)” instead.
-
-If all or most fields in a form are mandatory, indicate this at the beginning of the form by using one of the following statements:
-
-- “All fields are required.”
-- “All fields are required unless otherwise indicated.”
-
-In forms where only some fields are optional, mark those fields with “(optional)”.
-
 </section>
 
 <section className="block" id="anatomy">
@@ -195,7 +185,7 @@ A trailing icon becomes an actual clear action once the field has a value — re
 
 ### Label
 
-`.nm-input__label` accepts an optional required or optional marker. Mark a field required only when the user must actively provide it — most fields don't need either marker.
+`.nm-input__label` accepts a “(required)” or an “(optional)” marker. Do not mark every field: the form says at its beginning whether its fields are required or optional, and only the exceptions carry a marker. Never use an asterisk. The rules are in the [Form pattern](/docs/v2/patterns/form#marking-required-and-optional-fields).
 
 <div className="example stacked">
   <div className="nm-input nm-input--md" style={{width:'280px'}}>
@@ -320,6 +310,18 @@ A phone field needs real behavior that a static example can't show: the country 
 
 - Give every compartment an accessible name (`aria-label`). A compartment that is not a native `<button>` needs `role="button"` and `tabIndex={0}`, and must respond to Enter and Space.
 - Keep the label above the whole group, never inside a compartment.
+
+</section>
+
+<section className="block" id="in-a-form">
+
+## In a form
+
+An input is usually part of a form. How to use it there is described in the [Form pattern](/docs/v2/patterns/form), not here:
+
+- [Marking required and optional fields](/docs/v2/patterns/form#marking-required-and-optional-fields): no asterisks, and when to use “(required)” and “(optional)”.
+- [Layout](/docs/v2/patterns/form#layout): maximum width, columns, the stacked layout and the [short fields](/docs/v2/patterns/form#exception-short-fields) such as a number or a postal code.
+- [Submit button](/docs/v2/patterns/form#submit-button): it stays enabled and validates the form.
 
 </section>
 

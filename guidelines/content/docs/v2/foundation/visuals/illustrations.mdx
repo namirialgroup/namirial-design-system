@@ -1,0 +1,162 @@
+---
+title: Illustrations
+description: The illustrations of the Namirial Design System, in light and dark, used in empty states and in messages that need a visual.
+---
+
+<p className="eyebrow">Visuals</p>
+
+<p className="lede">The illustrations are vector drawings in the brand greens, each on a rounded card. They accompany an <strong>empty state</strong> or a message that needs a visual, and they never replace its text. Each one has a <strong>light</strong> and a <strong>dark</strong> version.</p>
+
+<section className="block" id="specs">
+
+## Format
+
+| Property | Value |
+| --- | --- |
+| Format | SVG |
+| Size | `400×300` (4:3) |
+| Palette | Brand greens and neutrals |
+| Themes | Light and dark, one file each |
+
+The files are in `public/img/v2/`: `illustration-<name>-v2.svg` for light and `illustration-<name>-dark-v2.svg` for dark.
+
+</section>
+
+<section className="block" id="themes">
+
+## Light and dark
+
+In Figma the colours of the illustrations are variables of the **Theme** collection (`theme/visual/illustrations/illu-*`), which has a Light and a Dark mode. Most colours are the same in both modes. Only four change:
+
+| Figma variable | Used for | Light | Dark |
+| --- | --- | --- | --- |
+| `illu-background` | Card behind the drawing | `#FFFFFF` | `#3F423E` |
+| `illu-outline` | Outlines | `#010101` | `#0D0F0D` |
+| `illu-neutral-1` | Lightest neutral fill | `#EFF1DB` | `#D6D9B9` |
+| `illu-surface-5` | Dark grey surface | `#72736F` | `#62625F` |
+
+Use the version that matches the theme of the page. The `theme/visual/*` variables are not synced to the CSS yet, so the dark files are exported with these values already applied.
+
+</section>
+
+<section className="block" id="library">
+
+## Library
+
+Each pair shows the light version on the left and the dark version on the right.
+
+<div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(320px,1fr))',gap:'var(--spacing-lg)'}}>
+  <figure style={{margin:0}}>
+    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'var(--spacing-sm)'}}>
+      <img src="/img/v2/illustration-cades-1-v2.svg" alt="A person with a plus badge on a card. Light version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+      <img src="/img/v2/illustration-cades-1-dark-v2.svg" alt="A person with a plus badge on a card. Dark version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+    </div>
+    <figcaption className="caption">CAdES 1</figcaption>
+  </figure>
+  <figure style={{margin:0}}>
+    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'var(--spacing-sm)'}}>
+      <img src="/img/v2/illustration-cades-2-v2.svg" alt="A notebook with a person and a plus badge, with a CAdES label. Light version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+      <img src="/img/v2/illustration-cades-2-dark-v2.svg" alt="A notebook with a person and a plus badge, with a CAdES label. Dark version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+    </div>
+    <figcaption className="caption">CAdES 2</figcaption>
+  </figure>
+  <figure style={{margin:0}}>
+    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'var(--spacing-sm)'}}>
+      <img src="/img/v2/illustration-contacts-v2.svg" alt="An address book with a speech bubble, an envelope and a plus badge. Light version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+      <img src="/img/v2/illustration-contacts-dark-v2.svg" alt="An address book with a speech bubble, an envelope and a plus badge. Dark version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+    </div>
+    <figcaption className="caption">Contacts</figcaption>
+  </figure>
+  <figure style={{margin:0}}>
+    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'var(--spacing-sm)'}}>
+      <img src="/img/v2/illustration-designer-dark-mode-v2.svg" alt="A folder with a document and a text field. Light version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+      <img src="/img/v2/illustration-designer-dark-mode-dark-v2.svg" alt="A folder with a document and a text field. Dark version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+    </div>
+    <figcaption className="caption">Designer Dark Mode</figcaption>
+  </figure>
+  <figure style={{margin:0}}>
+    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'var(--spacing-sm)'}}>
+      <img src="/img/v2/illustration-document-visibility-v2.svg" alt="A document with an eye. Light version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+      <img src="/img/v2/illustration-document-visibility-dark-v2.svg" alt="A document with an eye. Dark version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+    </div>
+    <figcaption className="caption">Document Visibility</figcaption>
+  </figure>
+  <figure style={{margin:0}}>
+    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'var(--spacing-sm)'}}>
+      <img src="/img/v2/illustration-email-verification-v2.svg" alt="An open envelope with a document and a check badge. Light version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+      <img src="/img/v2/illustration-email-verification-dark-v2.svg" alt="An open envelope with a document and a check badge. Dark version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+    </div>
+    <figcaption className="caption">Email Verification</figcaption>
+  </figure>
+  <figure style={{margin:0}}>
+    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'var(--spacing-sm)'}}>
+      <img src="/img/v2/illustration-sent-envelope-v2.svg" alt="A window with an envelope and a check badge. Light version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+      <img src="/img/v2/illustration-sent-envelope-dark-v2.svg" alt="A window with an envelope and a check badge. Dark version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+    </div>
+    <figcaption className="caption">Sent Envelope</figcaption>
+  </figure>
+  <figure style={{margin:0}}>
+    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'var(--spacing-sm)'}}>
+      <img src="/img/v2/illustration-envelope-v2.svg" alt="An open envelope with a document and a shield with a check. Light version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+      <img src="/img/v2/illustration-envelope-dark-v2.svg" alt="An open envelope with a document and a shield with a check. Dark version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+    </div>
+    <figcaption className="caption">Envelope</figcaption>
+  </figure>
+  <figure style={{margin:0}}>
+    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'var(--spacing-sm)'}}>
+      <img src="/img/v2/illustration-error-v2.svg" alt="A window with a warning triangle. Light version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+      <img src="/img/v2/illustration-error-dark-v2.svg" alt="A window with a warning triangle. Dark version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+    </div>
+    <figcaption className="caption">Error</figcaption>
+  </figure>
+  <figure style={{margin:0}}>
+    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'var(--spacing-sm)'}}>
+      <img src="/img/v2/illustration-password-v2.svg" alt="A password field with a padlock and a check badge. Light version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+      <img src="/img/v2/illustration-password-dark-v2.svg" alt="A password field with a padlock and a check badge. Dark version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+    </div>
+    <figcaption className="caption">Password</figcaption>
+  </figure>
+  <figure style={{margin:0}}>
+    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'var(--spacing-sm)'}}>
+      <img src="/img/v2/illustration-request-list-v2.svg" alt="A list of rows with a pie chart and approve and reject buttons. Light version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+      <img src="/img/v2/illustration-request-list-dark-v2.svg" alt="A list of rows with a pie chart and approve and reject buttons. Dark version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+    </div>
+    <figcaption className="caption">Request List</figcaption>
+  </figure>
+  <figure style={{margin:0}}>
+    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'var(--spacing-sm)'}}>
+      <img src="/img/v2/illustration-search-v2.svg" alt="A window with a magnifying glass. Light version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+      <img src="/img/v2/illustration-search-dark-v2.svg" alt="A window with a magnifying glass. Dark version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+    </div>
+    <figcaption className="caption">Search</figcaption>
+  </figure>
+  <figure style={{margin:0}}>
+    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'var(--spacing-sm)'}}>
+      <img src="/img/v2/illustration-statistic-v2.svg" alt="A bar chart with a growth arrow and a pie chart. Light version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+      <img src="/img/v2/illustration-statistic-dark-v2.svg" alt="A bar chart with a growth arrow and a pie chart. Dark version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+    </div>
+    <figcaption className="caption">Statistic</figcaption>
+  </figure>
+  <figure style={{margin:0}}>
+    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'var(--spacing-sm)'}}>
+      <img src="/img/v2/illustration-templates-v2.svg" alt="An archive box with documents and a shield with a check. Light version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+      <img src="/img/v2/illustration-templates-dark-v2.svg" alt="An archive box with documents and a shield with a check. Dark version." width="400" height="300" style={{width:'100%',height:'auto'}} />
+    </div>
+    <figcaption className="caption">Templates</figcaption>
+  </figure>
+</div>
+
+</section>
+
+<section className="block" id="usage">
+
+## Usage
+
+* Use **one** illustration per empty state, above its title and text. Choose the one that matches the subject of the page.
+* Show it at `400×300` or scaled down in proportion. Do not crop it and do not stretch it.
+* Switch the version with the theme: light illustration in light theme, dark illustration in dark theme.
+* The illustration is decoration. In the page give it an empty `alt` (`alt=""`), so that screen readers skip it, and let the title and the text say what is happening.
+* Do not use it instead of an [icon](/docs/v2/foundation/icons), inside a button or in a dense list.
+* Do not recolour it and do not redraw it: use the SVG files.
+
+</section>
