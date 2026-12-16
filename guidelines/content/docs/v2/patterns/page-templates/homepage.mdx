@@ -1,0 +1,41 @@
+---
+title: Homepage
+---
+
+import { PageTemplate } from '@/components/nm/page-template';
+
+<p className="eyebrow">Patterns · Page templates</p>
+
+<p className="lede">The homepage is the <strong>first page of a product</strong>, the one the user lands on after signing in. All the other pages of the product follow the [Inner page](/docs/v2/patterns/page-templates/inner-page).</p>
+
+<Callout type="info">
+  Call this page **Homepage**, in the sidenav and in the title. One of our products is named Dashboard, and using the same word for the first page would create confusion.
+</Callout>
+
+<section className="block" id="anatomy">
+
+## Anatomy
+
+The page has the same four parts as an [Inner page](/docs/v2/patterns/page-templates/inner-page#anatomy). What changes is the background: the homepage is the only page that uses the <strong>body background</strong>, the soft variant, behind the header and the content.
+
+<PageTemplate variant="home" marked height={460} label="The homepage: the sidenav on the left with the Homepage item active, the user block at the top right, the header with the title and the content with a few cards, all on the soft background." />
+
+1. **Sidenav.** Logo, section labels, items and groups. The Homepage item is the active one.
+2. **User block.** Name, role and avatar at the top right of the content area.
+3. **Header.** The title "Homepage", left aligned.
+4. **Content.** Cards and other blocks sit on the background. Anything that is not a card goes inside one, so that it stays readable over the image.
+
+</section>
+
+<section className="block" id="background">
+
+## Background
+
+The image sits behind the whole page and changes with the theme. Inner pages and Workspaces never use it: they use `--theme-background-secondary`. See [Body background](/docs/v2/patterns/body-background) for the variants.
+
+<div className="pt-pair">
+  <div><PageTemplate variant="home" height={460} theme="light" label="Homepage: the sidenav with the Homepage item active, the user block, and a few cards on the soft background." /><p className="caption">Light</p></div>
+  <div><PageTemplate variant="home" height={460} theme="dark" label="Homepage: the sidenav with the Homepage item active, the user block, and a few cards on the soft background." /><p className="caption">Dark</p></div>
+</div>
+
+</section>

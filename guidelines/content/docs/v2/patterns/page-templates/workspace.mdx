@@ -1,0 +1,51 @@
+---
+title: Workspace
+description: A page that works as a self-contained area, with its own navigation in place of the main sidenav.
+---
+
+import { PageTemplate } from '@/components/nm/page-template';
+
+<p className="eyebrow">Patterns · Page templates</p>
+
+<p className="lede">A workspace is a page that works as a <strong>self-contained area</strong>. It brings its own navigation in place of the main sidenav, so it is not tied to a depth level like the [Inner page](/docs/v2/patterns/page-templates/inner-page) templates.</p>
+
+<section className="block" id="overview">
+
+## Overview
+
+### When to use
+
+- For an area where the user works on one item for a while and moves between its sections, such as the processing of a request.
+- When the sections of the area need a navigation of their own that would not fit in the main sidenav.
+
+### When not to use
+
+- For a page reached from the main sidenav that follows the usual hierarchy: use the [Inner page](/docs/v2/patterns/page-templates/inner-page).
+
+</section>
+
+<section className="block" id="anatomy">
+
+## Anatomy
+
+<PageTemplate variant="4" height={540} label="Workspace page: the sidenav starts with Back to main and has no collapse control; the header and the content belong to the page." />
+
+1. **Sidenav included in the template.** The workspace menu takes the place of the main sidenav. It lists labelled sections, items and groups, and the active item matches the page being shown.
+2. **Back to main.** At the top of the menu. It is the only back control: the header has no back arrow.
+3. **No collapse control.** The menu is the only way to navigate inside the workspace, so it stays open and the collapse button of the main sidenav is not present.
+
+The header (title with status and timer, secondary line, current page row with its actions) and the content are **not defined by the template**: they belong to the page.
+
+</section>
+
+<section className="block" id="accessibility">
+
+## Accessibility
+
+- The workspace menu is a `<nav>` with an `aria-label` that names the area, and it follows the rules of the [Sidenav](/docs/v2/components/navigation/sidenav#accessibility).
+- "Back to main" is the first control of the menu, so it is the first one reached with the Tab key. It is a link, because it goes to a page.
+- Because the header has no back control, the way out of the area is always "Back to main": do not add a second one.
+- The title is the only `<h1>` of the page. The status and the timer next to it are text, not only a color or an icon.
+- The header and the content follow the same rules as the [Inner page](/docs/v2/patterns/page-templates/inner-page#accessibility).
+
+</section>

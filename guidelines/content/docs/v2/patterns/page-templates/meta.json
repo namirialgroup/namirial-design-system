@@ -1,0 +1,9 @@
+{
+  "title": "Page templates",
+  "pages": [
+    "public-page",
+    "homepage",
+    "inner-page",
+    "workspace"
+  ]
+}

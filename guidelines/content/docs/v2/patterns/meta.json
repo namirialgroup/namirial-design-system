@@ -4,7 +4,7 @@
   "pages": [
     "index",
     "body-background",
-    "headings",
+    "page-templates",
     "list-table-filters",
     "form",
     "wizard",

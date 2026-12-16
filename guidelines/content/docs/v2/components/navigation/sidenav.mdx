@@ -73,7 +73,7 @@ A 40×40 ghost icon-only button, absolutely positioned on the right edge of the 
 
 ## Back to main
 
-**Back to main** is not part of every sidenav. Use it only in a **deeper** sidenav, when the user is inside a section and the panel shows that section's items: it takes the user back to the main sidenav. In a top-level sidenav it is not shown.
+**Back to main** is not part of every sidenav. Use it only in a **deeper** sidenav, when the user is inside a section and the panel shows that section's items: it takes the user back to the main sidenav. In a top-level sidenav it is not shown. For when a section gets a navigation of its own, see the [Sidenav pattern](/docs/v2/patterns/sidenav#own-navigation).
 
 It is a [Button](/docs/v2/components/actions/button) ghost, `md`, with a 24px arrow icon: `224×40` in the expanded view, icon-only `40×40` with an `aria-label` in the collapsed view.
 
@@ -90,7 +90,7 @@ It is a [Button](/docs/v2/components/actions/button) ghost, `md`, with a 24px ar
 
 ## Nav item
 
-A row `40px` high with a `32px` content row inside: a 4×24 **indicator** slot, a 24px **icon**, the **label**, and on the right an optional chevron and add-ons. Gap `--spacing-xs` (8px), radius `--radius-xs` (10px). The label is 16px, SemiBold, and Bold when selected.
+A row `40px` high with a `32px` content row inside: a 4×24 **indicator** slot, a 24px **icon**, the **label**, and on the right an optional chevron and add-ons. Gap `--spacing-xs` (8px), radius `--radius-xs` (10px). The label is 16px, SemiBold, and Bold when selected. A label that does not fit is truncated with an ellipsis, and the full text stays in the accessible name. Keep the labels short: see [Sidenav pattern](/docs/v2/patterns/sidenav#first-level).
 
 ### States
 
