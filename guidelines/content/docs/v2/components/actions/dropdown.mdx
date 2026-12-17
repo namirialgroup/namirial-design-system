@@ -5,7 +5,7 @@ description: A dropdown list
 
 Dropdowns are ideal when you have multiple options to choose from: hovering or clicking on the trigger reveals a menu that allows you to select an option and execute the relevant action.
 
-The component supports two selection modes: **single select**, which highlights the active option with a left-edge indicator bar, and **multi select**, which uses a checkbox per item. Both modes support disabled options and a separator to group related items.
+The component supports two selection modes: **single select**, which highlights the active option with a left-edge indicator bar, and **multi select**, which uses a checkbox per item. Both modes support a separator to group related items.
 
 <section className="block" id="dark">
 
@@ -24,9 +24,11 @@ All dropdown tokens are remapped under `data-theme="light"` and `data-theme="dar
         <div className="nm-dropdown__item is-selected" role="option" aria-selected="true">
           <span className="nm-dropdown__item-label">Option two — selected</span>
         </div>
-        <hr className="nm-dropdown__separator" />
-        <div className="nm-dropdown__item nm-dropdown__item--disabled" role="option" aria-disabled="true">
-          <span className="nm-dropdown__item-label">Option three — disabled</span>
+        <div className="nm-dropdown__item" role="option">
+          <span className="nm-dropdown__item-label">Option three</span>
+        </div>
+        <div className="nm-dropdown__item" role="option">
+          <span className="nm-dropdown__item-label">Option four</span>
         </div>
       </div>
     </div>
@@ -41,9 +43,11 @@ All dropdown tokens are remapped under `data-theme="light"` and `data-theme="dar
         <div className="nm-dropdown__item is-selected" role="option" aria-selected="true">
           <span className="nm-dropdown__item-label">Option two — selected</span>
         </div>
-        <hr className="nm-dropdown__separator" />
-        <div className="nm-dropdown__item nm-dropdown__item--disabled" role="option" aria-disabled="true">
-          <span className="nm-dropdown__item-label">Option three — disabled</span>
+        <div className="nm-dropdown__item" role="option">
+          <span className="nm-dropdown__item-label">Option three</span>
+        </div>
+        <div className="nm-dropdown__item" role="option">
+          <span className="nm-dropdown__item-label">Option four</span>
         </div>
       </div>
     </div>

@@ -59,7 +59,7 @@ Page items are **separate boxes with a gap between them**, and their shape depen
 | Hover | `--nm-dropdown-item-hover-bg` | same color as the fill | `--theme-foreground`, SemiBold |
 | Selected | `--nm-dropdown-item-active-bg` | `--nm-dropdown-item-active-fg` | `--nm-dropdown-item-active-fg`, SemiBold |
 
-Exactly **one** page is selected at any time, and only one page is hovered. Focus is only the [focus ring](/docs/v2/accessibility#focus-ring).
+Exactly **one** page is selected at any time, and only one page is hovered. Focus is only the [focus ring](/docs/v2/accessibility/focus-ring).
 
 </section>
 
@@ -149,7 +149,7 @@ Every color comes from a theme or dropdown-item token, so the pager switches wit
 - The first, previous, next and last buttons are icon-only: they need `aria-label="First page"`, `"Previous page"`, `"Next page"`, `"Last page"`, with the icons `aria-hidden`.
 - The text "1-10 of 100" is in a region with `aria-live="polite"`, so a screen reader announces the new range after a change.
 - "Rows per page" is a [Select](/docs/v2/components/form/select) with its label associated.
-- Keyboard: Tab and Shift+Tab move through the items and Enter activates them, with no roving focus. The [focus ring](/docs/v2/accessibility#focus-ring) is visible on every item.
+- Keyboard: Tab and Shift+Tab move through the items and Enter activates them, with no roving focus. The [focus ring](/docs/v2/accessibility/focus-ring) is visible on every item.
 - The selected page never relies on color alone: it also has a border and a SemiBold label.
 
 </section>

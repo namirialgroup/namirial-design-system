@@ -106,7 +106,7 @@ A row `40px` high with a `32px` content row inside: a 4×24 **indicator** slot, 
 
 Only **one** item is selected and only **one** is hovered at any time, in the whole panel. The indicator sits `8px` from the left edge of an item and `12px` from the left edge of a sub-item, in absolute position so the layout never jumps. It is **one element** that changes shape from state to state, with a `0.3s` transition: a small dot on hover, a line when selected. It exists so that hover and selection never rely on color alone. Respect `prefers-reduced-motion` and drop the transition.
 
-Focus is only the ring: see the [focus ring](/docs/v2/accessibility#focus-ring). The sidenav never shows a disabled item.
+Focus is only the ring: see the [focus ring](/docs/v2/accessibility/focus-ring). The sidenav never shows a disabled item.
 
 ### Items with children
 
@@ -218,7 +218,7 @@ Every color comes from a theme or dropdown-item token, so the panel switches wit
 - The indicator, the decorative icons and the chevron are `aria-hidden`.
 - The collapse toggle has `aria-expanded` and an `aria-label` that says the action ("Collapse menu", "Expand menu").
 - In the collapsed view every icon-only item keeps its full name in `aria-label`. The flyout closes with Escape and the focus goes back to the parent.
-- Keyboard: Tab and Shift+Tab, with no roving focus. The [focus ring](/docs/v2/accessibility#focus-ring) is visible on every item.
+- Keyboard: Tab and Shift+Tab, with no roving focus. The [focus ring](/docs/v2/accessibility/focus-ring) is visible on every item.
 - Hover and selection never rely on color alone: the indicator changes shape too.
 - Status icons used as add-ons need a text equivalent.
 

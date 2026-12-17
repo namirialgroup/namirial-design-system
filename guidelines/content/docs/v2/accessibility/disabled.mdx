@@ -1,0 +1,108 @@
+---
+title: Disabled
+description: Why Namirial controls are never disabled with the native attribute, and what to use to tell the user that something is not available.
+---
+
+import { Ic } from '@/components/nm/icon';
+
+<p className="eyebrow">Accessibility</p>
+
+<p className="lede">The design system does not use the native <code>disabled</code> attribute on interactive elements. A disabled control cannot tell the user <strong>why</strong> it is not available or <strong>what to do</strong> to make it available. This page explains the rule and the alternatives.</p>
+
+<section className="block" id="why">
+
+## Why not disabled
+
+| | Native `disabled` | Enabled, with an explanation |
+|---|---|---|
+| **Keyboard** | Removed from the tab order: keyboard and screen reader users skip it and may never know it exists. | Stays in the tab order and can be activated. |
+| **Screen reader** | Announces the state ("dimmed"), never the reason. See WCAG 3.3.2 and 4.1.2. | Announces the control, then the message it moves the focus to. |
+| **Explanation** | Cannot be attached: the element never receives focus, and many browsers fire no hover events on it. | A message or a tooltip, reachable with keyboard, touch and mouse. |
+| **Form value** | A disabled field is not submitted with the form. | A read-only field is submitted. |
+| **Contrast** | The usual disabled look is hard to read for people with low vision. | Normal contrast for label and value. |
+
+<Callout type="warning">
+  Hiding a disabled control from assistive technology, for example with <span style={{whiteSpace:'nowrap'}}>`aria-hidden="true"`</span>, removes the noise but also the information the user is looking for: that the control exists and why it cannot be used.
+</Callout>
+
+</section>
+
+<section className="block" id="rule">
+
+## The rule
+
+- **Never use the native `disabled` attribute** on buttons, inputs, selects, radios, checkboxes, toggles or links.
+- If a value is visible but cannot be changed, use **read-only**.
+- If an action cannot be completed, keep the control **enabled** and explain what is missing or what to do when the user activates it. This holds for every control, inside a form or not, for example a menu item or a row action.
+- The only alternative is to **not show** the control until it is available (see [Show it when it is available](#show-when-available)).
+- Whatever the state, the user must be able to find out the **reason** and the **next step** with the keyboard and with a screen reader, not only with the mouse.
+- Never rely on a lighter colour alone to signal that something is not available.
+- Never use `aria-disabled` to get the same look as a disabled control, and never hide a control from assistive technology to avoid the announcement.
+
+This is a design system decision, not a legal requirement: a native disabled control is not by itself a failure of WCAG, which exempts inactive components from the minimum contrast (1.4.3). The rule exists because the native attribute cannot satisfy the points below.
+
+</section>
+
+<section className="block" id="buttons">
+
+## Buttons and other actions
+
+Namirial buttons never have a disabled look, and the same applies to any action: menu items, row actions, links. A control that looks clickable but cannot act is a dead end: the user does not know what is wrong.
+
+- Keep the control **enabled**.
+- On activation, explain what must change or what to do: an inline error on the field, a summary at the top of the form, or a message or toast for actions outside a form. The message always states the reason and the next step.
+- Move the focus to the explanation, or to the first field in error, so that a screen reader reads it as well.
+
+For the submit button of a form, see [Submit button](/docs/v2/patterns/form#submit-button).
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{flexDirection:'column',gap:'16px',pointerEvents:'none'}}><div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'12px'}}><div className="nm-tooltip nm-tooltip--top"><span className="nm-tooltip__text">Complete the form.</span></div><button className="nm-button nm-button--primary nm-button--md">Submit</button></div></div><div className="desc">The button stays enabled. A tooltip says what is missing, on hover and on keyboard focus.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{pointerEvents:'none'}}><button className="nm-button nm-button--primary nm-button--md" disabled style={{opacity:0.4,cursor:'not-allowed'}}>Submit</button></div><div className="desc">Dimmed, out of the tab order, silent for a screen reader. The user cannot tell why, or what to do.</div></div>
+</div>
+
+</section>
+
+<section className="block" id="show-when-available">
+
+## Show it when it is available
+
+A control can be **absent** instead of disabled, when its availability follows an obvious condition and there is nothing to explain.
+
+- The send button of a chat appears when the user types the first character.
+- The "Resend code" action of a one-time password appears when it can be used again. Until then, show a visible text that says when, for example "You can request a new code in 30 seconds".
+
+When you use this exception:
+
+- The control **does not exist** until the condition is met: it is not rendered, rather than hidden only visually, so it is not in the tab order and is not announced.
+- If the user may wonder where the control is, as with the code that cannot be resent yet, write the **reason** in visible text in its place.
+- If the condition is not obvious, or the user can ask for the action in another way, do not hide the control: keep it enabled and explain it on activation.
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{pointerEvents:'none'}}><p style={{margin:0,color:'var(--theme-foreground-muted)'}}>You can request a new code in 30 seconds.</p></div><div className="desc">While the action is not available it does not exist, and visible text says when it will be.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{pointerEvents:'none'}}><button className="nm-button nm-button--secondary nm-button--md" disabled style={{opacity:0.4,cursor:'not-allowed'}}>Resend code</button></div><div className="desc">A dimmed "Resend code" with no countdown leaves the user waiting without knowing for how long.</div></div>
+</div>
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{flexDirection:'column',gap:'16px',pointerEvents:'none'}}><div style={{display:'flex',gap:'8px',alignItems:'center'}}><div className="nm-input nm-input--md" style={{width:'288px'}}><div className="nm-input__container"><input className="nm-input__field" placeholder="Write a message" tabIndex={-1} /></div></div></div><span style={{color:'var(--theme-foreground-muted)',display:'flex'}}><Ic n="arrow-down" s={20} /></span><div style={{display:'flex',gap:'8px',alignItems:'center'}}><div className="nm-input nm-input--md" style={{width:'240px'}}><div className="nm-input__container"><input className="nm-input__field" defaultValue="See you at 10" tabIndex={-1} /></div></div><button className="nm-button nm-button--accent nm-button--icon-only nm-button--md" aria-label="Send"><Ic n="send" /></button></div></div><div className="desc">The send button appears when the user types the first character. Before that, it does not exist.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{flexDirection:'column',gap:'16px',pointerEvents:'none'}}><div style={{display:'flex',gap:'8px',alignItems:'center'}}><div className="nm-input nm-input--md" style={{width:'240px'}}><div className="nm-input__container"><input className="nm-input__field" placeholder="Write a message" tabIndex={-1} /></div></div><button className="nm-button nm-button--accent nm-button--icon-only nm-button--md" aria-label="Send" disabled style={{opacity:0.4,cursor:'not-allowed'}}><Ic n="send" /></button></div><span style={{color:'var(--theme-foreground-muted)',display:'flex'}}><Ic n="arrow-down" s={20} /></span><div style={{display:'flex',gap:'8px',alignItems:'center'}}><div className="nm-input nm-input--md" style={{width:'240px'}}><div className="nm-input__container"><input className="nm-input__field" defaultValue="See you at 10" tabIndex={-1} /></div></div><button className="nm-button nm-button--accent nm-button--icon-only nm-button--md" aria-label="Send"><Ic n="send" /></button></div></div><div className="desc">A dimmed button that is always there adds a control the user cannot use yet.</div></div>
+</div>
+
+</section>
+
+<section className="block" id="fields">
+
+## Fields: input, textarea, select, radio, checkbox and toggle
+
+Fields never have a disabled look either. When the value can be read but not changed, use the **read-only** state of the component, for example `nm-input--readonly`.
+
+- The value stays legible and keeps the normal contrast.
+- The field stays in the tab order, so keyboard and screen reader users can reach it and read the value.
+- The value is **submitted** with the form.
+- Say **why** the value cannot be changed, in the helper text or in the label, for example "Set by your administrator".
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{flexDirection:'column',alignItems:'stretch',gap:'8px',pointerEvents:'none'}}><div className="nm-input nm-input--md nm-input--readonly"><label className="nm-input__label">Company</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="Namirial S.p.A." readOnly tabIndex={-1} /></div></div><p style={{margin:0,color:'var(--theme-foreground-muted)'}}>Set by your administrator. Contact them to change it.</p></div><div className="desc">Use the read-only state: the value stays legible, reachable and submitted, and the reason is written next to it.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{flexDirection:'column',alignItems:'stretch',pointerEvents:'none'}}><div style={{opacity:0.4}}><div className="nm-input nm-input--md"><label className="nm-input__label">Company</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="Namirial S.p.A." disabled tabIndex={-1} /></div></div></div></div><div className="desc">A dimmed field is hard to read, skipped by the keyboard and not submitted with the form.</div></div>
+</div>
+
+</section>
