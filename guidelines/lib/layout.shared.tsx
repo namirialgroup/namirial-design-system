@@ -9,6 +9,7 @@ const mainSections = [
   { text: 'Components', section: 'components' },
   { text: 'Foundation', section: 'foundation' },
   { text: 'Patterns', section: 'patterns' },
+  { text: 'Asset download', section: 'asset-download' },
 ];
 
 export function baseOptions(): BaseLayoutProps {
