@@ -444,7 +444,7 @@
   --theme-focus-2: var(--palette-focus-300);
   --theme-shadow: color-mix(in srgb, var(--palette-surface-950) 70%, transparent);
   --theme-shadow-layout: color-mix(in srgb, var(--palette-surface-950) 80%, transparent);
-  --theme-blanket: color-mix(in srgb, var(--palette-surface-950) 70%, transparent);
+  --theme-blanket: color-mix(in srgb, var(--palette-surface-950) 80%, transparent);
 }
 
 :root {

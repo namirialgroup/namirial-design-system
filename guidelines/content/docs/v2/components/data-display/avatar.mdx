@@ -80,8 +80,8 @@ Five sizes, set with a modifier. **`md` is the default**: omit the modifier. The
 - **`xs` and `sm`** are for dense places such as table rows, lists and similar compact layouts, where the avatar sits next to a name.
 
 <div className="example stacked" style={{alignItems:'flex-start'}}>
-  <div style={{display:'flex',alignItems:'center',gap:'8px',fontFamily:'var(--font-family)',fontSize:'14px'}}><span className="avt avt--xs avt--readonly" aria-hidden="true">AM</span><span>Alex Morgan</span></div>
-  <div style={{display:'flex',alignItems:'center',gap:'8px',fontFamily:'var(--font-family)',fontSize:'14px'}}><span className="avt avt--sm avt--readonly" aria-hidden="true">AM</span><span>Alex Morgan</span></div>
+  <div style={{display:'flex',alignItems:'center',gap:'8px',fontFamily:'var(--font-family)',fontSize:'14px'}}><span className="avt avt--xs avt--readonly" aria-hidden="true">ST</span><span>Sam Taylor</span></div>
+  <div style={{display:'flex',alignItems:'center',gap:'8px',fontFamily:'var(--font-family)',fontSize:'14px'}}><span className="avt avt--sm avt--readonly" aria-hidden="true">ST</span><span>Sam Taylor</span></div>
 </div>
 
 <p className="caption">In a row, next to the name: the avatar is read-only because it only identifies the person.</p>
@@ -123,24 +123,24 @@ The user menu puts the name, the organization and the role to the left of the av
 <div className="example stacked" style={{alignItems:'flex-end'}}>
   <div className="avt-user">
     <div className="avt-user__text">
-      <span className="avt-user__name">Alex Morgan</span>
+      <span className="avt-user__name">Sam Taylor</span>
       <span className="avt-user__role"><strong>Organization 1:</strong> Admin<button type="button" className="avt-user__switch" aria-label="Switch organization or role" tabIndex={-1} style={{pointerEvents:'none'}}><Ic n="square-pen" s={16} /></button></span>
     </div>
-    <button type="button" className="avt" aria-label="Open the user menu" tabIndex={-1} style={{pointerEvents:'none'}}>AM</button>
+    <button type="button" className="avt" aria-label="Open the user menu" tabIndex={-1} style={{pointerEvents:'none'}}>ST</button>
   </div>
   <div className="avt-user">
     <div className="avt-user__text">
-      <span className="avt-user__name">Alex Morgan</span>
+      <span className="avt-user__name">Sam Taylor</span>
       <span className="avt-user__role"><strong>Organization 1:</strong> Admin<button type="button" className="avt-user__switch" aria-label="Switch organization or role" tabIndex={-1} style={{pointerEvents:'none'}}><Ic n="square-pen" s={16} /></button></span>
     </div>
-    <button type="button" className="avt avt--hover" aria-label="Hover state" tabIndex={-1} style={{pointerEvents:'none'}}>AM</button>
+    <button type="button" className="avt avt--hover" aria-label="Hover state" tabIndex={-1} style={{pointerEvents:'none'}}>ST</button>
   </div>
   <div className="avt-user">
     <div className="avt-user__text">
-      <span className="avt-user__name">Alex Morgan</span>
+      <span className="avt-user__name">Sam Taylor</span>
       <span className="avt-user__role"><strong>Organization 1:</strong> Admin<button type="button" className="avt-user__switch" aria-label="Switch organization or role" tabIndex={-1} style={{pointerEvents:'none'}}><Ic n="square-pen" s={16} /></button></span>
     </div>
-    <button type="button" className="avt avt--active" aria-label="Active state" tabIndex={-1} style={{pointerEvents:'none'}}>AM</button>
+    <button type="button" className="avt avt--active" aria-label="Active state" tabIndex={-1} style={{pointerEvents:'none'}}>ST</button>
   </div>
 </div>
 
