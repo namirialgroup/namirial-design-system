@@ -16,6 +16,8 @@ export const um = {
   item: {display:'flex',alignItems:'center',gap:'var(--spacing-md)',padding:'var(--spacing-md) var(--spacing-lg)',backgroundColor:'var(--theme-background)',fontSize:'var(--font-size-md)',fontWeight:'var(--font-weight-semibold)',lineHeight:'var(--font-line-height-regular)'},
   grow: {flex:1},
 };
+export const umHover = {...um.item, position:'relative', backgroundColor:'var(--nm-dropdown-item-hover-bg)'};
+export const umDot = {position:'absolute',left:'var(--spacing-2xs)',top:'50%',width:'var(--size-element-3xs)',height:'var(--size-element-3xs)',transform:'translateY(-50%)',borderRadius:'var(--radius-5xs)',backgroundColor:'var(--nm-dropdown-item-active-fg)'};
 export const umAccount = {...um.item, backgroundColor:'var(--theme-background-secondary)'};
 export const Pair = ({kind, children}) => {
   const frame = {
@@ -193,6 +195,17 @@ The panel has two parts:
 | User info | Color / style | `--theme-foreground-secondary`, `--font-size-sm` (14px) / Regular |
 | Link row | Padding / gap | `--spacing-md` (16px) vertical and `--spacing-lg` (24px) horizontal / `--spacing-md` (16px) |
 | Link row | Color / style | `--theme-foreground`, `--font-size-md` (16px) / SemiBold, 24px icons |
+| Link row, hover | Fill / indicator | `--nm-dropdown-item-hover-bg` / `--nm-dropdown-item-active-fg`, `--size-element-3xs` (4px) dot, `--radius-5xs` |
+
+On **hover**, a link row behaves like an item of the [Dropdown](/docs/v2/components/actions/dropdown): the fill changes to the hover color and a small dot appears at the start of the row. The text is already SemiBold, so it does not change. The last row, **Manage Namirial User Account**, follows the same rule.
+
+<Pair kind="menu">
+  <div style={um.panel}>
+    <div style={um.item}><Ic n="settings" s={24} /><span style={um.grow}>Settings</span></div>
+    <div style={umHover}><span style={umDot} aria-hidden="true"></span><Ic n="clipboard-check" s={24} /><span style={um.grow}>Diagnostics</span></div>
+    <div style={um.item}><Ic n="message-circle-question" s={24} /><span style={um.grow}>Technical support</span><Ic n="external-link" s={24} /></div>
+  </div>
+</Pair>
 
 </section>
 

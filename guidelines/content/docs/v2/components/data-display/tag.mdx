@@ -138,16 +138,38 @@ Every tag color switches with the theme, as in Figma: `--nm-tag-bg` and `--nm-ta
     <div className="theme-label">Light <span>data-theme="light"</span></div>
     <div className="theme-frame">
       <span className="nm-tag nm-tag--primary"><span className="nm-tag__label">Primary</span></span>
-      <span className="nm-tag nm-tag--accent"><span className="nm-tag__label">Accent</span><button className="nm-tag__remove" aria-label="Remove" tabIndex={-1}><Ic n="x" s={12} /></button></span>
+      <span className="nm-tag nm-tag--secondary"><span className="nm-tag__label">Secondary</span></span>
+      <span className="nm-tag nm-tag--accent"><span className="nm-tag__label">Accent</span></span>
+      <span className="nm-tag nm-tag--info"><span className="nm-tag__label">Info</span></span>
+      <span className="nm-tag nm-tag--positive"><span className="nm-tag__label">Positive</span></span>
       <span className="nm-tag nm-tag--negative"><span className="nm-tag__label">Negative</span></span>
+      <span className="nm-tag nm-tag--warning"><span className="nm-tag__label">Warning</span></span>
+      <span className="nm-tag nm-tag--primary"><span className="nm-tag__label">Primary</span><button className="nm-tag__remove" aria-label="Remove" tabIndex={-1}><Ic n="x" s={12} /></button></span>
+      <span className="nm-tag nm-tag--secondary"><span className="nm-tag__label">Secondary</span><button className="nm-tag__remove" aria-label="Remove" tabIndex={-1}><Ic n="x" s={12} /></button></span>
+      <span className="nm-tag nm-tag--accent"><span className="nm-tag__label">Accent</span><button className="nm-tag__remove" aria-label="Remove" tabIndex={-1}><Ic n="x" s={12} /></button></span>
+      <span className="nm-tag nm-tag--info"><span className="nm-tag__label">Info</span><button className="nm-tag__remove" aria-label="Remove" tabIndex={-1}><Ic n="x" s={12} /></button></span>
+      <span className="nm-tag nm-tag--positive"><span className="nm-tag__label">Positive</span><button className="nm-tag__remove" aria-label="Remove" tabIndex={-1}><Ic n="x" s={12} /></button></span>
+      <span className="nm-tag nm-tag--negative"><span className="nm-tag__label">Negative</span><button className="nm-tag__remove" aria-label="Remove" tabIndex={-1}><Ic n="x" s={12} /></button></span>
+      <span className="nm-tag nm-tag--warning"><span className="nm-tag__label">Warning</span><button className="nm-tag__remove" aria-label="Remove" tabIndex={-1}><Ic n="x" s={12} /></button></span>
     </div>
   </div>
   <div className="theme-card" data-theme="dark">
     <div className="theme-label">Dark <span>data-theme="dark"</span></div>
     <div className="theme-frame">
       <span className="nm-tag nm-tag--primary"><span className="nm-tag__label">Primary</span></span>
-      <span className="nm-tag nm-tag--accent"><span className="nm-tag__label">Accent</span><button className="nm-tag__remove" aria-label="Remove" tabIndex={-1}><Ic n="x" s={12} /></button></span>
+      <span className="nm-tag nm-tag--secondary"><span className="nm-tag__label">Secondary</span></span>
+      <span className="nm-tag nm-tag--accent"><span className="nm-tag__label">Accent</span></span>
+      <span className="nm-tag nm-tag--info"><span className="nm-tag__label">Info</span></span>
+      <span className="nm-tag nm-tag--positive"><span className="nm-tag__label">Positive</span></span>
       <span className="nm-tag nm-tag--negative"><span className="nm-tag__label">Negative</span></span>
+      <span className="nm-tag nm-tag--warning"><span className="nm-tag__label">Warning</span></span>
+      <span className="nm-tag nm-tag--primary"><span className="nm-tag__label">Primary</span><button className="nm-tag__remove" aria-label="Remove" tabIndex={-1}><Ic n="x" s={12} /></button></span>
+      <span className="nm-tag nm-tag--secondary"><span className="nm-tag__label">Secondary</span><button className="nm-tag__remove" aria-label="Remove" tabIndex={-1}><Ic n="x" s={12} /></button></span>
+      <span className="nm-tag nm-tag--accent"><span className="nm-tag__label">Accent</span><button className="nm-tag__remove" aria-label="Remove" tabIndex={-1}><Ic n="x" s={12} /></button></span>
+      <span className="nm-tag nm-tag--info"><span className="nm-tag__label">Info</span><button className="nm-tag__remove" aria-label="Remove" tabIndex={-1}><Ic n="x" s={12} /></button></span>
+      <span className="nm-tag nm-tag--positive"><span className="nm-tag__label">Positive</span><button className="nm-tag__remove" aria-label="Remove" tabIndex={-1}><Ic n="x" s={12} /></button></span>
+      <span className="nm-tag nm-tag--negative"><span className="nm-tag__label">Negative</span><button className="nm-tag__remove" aria-label="Remove" tabIndex={-1}><Ic n="x" s={12} /></button></span>
+      <span className="nm-tag nm-tag--warning"><span className="nm-tag__label">Warning</span><button className="nm-tag__remove" aria-label="Remove" tabIndex={-1}><Ic n="x" s={12} /></button></span>
     </div>
   </div>
 </div>
@@ -210,18 +232,40 @@ Every tag color switches with the theme, as in Figma: `--nm-tag-bg` and `--nm-ta
 
 For content that needs many distinguishable colors with no semantic meaning (user-created labels, calendar categories, chart legends), `namirial-theme.css` ships a 10-hue categorical palette through `--tag-badge-index-{'{n}'}-soft` (fill), `--tag-badge-index-{'{n}'}-solid` (border) and `--theme-foreground` (label), for `{'{n}'}` = 1–10. The underlying `--palette-index-{'{n}'}-*` steps are fixed hex values, but the tokens switch with the theme as in Figma: in light the fill is step 50 and the border step 100; in dark the fill is step 100 and the border step 75. There's no dedicated `nm-tag--index-{'{n}'}` modifier class yet, so wire them up per instance:
 
-<div className="example" style={{gap:'8px'}}>
-  <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-1-soft)','--nm-tag-border':'var(--tag-badge-index-1-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 1</span></span>
-  <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-2-soft)','--nm-tag-border':'var(--tag-badge-index-2-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 2</span></span>
-  <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-3-soft)','--nm-tag-border':'var(--tag-badge-index-3-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 3</span></span>
-  <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-4-soft)','--nm-tag-border':'var(--tag-badge-index-4-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 4</span></span>
-  <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-5-soft)','--nm-tag-border':'var(--tag-badge-index-5-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 5</span></span>
-  <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-6-soft)','--nm-tag-border':'var(--tag-badge-index-6-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 6</span></span>
-  <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-7-soft)','--nm-tag-border':'var(--tag-badge-index-7-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 7</span></span>
-  <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-8-soft)','--nm-tag-border':'var(--tag-badge-index-8-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 8</span></span>
-  <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-9-soft)','--nm-tag-border':'var(--tag-badge-index-9-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 9</span></span>
-  <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-10-soft)','--nm-tag-border':'var(--tag-badge-index-10-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 10</span></span>
+<div className="theme-pair">
+  <div className="theme-card" data-theme="light">
+    <div className="theme-label">Light <span>data-theme="light"</span></div>
+    <div className="theme-frame">
+      <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-1-soft)','--nm-tag-border':'var(--tag-badge-index-1-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 1</span></span>
+      <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-2-soft)','--nm-tag-border':'var(--tag-badge-index-2-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 2</span></span>
+      <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-3-soft)','--nm-tag-border':'var(--tag-badge-index-3-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 3</span></span>
+      <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-4-soft)','--nm-tag-border':'var(--tag-badge-index-4-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 4</span></span>
+      <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-5-soft)','--nm-tag-border':'var(--tag-badge-index-5-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 5</span></span>
+      <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-6-soft)','--nm-tag-border':'var(--tag-badge-index-6-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 6</span></span>
+      <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-7-soft)','--nm-tag-border':'var(--tag-badge-index-7-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 7</span></span>
+      <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-8-soft)','--nm-tag-border':'var(--tag-badge-index-8-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 8</span></span>
+      <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-9-soft)','--nm-tag-border':'var(--tag-badge-index-9-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 9</span></span>
+      <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-10-soft)','--nm-tag-border':'var(--tag-badge-index-10-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 10</span></span>
+    </div>
+  </div>
+  <div className="theme-card" data-theme="dark">
+    <div className="theme-label">Dark <span>data-theme="dark"</span></div>
+    <div className="theme-frame">
+      <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-1-soft)','--nm-tag-border':'var(--tag-badge-index-1-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 1</span></span>
+      <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-2-soft)','--nm-tag-border':'var(--tag-badge-index-2-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 2</span></span>
+      <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-3-soft)','--nm-tag-border':'var(--tag-badge-index-3-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 3</span></span>
+      <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-4-soft)','--nm-tag-border':'var(--tag-badge-index-4-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 4</span></span>
+      <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-5-soft)','--nm-tag-border':'var(--tag-badge-index-5-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 5</span></span>
+      <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-6-soft)','--nm-tag-border':'var(--tag-badge-index-6-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 6</span></span>
+      <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-7-soft)','--nm-tag-border':'var(--tag-badge-index-7-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 7</span></span>
+      <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-8-soft)','--nm-tag-border':'var(--tag-badge-index-8-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 8</span></span>
+      <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-9-soft)','--nm-tag-border':'var(--tag-badge-index-9-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 9</span></span>
+      <span className="nm-tag" style={{'--nm-tag-bg':'var(--tag-badge-index-10-soft)','--nm-tag-border':'var(--tag-badge-index-10-solid)','--nm-tag-fg':'var(--theme-foreground)'}}><span className="nm-tag__label">Category 10</span></span>
+    </div>
+  </div>
 </div>
+
+<p className="caption">Both previews are locked to their theme, so the light and dark values of the index palette can be compared side by side.</p>
 
 ```html
 <span class="nm-tag" style="

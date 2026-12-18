@@ -148,8 +148,8 @@ The user menu puts the name, the organization and the role to the left of the av
 
 | Part | Role | Source |
 |------|------|--------|
-| Name | Color / style | `--theme-foreground`, 13px / Bold, right-aligned |
-| Organization and role | Color / style | `--theme-foreground`, 12px: the organization name SemiBold, the role Regular |
+| Name | Color / style | `--theme-foreground`, `--font-size-xs` (12px) / Bold, right-aligned |
+| Organization and role | Color / style | `--theme-foreground`, `--font-size-xs` (12px): the organization name SemiBold, the role Regular |
 | Switch button | Component | Ghost icon button, 24px, 16px icon, radius `--radius-3xs` (6px). It lets the user change organization or role. |
 | Avatar | Component | The 40px avatar, default / hover / active |
 | Gap | Spacing | `--spacing-md` (16px) between the text and the avatar, `--spacing-3xs` (4px) between organization, role and switch button |
@@ -236,8 +236,8 @@ The theme has no avatar tokens yet. The values below are the Figma `avatar/*` va
 <tr><td className="tok">avatar/read-only/background</td><td>Fill, read-only</td><td>neutral-100</td><td>neutral-900</td></tr>
 <tr><td className="tok">avatar/read-only/foreground</td><td>Initial, read-only</td><td>accent-900</td><td>accent-100</td></tr>
 <tr><td className="tok">--nm-input-active-ring</td><td>Ring, active</td><td colSpan={2}>Existing input token</td></tr>
-<tr><td className="tok">avatar/font-size</td><td>Initial size</td><td colSpan={2}>12 / 18 / 24 / 28 / 32px, from `xs` to `xl`</td></tr>
-<tr><td className="tok">--size-element-lg … 4xl</td><td>Size</td><td colSpan={2}>24 / 32 / 40 / 48 / 56px, from `xs` to `xl`</td></tr>
+<tr><td className="tok">avatar/font-size</td><td>Initial size</td><td colSpan={2}>`--font-size-xs`, `--font-size-lg`, `--font-size-150`, `--font-size-175`, `--font-size-200` (12 / 18 / 24 / 28 / 32px), from `xs` to `xl`</td></tr>
+<tr><td className="tok">--size-element-lg, xl, 2xl, 3xl, 4xl</td><td>Size</td><td colSpan={2}>24 / 32 / 40 / 48 / 56px, from `xs` to `xl`</td></tr>
 <tr><td className="tok">--radius-full</td><td>Shape</td><td colSpan={2}>Circle (Figma: <code>button/full-radius/corner</code>)</td></tr>
 </tbody>
 </table>

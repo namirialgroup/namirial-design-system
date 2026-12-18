@@ -1681,7 +1681,7 @@ section.block p.caption {
 /* Avatar, signed-in user (docs-only): user menu. */
 .avt-user { display: inline-flex; align-items: center; gap: var(--spacing-md); font-family: var(--font-family); color: var(--theme-foreground); text-align: right; }
 .avt-user__text { display: flex; flex-direction: column; align-items: flex-end; }
-.avt-user__name { font-size: 13px; line-height: normal; font-weight: var(--font-weight-bold); }
+.avt-user__name { font-size: var(--font-size-xs); line-height: normal; font-weight: var(--font-weight-bold); }
 .avt-user__role { display: flex; align-items: center; gap: var(--spacing-3xs); font-size: var(--font-size-xs); line-height: normal; font-weight: var(--font-weight-regular); }
 .avt-user__role strong { font-weight: var(--font-weight-semibold); }
 .avt-user .avt-user__switch { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--radius-3xs); background: transparent; color: var(--theme-foreground); cursor: pointer; }
