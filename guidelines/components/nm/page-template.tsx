@@ -129,9 +129,9 @@ function Title({ variant }: { variant: PageTemplateVariant }) {
   if (variant === '2') return <>Parent page</>;
   if (variant === '3-pipe')
     return (
-      <>
+      <span className="pt-title__text">
         Main group <span className="pt-sep">|</span> <span className="pt-child">Direct child 1</span>
-      </>
+      </span>
     );
   return <>Main group / Direct child 1</>;
 }

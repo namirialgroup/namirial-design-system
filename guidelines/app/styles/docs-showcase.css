@@ -158,6 +158,16 @@ section.block code {
    mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
 }
 
+/* Plain stage: a flat secondary background, without gradients or grid. */
+.hero-stage.hero-stage--secondary,
+.dark .hero-stage.hero-stage--secondary {
+   background: var(--theme-background-secondary);
+}
+
+.hero-stage--secondary::before {
+   display: none;
+}
+
 .hero-stage>*,
 .anatomy>* {
    position: relative;
@@ -1495,6 +1505,10 @@ section.block p.caption {
 /* Anchor: the dropdown floats under its trigger and never moves the layout */
 .flt-anchor { position: relative; display: inline-flex; }
 .flt-row > .flt-anchor.is-add { margin-left: 6px; }
+/* Add filter and Reset never separate: they wrap together as one unit. */
+/* The separation from the previous item is a right margin on that item, so Add filter starts flush left when it wraps onto a new line. */
+.flt-tail { display: inline-flex; align-items: center; flex-wrap: nowrap; gap: 8px; }
+.flt-row > :has(+ .flt-tail) { margin-right: 6px; }
 .flt-pop { position: absolute; top: calc(100% + 4px); left: 0; z-index: 2; text-align: left; }
 .flt-step { display: flex; flex-direction: column; gap: var(--spacing-xs); width: 100%; }
 .flt-step__text { font-size: var(--font-size-sm); }
@@ -1708,7 +1722,7 @@ ul.lst.lst > li { margin: 0; line-height: normal; }
    header 80px with padding 16px 32px 16px 40px, row below 70px with 32px sides and a 14px gap, content padding 40px,
    24px between blocks, cards with the 32px radius. The theme has no page-template classes yet. */
 .pt-scroll { overflow-x: auto; margin: var(--spacing-md) 0; border: 1px solid var(--theme-border-soft); border-radius: var(--radius-2xs); }
-.pt { --pt-zoom: 0.55; zoom: var(--pt-zoom); position: relative; display: flex; width: 1440px; overflow: hidden; background-color: var(--theme-background-secondary); color: var(--theme-foreground); font-family: var(--font-family); }
+.pt { zoom: var(--pt-zoom, 0.55); position: relative; display: flex; width: 1440px; overflow: hidden; background-color: var(--theme-background-secondary); color: var(--theme-foreground); font-family: var(--font-family); }
 .pt .sidenav.pt-nav { flex: none; align-self: stretch; z-index: 2; }
 .pt-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .pt-head, .pt-bar { flex-shrink: 0; }
@@ -1720,7 +1734,8 @@ ul.lst.lst > li { margin: 0; line-height: normal; }
 .pt-head::after { content: ""; order: 2; flex: 1; }
 .pt-head .avt-user { order: 3; }
 .pt-head__add { order: 1; }
-.pt-sep { font-weight: var(--font-weight-semibold); }
+/* The three parts sit in one inline run, so they share the baseline of the title. */
+.pt-sep { font-weight: var(--font-weight-semibold); margin-inline: var(--spacing-3xs); }
 .pt-child { font-size: var(--font-size-xl); }
 .pt-title-stack { display: flex; flex-direction: column; gap: var(--spacing-3xs); }
 .pt-sub { font-size: var(--font-size-md); font-weight: var(--font-weight-semibold); color: var(--theme-foreground-secondary); }
@@ -1820,8 +1835,12 @@ ul.lst.lst > li { margin: 0; line-height: normal; }
 .pt-mk--logo { top: 44px; left: 70px; }
 
 /* Light and dark mocks side by side: both scaled down to fit half of the column. */
-.pt-pair { --pt-zoom: 0.25; display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); margin: var(--spacing-md) 0; }
+.pt-pair { --pt-zoom: 0.26; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md); margin: var(--spacing-md) 0; }
 .pt-pair .pt-scroll { margin: 0; }
+/* Scale each mock to the width of its column, so that it is never cut: 100cqw is the width of the column and 1440px is the width of the mock.
+   Browsers that do not support the division of two lengths keep the fixed --pt-zoom above. */
+.pt-pair .pt-scroll { container-type: inline-size; }
+.pt-pair .pt, .pt-pair .pu { zoom: calc(100cqw / 1440px); }
 .pt-pair .caption { margin: var(--spacing-3xs) 0 0; }
 
 /*

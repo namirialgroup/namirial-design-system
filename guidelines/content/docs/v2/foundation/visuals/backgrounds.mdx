@@ -3,6 +3,8 @@ title: Backgrounds
 description: The decorative image behind the whole page, in a soft and a strong variant, for light and dark, desktop and mobile.
 ---
 
+import { Ic } from '@/components/nm/icon';
+
 <p className="eyebrow">Visuals</p>
 
 <p className="lede">The body background is a decorative image that sits behind the whole page. It comes in two variants, <strong>soft</strong> and <strong>strong</strong>, each with a light and a dark version and a desktop and a mobile format. Inner pages do not use it: they use the <code>--theme-background-secondary</code> page background.</p>
@@ -61,6 +63,34 @@ Use it on the login. The pattern is more present, because the page has little co
 <div className="bgp-row">
   <figure className="bgp-fig"><div className="bgp bgp--desktop bgp--strong-dark" role="img" aria-label="Strong background, dark theme, desktop format." /><figcaption>Desktop</figcaption></figure>
   <figure className="bgp-fig"><div className="bgp bgp--mobile bgp--strong-dark-mobile" role="img" aria-label="Strong background, dark theme, mobile format." /><figcaption>Mobile</figcaption></figure>
+</div>
+
+</section>
+
+<section className="block" id="download">
+
+## Download SVG
+
+### Desktop
+
+<div style={{display:'flex',flexWrap:'wrap',columnGap:'var(--spacing-lg)',rowGap:'var(--spacing-xs)'}}>
+<a href="/img/v2/background-soft-light-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Soft desktop light</a>
+<a href="/img/v2/background-soft-dark-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Soft desktop dark</a>
+</div>
+<div style={{display:'flex',flexWrap:'wrap',columnGap:'var(--spacing-lg)',rowGap:'var(--spacing-xs)',marginTop:'var(--spacing-xs)'}}>
+<a href="/img/v2/background-strong-light-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Strong desktop light</a>
+<a href="/img/v2/background-strong-dark-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Strong desktop dark</a>
+</div>
+
+### Mobile
+
+<div style={{display:'flex',flexWrap:'wrap',columnGap:'var(--spacing-lg)',rowGap:'var(--spacing-xs)'}}>
+<a href="/img/v2/background-soft-light-mobile-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Soft mobile light</a>
+<a href="/img/v2/background-soft-dark-mobile-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Soft mobile dark</a>
+</div>
+<div style={{display:'flex',flexWrap:'wrap',columnGap:'var(--spacing-lg)',rowGap:'var(--spacing-xs)',marginTop:'var(--spacing-xs)'}}>
+<a href="/img/v2/background-strong-light-mobile-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Strong mobile light</a>
+<a href="/img/v2/background-strong-dark-mobile-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Strong mobile dark</a>
 </div>
 
 </section>

@@ -1,20 +1,21 @@
 ---
 title: Product logo
-description: The Namirial logo with the product name, in the enterprise version with a tag and in the two consumer exceptions, PEC and Sign.
+description: The Namirial logo with the product name, in the standard version with a tag and in the two exceptions, PEC and Sign.
 ---
 
 import { SidenavLogo } from '@/components/nm/sidenav-logo';
+import { Ic } from '@/components/nm/icon';
 import { ConsumerProductLogo } from '@/components/nm/consumer-product-logo';
 
 <p className="eyebrow">Visuals</p>
 
-<p className="lede">The product logo is the Namirial logo with the name of the product. Most products use the <strong>enterprise</strong> logo, with a <strong>product tag</strong> below the wordmark. Two consumer products, <strong>PEC</strong> and <strong>Sign</strong>, are the exception: their name is part of the logotype. The logo sits at the top of the <a href="/docs/v2/components/navigation/sidenav">Sidenav</a> and of the <a href="/docs/v2/patterns/page-templates/public-page">Public page</a>.</p>
+<p className="lede">The product logo is the Namirial logo with the name of the product. Most Namirial products and companies use the <strong>standard</strong> logo, with a <strong>product tag</strong> below the wordmark. Two consumer products, <strong>PEC</strong> and <strong>Sign</strong>, are the exception: their name is part of the logotype. The logo sits at the top of the <a href="/docs/v2/components/navigation/sidenav">Sidenav</a> and of the <a href="/docs/v2/patterns/page-templates/public-page">Public page</a>.</p>
 
 <section className="block" id="views">
 
-## Enterprise logo
+## Standard logo for Namirial products and companies
 
-The default for every product. It has two views: **full** and **symbol only**.
+The default for every Namirial product and company. It has two views: **full** and **symbol only**.
 
 | View | Content | Size | Where |
 | --- | --- | --- | --- |
@@ -28,11 +29,11 @@ The default for every product. It has two views: **full** and **symbol only**.
 
 </section>
 
-<section className="block" id="consumer">
+<section className="block" id="exceptions">
 
-## Consumer logos: PEC and Sign
+## Exceptions: PEC and Sign
 
-PEC and Sign are the only exceptions. The product name is written in the logotype, right after the wordmark and in green, so there is **no product tag**. They have a single view: the symbol-only view is not defined for them.
+PEC and Sign are the only exceptions. The product name is written in the logotype, right after the wordmark and in green, so there is **no product tag**. Their narrow version is the same symbol only as the standard logo, used when the space is reduced to the collapsed Sidenav.
 
 | Product | Size | Wordmark | Product name |
 | --- | --- | --- | --- |
@@ -44,7 +45,7 @@ PEC and Sign are the only exceptions. The product name is written in the logotyp
 <div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none'}}><div className="sidenav__logo"><ConsumerProductLogo product="pec" /></div><div className="sidenav__logo"><ConsumerProductLogo product="sign" /></div></div></div>
 </div>
 
-The wordmark follows the theme like the enterprise logo. The product name keeps the same green in light and dark.
+The wordmark follows the theme like the standard logo. The product name keeps the same green in light and dark.
 
 </section>
 
@@ -52,9 +53,9 @@ The wordmark follows the theme like the enterprise logo. The product name keeps 
 
 ## Anatomy
 
-The wordmark and the symbol are one vector with a single fill, `currentColor`, so they take the colour of the text around them: `--theme-foreground`, which is dark in light theme and light in dark theme. No other colour version is used. In the consumer logos only the product name has its own colour, the brand green.
+The wordmark and the symbol are one vector with a single fill, `currentColor`, so they take the colour of the text around them: `--theme-foreground`, which is dark in light theme and light in dark theme. No other colour version is used. In the PEC and Sign logos only the product name has its own colour, the brand green.
 
-The **product tag** of the enterprise logo is a small label right below the wordmark, aligned to its right edge. It carries the name of the product and is the only part that changes from one product to another.
+The **product tag** of the standard logo is a small label right below the wordmark, aligned to its right edge. It carries the name of the product or of the company and is the only part that changes from one to another.
 
 | Part | Specification |
 | --- | --- |
@@ -98,30 +99,39 @@ The exemption covers the logo only. Do not use the same hex value for functional
 
 </section>
 
-<section className="block" id="implementation">
+<section className="block" id="download">
 
-## Implementation
+## Download SVG
 
-```tsx
-import { SidenavLogo } from '@/components/nm/sidenav-logo';
-import { ConsumerProductLogo } from '@/components/nm/consumer-product-logo';
+The **positive** version is for light backgrounds, the **negative** version for dark backgrounds.
 
-<div className="sidenav__logo">
-  <div className="sidenav__logo-stack">
-    <SidenavLogo />
-    <span className="sidenav__logo-tag">product name</span>
-  </div>
+### Full logo
+
+The tag reads "placeholder": replace it with the name of the product or of the company. The tag text is set in Noto Sans, so install the font before editing the file or convert the text to outlines.
+
+<div style={{display:'flex',flexWrap:'wrap',columnGap:'var(--spacing-lg)',rowGap:'var(--spacing-xs)'}}>
+<a href="/img/v2/product-logo-standard-tag-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Full logo positive</a>
+<a href="/img/v2/product-logo-standard-tag-dark-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Full logo negative</a>
 </div>
 
-{/* Collapsed view */}
-<div className="sidenav__logo">
-  <SidenavLogo symbolOnly />
+### PEC and Sign
+
+<div style={{display:'flex',flexWrap:'wrap',columnGap:'var(--spacing-lg)',rowGap:'var(--spacing-xs)'}}>
+<a href="/img/v2/product-logo-pec-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />PEC logo positive</a>
+<a href="/img/v2/product-logo-pec-dark-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />PEC logo negative</a>
+</div>
+<div style={{display:'flex',flexWrap:'wrap',columnGap:'var(--spacing-lg)',rowGap:'var(--spacing-xs)',marginTop:'var(--spacing-xs)'}}>
+<a href="/img/v2/product-logo-sign-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Sign logo positive</a>
+<a href="/img/v2/product-logo-sign-dark-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Sign logo negative</a>
 </div>
 
-{/* Consumer logos: PEC and Sign */}
-<div className="sidenav__logo">
-  <ConsumerProductLogo product="pec" />
+### Symbol only
+
+The narrow version of the logo. It also serves as the narrow version of the PEC and Sign logos.
+
+<div style={{display:'flex',flexWrap:'wrap',columnGap:'var(--spacing-lg)',rowGap:'var(--spacing-xs)'}}>
+<a href="/img/v2/logo-symbol-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Symbol only positive</a>
+<a href="/img/v2/logo-symbol-dark-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Symbol only negative</a>
 </div>
-```
 
 </section>
