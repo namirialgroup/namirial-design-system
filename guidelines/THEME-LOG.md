@@ -2,7 +2,7 @@
 
 Log of the changes and pending requests for `app/styles/namirial-theme.css` that came out of the docs work. Roberto: use this list to apply the correct additions to the theme. Update it whenever a docs change depends on the theme.
 
-Source of truth: Figma "Design System 2026". Last updated: 2026-12-16.
+Source of truth: Figma "Design System 2026". Last updated: 2026-12-17.
 
 ## Already applied to `namirial-theme.css` (on request of the design lead)
 
@@ -268,3 +268,35 @@ The theme has no filter classes. The docs page uses docs-only `.flt*` rules (doc
 - Decided with the design lead: **row preset** = primary text (SemiBold 14px) + optional second line (12px, muted, text or status) + optional end slot (Tag, Button, link, Radio, Checkbox). **Two sizes**: default (`--spacing-md` above and below) and compact (`--spacing-xs`), taken from the Wallet (rows 16px), the Sign App (about 7px) and the ECM messages table (8px). **Border less** option: no outer border and no dividers, background kept. Default has the outer border (`--theme-border-soft`, `--radius-2xs`).
 - **Flagged row** (from the ECM "Unread table" frame, header ignored): `--theme-background-accent` fill, `--theme-border` lines above and below, Badge dot in the end slot. The Figma frame also sets the text of the flagged rows in SemiBold and the others in Regular; the docs leave the text weight to the content. Open: hover on a flagged row, and the name (chosen with the design lead).
 - Open points: the keyboard behavior of the "focusable row" option (principle only on the page, no keys), the outer border values (docs-only, not from Figma).
+
+## Link
+
+- Page: `content/docs/v2/components/navigation/link.mdx` (first page of Navigation). Not taken from a Figma frame: it follows the "Link test page" HTML of the design lead (SemiBold, underline stays and thickens from 1px to 2px on hover and pressed). The docs use docs-only rules in `app/styles/docs-showcase.css` (end of the file): the `--nm-link-*` tokens and the `.nm-link` and `.nm-link--standalone` classes. The theme has no link tokens or classes yet.
+- **No visited state**: a visited link looks like any other (visited = Link (rest), decided with the design lead), so there are no `-visited-fg` tokens. In the docs the first state is called "Link (rest)", after the `:link` state of HTML/CSS.
+- **One link color: accent.** There is no primary or secondary link and no intent to choose. The feedback colors (info, positive, warning, negative) exist only inside feedback wrappers.
+- Tokens: the link needs **15 new tokens**, three states (link, hover, pressed) for each of the five intents (accent plus the four feedback ones). The names are proposed (CSS name = Figma path with `/` replaced by `-`; the Figma variables are not created yet). All of them reference `--palette-*`, with different steps in light and dark.
+
+  | Token | Figma variable (proposed) | Light | Dark | State |
+  |---|---|---|---|---|
+  | `--nm-link-accent-fg` | link/accent/link | accent-800 | accent-200 | **to add** |
+  | `--nm-link-accent-hover-fg` | link/accent/hover | accent-950 | accent-50 | **to add** |
+  | `--nm-link-accent-active-fg` | link/accent/pressed | accent-900 | accent-100 | **to add** |
+  | `--nm-link-info-fg` | link/info/link | info-800 | info-200 | **to add** |
+  | `--nm-link-info-hover-fg` | link/info/hover | info-950 | info-50 | **to add** |
+  | `--nm-link-info-active-fg` | link/info/pressed | info-900 | info-100 | **to add** |
+  | `--nm-link-positive-fg` | link/positive/link | positive-800 | positive-200 | **to add** |
+  | `--nm-link-positive-hover-fg` | link/positive/hover | positive-950 | positive-50 | **to add** |
+  | `--nm-link-positive-active-fg` | link/positive/pressed | positive-900 | positive-100 | **to add** |
+  | `--nm-link-warning-fg` | link/warning/link | warning-800 | warning-200 | **to add** |
+  | `--nm-link-warning-hover-fg` | link/warning/hover | warning-950 | warning-50 | **to add** |
+  | `--nm-link-warning-active-fg` | link/warning/pressed | warning-900 | warning-100 | **to add** |
+  | `--nm-link-negative-fg` | link/negative/link | negative-800 | negative-200 | **to add** |
+  | `--nm-link-negative-hover-fg` | link/negative/hover | negative-950 | negative-50 | **to add** |
+  | `--nm-link-negative-active-fg` | link/negative/pressed | negative-900 | negative-100 | **to add** |
+
+- Existing tokens used: `--font-weight-semibold`, `--border-regular` (underline 1px), `--border-bold` (2px: hover and pressed underline, focus outline and its offset), `--radius-5xs` (2px, corners of the focus outline), `--spacing-3xs` (underline offset 4px and icon gap), `--size-element-xs` (12px external link icon), `--size-element-3xl` and `--size-element-lg` (48px minimum width and 24px minimum height of `.nm-link--standalone`), `--theme-focus` (focus ring), `--font-family`. No raw values are left in the docs rules.
+- **Feedback links are automatic**: a plain `.nm-link` inside `.nm-alert`, `.nm-toast` or `.nm-message` with the info, positive, warning or negative intent takes the matching tokens (no class to add). The docs do it with `.nm-<wrapper>--<intent> .nm-link` selectors. The existing `.nm-alert__link` and `.nm-message__link` (inherited color) are not used by the page.
+- Focus: the standard focus ring (`--theme-focus`, 2px outline, 2px offset) on `:focus-visible`, as in the Focus ring page.
+- The underline offset is 4px (`--spacing-3xs`), the nearest token to the 3px of the test page.
+- **Standalone link**: `.nm-link--standalone` (inline-flex, centered, `min-width: var(--size-element-3xl)` 48px, `min-height: var(--size-element-lg)` 24px) for a link on its own line. It exists because a link goes somewhere and a button is an action, so a standalone control can be a link. The size follows WCAG 2.5.8 (24 × 24 px minimum), decided with the design lead (the test page had 44px).
+- When the classes exist: delete the docs-only link rules in `docs-showcase.css` and update the "Implementation" section of the page, which today says the classes are not in the theme.

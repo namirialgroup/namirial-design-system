@@ -1887,3 +1887,98 @@ ul.lst.lst > li { margin: 0; line-height: normal; }
 .bnav--compact .bnav__item { flex-direction: row; height: auto; padding-block: var(--spacing-4xs); }
 .bnav--compact .bnav__action { width: auto; height: auto; aspect-ratio: 1; }
 .bnav--compact .bnav__action svg { width: var(--size-element-lg); height: var(--size-element-lg); }
+
+/* Link demos. The theme has no link tokens or classes yet (see THEME-LOG.md), so these docs-only
+   rules define the --nm-link-* tokens and the .nm-link class as they would be in the theme.
+   The default link is accent. The feedback intents are applied only inside feedback wrappers. */
+:root,
+[data-theme='light'] {
+   --nm-link-accent-fg: var(--palette-accent-800);
+   --nm-link-accent-hover-fg: var(--palette-accent-950);
+   --nm-link-accent-active-fg: var(--palette-accent-900);
+   --nm-link-info-fg: var(--palette-info-800);
+   --nm-link-info-hover-fg: var(--palette-info-950);
+   --nm-link-info-active-fg: var(--palette-info-900);
+   --nm-link-positive-fg: var(--palette-positive-800);
+   --nm-link-positive-hover-fg: var(--palette-positive-950);
+   --nm-link-positive-active-fg: var(--palette-positive-900);
+   --nm-link-warning-fg: var(--palette-warning-800);
+   --nm-link-warning-hover-fg: var(--palette-warning-950);
+   --nm-link-warning-active-fg: var(--palette-warning-900);
+   --nm-link-negative-fg: var(--palette-negative-800);
+   --nm-link-negative-hover-fg: var(--palette-negative-950);
+   --nm-link-negative-active-fg: var(--palette-negative-900);
+}
+
+.dark,
+[data-theme='dark'] {
+   --nm-link-accent-fg: var(--palette-accent-200);
+   --nm-link-accent-hover-fg: var(--palette-accent-50);
+   --nm-link-accent-active-fg: var(--palette-accent-100);
+   --nm-link-info-fg: var(--palette-info-200);
+   --nm-link-info-hover-fg: var(--palette-info-50);
+   --nm-link-info-active-fg: var(--palette-info-100);
+   --nm-link-positive-fg: var(--palette-positive-200);
+   --nm-link-positive-hover-fg: var(--palette-positive-50);
+   --nm-link-positive-active-fg: var(--palette-positive-100);
+   --nm-link-warning-fg: var(--palette-warning-200);
+   --nm-link-warning-hover-fg: var(--palette-warning-50);
+   --nm-link-warning-active-fg: var(--palette-warning-100);
+   --nm-link-negative-fg: var(--palette-negative-200);
+   --nm-link-negative-hover-fg: var(--palette-negative-50);
+   --nm-link-negative-active-fg: var(--palette-negative-100);
+}
+
+.nm-link {
+   --nm-link-current-fg: var(--nm-link-accent-fg);
+   --nm-link-current-hover-fg: var(--nm-link-accent-hover-fg);
+   --nm-link-current-active-fg: var(--nm-link-accent-active-fg);
+   color: var(--nm-link-current-fg);
+   font-family: var(--font-family);
+   font-weight: var(--font-weight-semibold);
+   text-decoration: underline;
+   text-decoration-thickness: var(--border-regular);
+   text-underline-offset: var(--spacing-3xs);
+   border-radius: var(--radius-5xs);
+   cursor: pointer;
+   transition: color 0.15s, text-decoration-thickness 0.15s;
+}
+.nm-link:hover, .nm-link[data-state='hover'] { color: var(--nm-link-current-hover-fg); text-decoration-thickness: var(--border-bold); }
+.nm-link:active, .nm-link[data-state='active'] { color: var(--nm-link-current-active-fg); text-decoration-thickness: var(--border-bold); }
+.nm-link:focus-visible { outline: var(--border-bold) solid var(--theme-focus); outline-offset: var(--border-bold); }
+.nm-link svg { width: var(--size-element-xs); height: var(--size-element-xs); margin-left: var(--spacing-3xs); flex: none; vertical-align: middle; }
+.nm-link--standalone { display: inline-flex; align-items: center; min-width: var(--size-element-3xl); min-height: var(--size-element-lg); }
+@media (prefers-reduced-motion: reduce) { .nm-link { transition: none; } }
+@media (forced-colors: active) { .nm-link { text-decoration: underline; } }
+
+.nm-alert--info .nm-link,
+.nm-toast--info .nm-link,
+.nm-message--info .nm-link {
+   --nm-link-current-fg: var(--nm-link-info-fg);
+   --nm-link-current-hover-fg: var(--nm-link-info-hover-fg);
+   --nm-link-current-active-fg: var(--nm-link-info-active-fg);
+}
+
+.nm-alert--positive .nm-link,
+.nm-toast--positive .nm-link,
+.nm-message--positive .nm-link {
+   --nm-link-current-fg: var(--nm-link-positive-fg);
+   --nm-link-current-hover-fg: var(--nm-link-positive-hover-fg);
+   --nm-link-current-active-fg: var(--nm-link-positive-active-fg);
+}
+
+.nm-alert--warning .nm-link,
+.nm-toast--warning .nm-link,
+.nm-message--warning .nm-link {
+   --nm-link-current-fg: var(--nm-link-warning-fg);
+   --nm-link-current-hover-fg: var(--nm-link-warning-hover-fg);
+   --nm-link-current-active-fg: var(--nm-link-warning-active-fg);
+}
+
+.nm-alert--negative .nm-link,
+.nm-toast--negative .nm-link,
+.nm-message--negative .nm-link {
+   --nm-link-current-fg: var(--nm-link-negative-fg);
+   --nm-link-current-hover-fg: var(--nm-link-negative-hover-fg);
+   --nm-link-current-active-fg: var(--nm-link-negative-active-fg);
+}
