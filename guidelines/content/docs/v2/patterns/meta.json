@@ -8,6 +8,7 @@
     "form",
     "wizard",
     "sidenav",
-    "language-country-switcher"
+    "language-country-switcher",
+    "email-template"
   ]
 }
