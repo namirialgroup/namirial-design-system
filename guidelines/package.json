@@ -3,7 +3,9 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
+    "prebuild": "node scripts/copy-theme.mjs",
     "build": "next build",
+    "predev": "node scripts/copy-theme.mjs",
     "dev": "next dev --port 7777",
     "start": "next start",
     "types:check": "fumadocs-mdx && next typegen && tsc --noEmit",

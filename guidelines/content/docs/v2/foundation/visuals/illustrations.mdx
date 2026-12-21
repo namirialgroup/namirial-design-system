@@ -1,0 +1,161 @@
+---
+title: Illustrations
+description: The illustrations of the Namirial Design System, in light and dark, used in empty states and in messages that need a visual.
+---
+
+import { Ic } from '@/components/nm/icon';
+
+<p className="eyebrow">Visuals</p>
+
+<p className="lede">The illustrations are vector drawings in the brand greens, each on a rounded card. They accompany an <strong>empty state</strong> or a message that needs a visual, and they never replace its text. Each one has a <strong>light</strong> and a <strong>dark</strong> version.</p>
+
+<section className="block" id="specs">
+
+## Format
+
+| Property | Value |
+| --- | --- |
+| Format | SVG |
+| Size | `400×300` (4:3) |
+| Palette | Brand greens and neutrals |
+| Themes | Light and dark, one file each |
+
+The files are in `public/img/v2/`: `illustration-<name>-v2.svg` for light and `illustration-<name>-dark-v2.svg` for dark.
+
+</section>
+
+<section className="block" id="themes">
+
+## Light and dark
+
+In Figma the colours of the illustrations are variables of the **Theme** collection (`theme/visual/illustrations/illu-*`), which has a Light and a Dark mode. Most colours are the same in both modes. Only four change:
+
+| Figma variable | Used for | Light | Dark |
+| --- | --- | --- | --- |
+| `illu-background` | Card behind the drawing | `#FFFFFF` | `#3F423E` |
+| `illu-outline` | Outlines | `#010101` | `#0D0F0D` |
+| `illu-neutral-1` | Lightest neutral fill | `#EFF1DB` | `#D6D9B9` |
+| `illu-surface-5` | Dark grey surface | `#72736F` | `#62625F` |
+
+Use the version that matches the theme of the page. The `theme/visual/*` variables are not synced to the CSS yet, so the dark files are exported with these values already applied.
+
+</section>
+
+<section className="block" id="library">
+
+## Library
+
+Each illustration is shown on the light and on the dark theme, side by side.
+
+### New user
+
+<div className="theme-pair">
+<div><div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-new-user-v2.svg" alt="A person with a plus badge on a card. Light version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-new-user-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />New user light</a></div></div>
+<div><div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-new-user-dark-v2.svg" alt="A person with a plus badge on a card. Dark version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-new-user-dark-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />New user dark</a></div></div>
+</div>
+
+### CAdES signature
+
+<div className="theme-pair">
+<div><div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-cades-signature-v2.svg" alt="A notebook with a person and a plus badge, with a CAdES label. Light version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-cades-signature-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />CAdES signature light</a></div></div>
+<div><div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-cades-signature-dark-v2.svg" alt="A notebook with a person and a plus badge, with a CAdES label. Dark version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-cades-signature-dark-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />CAdES signature dark</a></div></div>
+</div>
+
+### Contacts
+
+<div className="theme-pair">
+<div><div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-contacts-v2.svg" alt="An address book with a speech bubble, an envelope and a plus badge. Light version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-contacts-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Contacts light</a></div></div>
+<div><div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-contacts-dark-v2.svg" alt="An address book with a speech bubble, an envelope and a plus badge. Dark version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-contacts-dark-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Contacts dark</a></div></div>
+</div>
+
+### Folder
+
+<div className="theme-pair">
+<div><div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-folder-v2.svg" alt="A folder with a document and a text field. Light version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-folder-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Folder light</a></div></div>
+<div><div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-folder-dark-v2.svg" alt="A folder with a document and a text field. Dark version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-folder-dark-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Folder dark</a></div></div>
+</div>
+
+### Document visibility
+
+<div className="theme-pair">
+<div><div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-document-visibility-v2.svg" alt="A document with an eye. Light version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-document-visibility-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Document visibility light</a></div></div>
+<div><div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-document-visibility-dark-v2.svg" alt="A document with an eye. Dark version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-document-visibility-dark-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Document visibility dark</a></div></div>
+</div>
+
+### Email verification
+
+<div className="theme-pair">
+<div><div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-email-verification-v2.svg" alt="An open envelope with a document and a check badge. Light version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-email-verification-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Email verification light</a></div></div>
+<div><div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-email-verification-dark-v2.svg" alt="An open envelope with a document and a check badge. Dark version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-email-verification-dark-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Email verification dark</a></div></div>
+</div>
+
+### Email sent
+
+<div className="theme-pair">
+<div><div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-email-sent-v2.svg" alt="A window with an envelope and a check badge. Light version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-email-sent-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Email sent light</a></div></div>
+<div><div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-email-sent-dark-v2.svg" alt="A window with an envelope and a check badge. Dark version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-email-sent-dark-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Email sent dark</a></div></div>
+</div>
+
+### Secure email
+
+<div className="theme-pair">
+<div><div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-secure-email-v2.svg" alt="An open envelope with a document and a shield with a check. Light version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-secure-email-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Secure email light</a></div></div>
+<div><div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-secure-email-dark-v2.svg" alt="An open envelope with a document and a shield with a check. Dark version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-secure-email-dark-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Secure email dark</a></div></div>
+</div>
+
+### Error
+
+<div className="theme-pair">
+<div><div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-error-v2.svg" alt="A window with a warning triangle. Light version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-error-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Error light</a></div></div>
+<div><div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-error-dark-v2.svg" alt="A window with a warning triangle. Dark version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-error-dark-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Error dark</a></div></div>
+</div>
+
+### Password
+
+<div className="theme-pair">
+<div><div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-password-v2.svg" alt="A password field with a padlock and a check badge. Light version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-password-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Password light</a></div></div>
+<div><div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-password-dark-v2.svg" alt="A password field with a padlock and a check badge. Dark version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-password-dark-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Password dark</a></div></div>
+</div>
+
+### Request list
+
+<div className="theme-pair">
+<div><div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-request-list-v2.svg" alt="A list of rows with a pie chart and approve and reject buttons. Light version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-request-list-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Request list light</a></div></div>
+<div><div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-request-list-dark-v2.svg" alt="A list of rows with a pie chart and approve and reject buttons. Dark version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-request-list-dark-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Request list dark</a></div></div>
+</div>
+
+### Search
+
+<div className="theme-pair">
+<div><div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-search-v2.svg" alt="A window with a magnifying glass. Light version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-search-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Search light</a></div></div>
+<div><div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-search-dark-v2.svg" alt="A window with a magnifying glass. Dark version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-search-dark-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Search dark</a></div></div>
+</div>
+
+### Statistics
+
+<div className="theme-pair">
+<div><div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-statistics-v2.svg" alt="A bar chart with a growth arrow and a pie chart. Light version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-statistics-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Statistics light</a></div></div>
+<div><div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-statistics-dark-v2.svg" alt="A bar chart with a growth arrow and a pie chart. Dark version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-statistics-dark-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Statistics dark</a></div></div>
+</div>
+
+### Archive
+
+<div className="theme-pair">
+<div><div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-archive-v2.svg" alt="An archive box with documents and a shield with a check. Light version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-archive-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Archive light</a></div></div>
+<div><div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',display:'flex',justifyContent:'center'}}><img src="/img/v2/illustration-archive-dark-v2.svg" alt="An archive box with documents and a shield with a check. Dark version." width="400" height="300" style={{width:'100%',maxWidth:'400px',height:'auto'}} /></div></div><div style={{marginTop:'var(--spacing-xs)'}}><a href="/img/v2/illustration-archive-dark-v2.svg" download style={{display:'inline-flex',alignItems:'center',gap:'var(--spacing-xs)'}}><Ic n="download" />Archive dark</a></div></div>
+</div>
+
+</section>
+
+<section className="block" id="usage">
+
+## Usage
+
+* Use **one** illustration per empty state, above its title and text. Choose the one that matches the subject of the page.
+* Show it at `400×300` or scaled down in proportion. Do not crop it and do not stretch it.
+* Switch the version with the theme: light illustration in light theme, dark illustration in dark theme.
+* The illustration is decoration. In the page give it an empty `alt` (`alt=""`), so that screen readers skip it, and let the title and the text say what is happening.
+* Do not use it instead of an [icon](/docs/v2/foundation/icons), inside a button or in a dense list.
+* Do not recolour it and do not redraw it: use the SVG files.
+
+</section>

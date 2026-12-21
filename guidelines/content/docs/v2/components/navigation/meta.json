@@ -1,6 +1,7 @@
 {
   "title": "Navigation",
   "pages": [
+    "link",
     "sidenav",
     "bottom-nav",
     "secondary-navigation",

@@ -1,0 +1,322 @@
+---
+title: User block
+description: The block that shows who is signed in. It is an avatar alone, or an avatar with the name and the company, the role, or both.
+---
+
+import { Ic } from '@/components/nm/icon';
+
+export const um = {
+  panel: {display:'flex',flexDirection:'column',width:'fit-content',minWidth:0,maxWidth:'100%',marginRight:'calc(-1 * var(--border-bold))',boxSizing:'border-box',overflow:'hidden',border:'var(--border-regular) solid var(--theme-border)',borderRadius:'var(--radius-xl)',backgroundColor:'var(--theme-background-secondary)',boxShadow:'var(--spacing-3xs) var(--spacing-3xs) var(--spacing-md) 0 var(--theme-shadow-layout)',fontFamily:'var(--font-family)',color:'var(--theme-foreground)',textAlign:'left'},
+  head: {display:'flex',alignItems:'center',gap:'var(--spacing-md)',padding:'var(--spacing-md) var(--spacing-lg)',borderBottom:'var(--border-regular) solid var(--theme-border)',backgroundColor:'var(--theme-background)'},
+  who: {display:'flex',flex:1,minWidth:0,alignItems:'center',gap:'var(--spacing-md)'},
+  text: {display:'flex',flexDirection:'column',minWidth:0,color:'var(--theme-foreground-secondary)',fontSize:'var(--font-size-sm)',lineHeight:'var(--font-line-height-regular)'},
+  name: {fontSize:'var(--font-size-md)',fontWeight:'var(--font-weight-semibold)'},
+  org: {fontWeight:'var(--font-weight-semibold)'},
+  logout: {alignSelf:'stretch',display:'inline-flex',alignItems:'center',padding:'0 0 0 var(--spacing-md)',border:0,borderLeft:'var(--border-regular) solid var(--theme-border)',background:'transparent',color:'var(--theme-foreground)',pointerEvents:'none'},
+  item: {display:'flex',alignItems:'center',gap:'var(--spacing-md)',padding:'var(--spacing-md) var(--spacing-lg)',backgroundColor:'var(--theme-background)',fontSize:'var(--font-size-md)',fontWeight:'var(--font-weight-semibold)',lineHeight:'var(--font-line-height-regular)'},
+  grow: {flex:1},
+};
+export const umHover = {...um.item, position:'relative', backgroundColor:'var(--nm-dropdown-item-hover-bg)'};
+export const umDot = {position:'absolute',left:'var(--spacing-2xs)',top:'50%',width:'var(--size-element-3xs)',height:'var(--size-element-3xs)',transform:'translateY(-50%)',borderRadius:'var(--radius-5xs)',backgroundColor:'var(--nm-dropdown-item-active-fg)'};
+export const umAccount = {...um.item, backgroundColor:'var(--theme-background-secondary)'};
+export const Pair = ({kind, children}) => {
+  const frame = {
+    stack: {flexDirection:'column',alignItems:'flex-end',gap:'var(--spacing-md)'},
+    menu: {flexDirection:'column',alignItems:'flex-end',gap:'var(--spacing-xs)'},
+    row: {gap:'var(--spacing-lg)'},
+    end: {justifyContent:'flex-end'},
+    bare: {display:'block',padding:0,minHeight:0},
+  }[kind];
+  return (
+    <div className="theme-pair">
+      {['light','dark'].map((t) => (
+        <div className="theme-card" data-theme={t} key={t}>
+          <div className="theme-label">{t === 'light' ? 'Light' : 'Dark'} <span>data-theme="{t}"</span></div>
+          <div className="theme-frame" style={{background:'var(--theme-background-secondary)',...frame}}>{children}</div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+<p className="eyebrow">Patterns</p>
+
+<p className="lede">The user block shows <strong>who is signed in</strong>, at the top right of the page. It is built from an <a href="/docs/v2/components/data-display/avatar">Avatar</a> and, when the product needs it, a few lines of information to its left. The block sits on the <code>--theme-background-secondary</code> background. Every preview is shown in light and dark; both are locked and do not follow the theme switcher.</p>
+
+<section className="block" id="overview">
+
+## Overview
+
+The product decides how much the user block says:
+
+1. **Avatar, with or without the name.** The avatar alone, or with the full name next to it (the email address, when there is no name).
+2. **Avatar, full name and more.** The full name, and below it the **company**, the **role**, or both. The company and the role can have a [switch](#switch).
+
+</section>
+
+<section className="block" id="avatar">
+
+## Avatar
+
+What the block shows depends on what the product knows about the user.
+
+### Only the email address
+
+The avatar has a **single letter**, the first of the address. The email address is written like a name: same style, no underline.
+
+<Pair kind="stack">
+  <button type="button" className="avt" aria-label="Open the user menu" tabIndex={-1} style={{pointerEvents:'none'}}>S</button>
+  <div className="avt-user">
+    <div className="avt-user__text">
+      <span className="avt-user__name">{'sam.taylor@example.com'}</span>
+    </div>
+    <button type="button" className="avt" aria-label="Open the user menu" tabIndex={-1} style={{pointerEvents:'none'}}>S</button>
+  </div>
+</Pair>
+
+<p className="caption">Avatar only, and avatar with the email address.</p>
+
+### Full name
+
+The avatar has **two letters**, the initials.
+
+<Pair kind="stack">
+  <button type="button" className="avt" aria-label="Open the user menu" tabIndex={-1} style={{pointerEvents:'none'}}>ST</button>
+  <div className="avt-user">
+    <div className="avt-user__text">
+      <span className="avt-user__name">Sam Taylor</span>
+    </div>
+    <button type="button" className="avt" aria-label="Open the user menu" tabIndex={-1} style={{pointerEvents:'none'}}>ST</button>
+  </div>
+</Pair>
+
+<p className="caption">Avatar only, and avatar with the full name.</p>
+
+### Full name, company and role
+
+Below the name the block can show the **company**, the **role**, or both.
+
+<Pair kind="stack">
+  <div className="avt-user">
+    <div className="avt-user__text">
+      <span className="avt-user__name">Sam Taylor</span>
+      <span className="avt-user__role"><strong>Organization 1</strong></span>
+    </div>
+    <button type="button" className="avt" aria-label="Open the user menu" tabIndex={-1} style={{pointerEvents:'none'}}>ST</button>
+  </div>
+  <div className="avt-user">
+    <div className="avt-user__text">
+      <span className="avt-user__name">Sam Taylor</span>
+      <span className="avt-user__role">Admin</span>
+    </div>
+    <button type="button" className="avt" aria-label="Open the user menu" tabIndex={-1} style={{pointerEvents:'none'}}>ST</button>
+  </div>
+  <div className="avt-user">
+    <div className="avt-user__text">
+      <span className="avt-user__name">Sam Taylor</span>
+      <span className="avt-user__role"><strong>Organization 1:</strong> Admin</span>
+    </div>
+    <button type="button" className="avt" aria-label="Open the user menu" tabIndex={-1} style={{pointerEvents:'none'}}>ST</button>
+  </div>
+</Pair>
+
+<p className="caption">Company, role, and company with role.</p>
+
+The **switch** appears only when the user has access to more than one company or role. A user with a single company and a single role does not see it. When it appears, it is the same button for the company and the role (see [Switch](#switch)).
+
+<Pair kind="stack">
+  <div className="avt-user">
+    <div className="avt-user__text">
+      <span className="avt-user__name">Sam Taylor</span>
+      <span className="avt-user__role"><strong>Organization 1</strong><button type="button" className="avt-user__switch" aria-label="Switch organization or role" tabIndex={-1} style={{pointerEvents:'none'}}><Ic n="square-pen" s={16} /></button></span>
+    </div>
+    <button type="button" className="avt" aria-label="Open the user menu" tabIndex={-1} style={{pointerEvents:'none'}}>ST</button>
+  </div>
+  <div className="avt-user">
+    <div className="avt-user__text">
+      <span className="avt-user__name">Sam Taylor</span>
+      <span className="avt-user__role">Admin<button type="button" className="avt-user__switch" aria-label="Switch organization or role" tabIndex={-1} style={{pointerEvents:'none'}}><Ic n="square-pen" s={16} /></button></span>
+    </div>
+    <button type="button" className="avt" aria-label="Open the user menu" tabIndex={-1} style={{pointerEvents:'none'}}>ST</button>
+  </div>
+  <div className="avt-user">
+    <div className="avt-user__text">
+      <span className="avt-user__name">Sam Taylor</span>
+      <span className="avt-user__role"><strong>Organization 1:</strong> Admin<button type="button" className="avt-user__switch" aria-label="Switch organization or role" tabIndex={-1} style={{pointerEvents:'none'}}><Ic n="square-pen" s={16} /></button></span>
+    </div>
+    <button type="button" className="avt" aria-label="Open the user menu" tabIndex={-1} style={{pointerEvents:'none'}}>ST</button>
+  </div>
+</Pair>
+
+<p className="caption">The same three lines, for a user with access to more than one company or role.</p>
+
+</section>
+
+<section className="block" id="user-menu">
+
+## User menu
+
+The avatar opens the **user menu**, a panel that shows the user's details and a short list of links. While the menu is open the avatar is in its **active** state, so it is clear that it has been clicked.
+
+<Pair kind="menu">
+  <button type="button" className="avt avt--active" aria-label="User menu, open" tabIndex={-1} style={{pointerEvents:'none'}}>ST</button>
+  <div style={um.panel}>
+    <div style={um.head}>
+      <div style={um.who}>
+        <span className="avt avt--readonly" aria-hidden="true">ST</span>
+        <span style={um.text}>
+          <span style={um.name}>Sam Taylor</span>
+          <span style={um.org}>Organization 1</span>
+          <span>Admin</span>
+        </span>
+      </div>
+      <button type="button" style={um.logout} aria-label="Log out" tabIndex={-1}><Ic n="log-out" s={24} /></button>
+    </div>
+    <div style={um.item}><Ic n="settings" s={24} /><span style={um.grow}>Settings</span></div>
+    <div style={um.item}><Ic n="clipboard-check" s={24} /><span style={um.grow}>Diagnostics</span></div>
+    <div style={um.item}><Ic n="message-circle-question" s={24} /><span style={um.grow}>Technical support</span><Ic n="external-link" s={24} /></div>
+    <div style={um.item}><Ic n="book-user" s={24} /><span style={um.grow}>User manual</span><Ic n="external-link" s={24} /></div>
+    <div style={umAccount}><Ic n="circle-user" s={24} /><span style={um.grow}>Manage Namirial User Account</span><Ic n="external-link" s={24} /></div>
+  </div>
+</Pair>
+
+The panel has two parts:
+
+- **Header.** The read-only avatar, the name and up to two lines of information, and the **log out** button at the end, after a vertical divider.
+- **Links.** One row for each page of the product the user can reach from here. A link to another site or application ends with the external link icon. The last row is always **Manage Namirial User Account**, on the secondary background.
+
+| Part | Role | Source |
+|------|------|--------|
+| Panel | Fill | `--theme-background-secondary` |
+| Panel | Border / radius / shadow | `--theme-border`, `--border-regular` / `--radius-xl` (24px) / `--theme-shadow-layout` |
+| Header and link rows | Fill | `--theme-background` |
+| Header | Padding / bottom border | `--spacing-md` (16px) vertical and `--spacing-lg` (24px) horizontal / `--theme-border`, `--border-regular` |
+| Name | Color / style | `--theme-foreground-secondary`, `--font-size-md` (16px) / SemiBold |
+| User info | Color / style | `--theme-foreground-secondary`, `--font-size-sm` (14px) / Regular |
+| Link row | Padding / gap | `--spacing-md` (16px) vertical and `--spacing-lg` (24px) horizontal / `--spacing-md` (16px) |
+| Link row | Color / style | `--theme-foreground`, `--font-size-md` (16px) / SemiBold, 24px icons |
+| Link row, hover | Fill / indicator | `--nm-dropdown-item-hover-bg` / `--nm-dropdown-item-active-fg`, `--size-element-3xs` (4px) dot, `--radius-5xs` |
+
+On **hover**, a link row behaves like an item of the [Dropdown](/docs/v2/components/actions/dropdown): the fill changes to the hover color and a small dot appears at the start of the row. The text is already SemiBold, so it does not change. The last row, **Manage Namirial User Account**, follows the same rule.
+
+<Pair kind="menu">
+  <div style={um.panel}>
+    <div style={um.item}><Ic n="settings" s={24} /><span style={um.grow}>Settings</span></div>
+    <div style={umHover}><span style={umDot} aria-hidden="true"></span><Ic n="clipboard-check" s={24} /><span style={um.grow}>Diagnostics</span></div>
+    <div style={um.item}><Ic n="message-circle-question" s={24} /><span style={um.grow}>Technical support</span><Ic n="external-link" s={24} /></div>
+  </div>
+</Pair>
+
+</section>
+
+<section className="block" id="switch">
+
+## Switch
+
+The **company** and the **role** share **one** switch: a small ghost icon button at the end of the line. It appears **only** when the user has access to more than one company or role. The name never has a switch.
+
+<Pair kind="end">
+  <div className="avt-user">
+    <div className="avt-user__text">
+      <span className="avt-user__name">Sam Taylor</span>
+      <span className="avt-user__role"><strong>Organization 1:</strong> Admin<button type="button" className="avt-user__switch" aria-label="Switch organization or role" tabIndex={-1} style={{pointerEvents:'none'}}><Ic n="square-pen" s={16} /></button></span>
+    </div>
+    <button type="button" className="avt" aria-label="Open the user menu" tabIndex={-1} style={{pointerEvents:'none'}}>ST</button>
+  </div>
+</Pair>
+
+The button opens a **Switch organization and role** dialog, the same one the user sees after signing in. It opens on a **backdrop** that dims the page and blocks it until the user switches or cancels. The current company and role are already selected.
+
+<Pair kind="bare">
+  <div style={{position:'relative',width:'100%'}}>
+    <div aria-hidden="true" style={{position:'absolute',inset:0,padding:'var(--spacing-md)',background:'var(--theme-background-secondary)',display:'flex',justifyContent:'flex-end',alignItems:'flex-start'}}>
+      <div className="avt-user">
+        <div className="avt-user__text">
+          <span className="avt-user__name">Sam Taylor</span>
+          <span className="avt-user__role"><strong>Organization 1:</strong> Admin<span className="avt-user__switch" style={{display:'inline-flex',alignItems:'center',justifyContent:'center',width:24,height:24}}><Ic n="square-pen" s={16} /></span></span>
+        </div>
+        <span className="avt avt--active">ST</span>
+      </div>
+    </div>
+    <div style={{position:'relative',display:'flex',justifyContent:'center',padding:'calc(var(--size-element-4xl) + var(--spacing-md)) var(--spacing-xl) var(--spacing-xl)',background:'var(--nm-dialog-backdrop)'}}>
+      <div className="nm-dialog" style={{width:'560px',maxWidth:'100%'}}>
+        <div className="nm-dialog__header">
+          <h3 className="nm-dialog__title" style={{margin:0,fontSize:'var(--font-size-xl)'}}>Switch organization and role</h3>
+          <button type="button" className="nm-dialog__close" aria-label="Close" tabIndex={-1}><Ic n="x" s={16} /></button>
+        </div>
+        <div className="nm-dialog__body">
+          <p className="nm-dialog__description">Choose “All organizations” to work across all of them, or select one organization to continue with.</p>
+          <div className="act-list" style={{marginTop:'var(--spacing-lg)'}}>
+            <div className="act"><div className="act__details"><span className="act__text"><span className="act__title">All organizations</span></span></div><span className="nm-tag nm-tag--secondary"><span className="nm-tag__label">3 Roles</span></span></div>
+            <div style={{display:'flex',alignItems:'center',gap:'var(--spacing-xs)',width:'100%',fontSize:'var(--font-size-lg)',fontWeight:'var(--font-weight-semibold)'}}><Ic n="building-2" s={24} />Or choose one of 12 organizations</div>
+            <div className="nm-input nm-input--md" style={{width:'100%'}}>
+              <div className="nm-input__container">
+                <span className="nm-input__icon-leading"><Ic n="search" /></span>
+                <input type="search" className="nm-input__field" placeholder="Search organization" tabIndex={-1} />
+              </div>
+            </div>
+            <div className="act is-active">
+              <span className="act__action"><input type="radio" className="nm-radio" defaultChecked tabIndex={-1} /></span>
+              <div style={{display:'flex',flex:1,minWidth:0,flexDirection:'column',gap:'var(--spacing-3xs)'}}>
+                <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:'var(--spacing-xs)'}}><span className="act__title">Organization 1</span><span className="nm-tag nm-tag--secondary"><span className="nm-tag__label">3 Roles</span></span></div>
+                <div className="nm-input nm-input--select nm-input--md">
+                  <label className="nm-input__label">Select role</label>
+                  <div className="nm-input__container" role="combobox" aria-expanded="false">
+                    <span className="nm-input__select-value">Admin</span>
+                    <span className="nm-input__icon-trailing"><Ic n="chevron-down" /></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="act"><div className="act__details"><span className="act__text"><span className="act__title">Organization 2</span></span></div><span className="nm-tag nm-tag--secondary"><span className="nm-tag__label">2 Roles</span></span></div>
+            <div className="act"><div className="act__details"><span className="act__text"><span className="act__title">Organization 3</span></span></div><span className="nm-tag nm-tag--accent"><span className="nm-tag__label">Admin</span></span></div>
+          </div>
+        </div>
+        <div className="nm-dialog__footer" style={{alignItems:'center'}}>
+          <label className="nm-choice-field" style={{flex:'1 1 auto'}}><input type="checkbox" className="nm-checkbox" tabIndex={-1} /><span className="nm-choice-field__label">Remember your choice</span></label>
+          <div style={{display:'flex',flex:'none',gap:'var(--spacing-sm)',marginLeft:'auto'}}>
+            <button type="button" className="nm-button nm-button--secondary nm-button--md" tabIndex={-1}>Cancel</button>
+            <button type="button" className="nm-button nm-button--primary nm-button--md" tabIndex={-1}>Switch</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Pair>
+
+- **All organizations.** A card at the top to work across all of them. It shows how many roles the user has.
+- **One organization.** The list below has a search field. Each row shows the organization and the user's roles in it. When the user picks an organization with more than one role, the row opens a **Select role** field.
+- **Remember your choice.** A checkbox in the footer: the choice is selected automatically at the next sign-in.
+- **Narrow screens.** The footer wraps: the two buttons stay together and move below the checkbox.
+
+The dialog is a Modal Dialog (see [Dialogs](/docs/v2/components/messaging/dialogs)) made of the [Action card](/docs/v2/components/wrapper/action-card), [Tag](/docs/v2/components/data-display/tag), [Select](/docs/v2/components/form/select), [Search](/docs/v2/components/form/search) and [Checkbox](/docs/v2/components/form/checkbox), so it has no tokens of its own.
+
+</section>
+
+<section className="block" id="a11y">
+
+## Accessibility
+
+#### Semantics
+
+- The **avatar** is the interactive element, a real `<button>` with an `aria-label` that says what it opens ("Open the user menu"). The letters alone are not an accessible name. While the menu is open, `aria-expanded="true"` matches the active state.
+- The name, the company and the role are plain text next to the avatar. Do not make them links and do not underline them: they are not interactive.
+- The **read-only avatar** in the header of the menu sits next to the visible name: hide it from assistive technology with `aria-hidden="true"`.
+- The **switch** is a button with an `aria-label` such as "Switch organization or role". It opens a dialog (`role="dialog"`, `aria-modal="true"`) named by its title, "Switch organization and role".
+- In the dialog, the organizations are a **radio group** and the role is a labelled select, so the label "Select role" is read with it. "Remember your choice" is a checkbox with a visible label.
+- In the menu, the pages are real links and **Log out** is a button with a label. A link that leaves the product says so, for example with visually hidden text, as for any [Link](/docs/v2/components/navigation/link).
+
+#### Keyboard
+
+- The Tab order follows the reading order: the switch, if it is shown, then the avatar.
+- Enter or Space on the avatar opens the menu, and on the switch opens the dialog.
+- Escape closes the menu or the dialog. Focus goes back to the element that opened it: the avatar or the switch.
+- When the dialog opens, focus moves into it and stays inside until it is closed. The page behind the backdrop cannot be reached.
+- The [focus ring](/docs/v2/accessibility/focus-ring) (`--theme-focus`) is visible on every control.
+
+#### Contrast and color
+
+- The name, the company and the role use `--theme-foreground` or `--theme-foreground-secondary` on the secondary background, in light and in dark.
+- The active state of the avatar is shown by its ring, not by color alone.
+
+</section>

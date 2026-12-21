@@ -3,6 +3,7 @@
 
 # generated content
 .source
+/public/downloads/
 
 # test & build
 /coverage

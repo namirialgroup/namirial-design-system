@@ -1,0 +1,172 @@
+---
+title: Inner page
+description: The standard for the header and the content area of the internal pages of a product.
+---
+
+import { PageTemplate } from '@/components/nm/page-template';
+
+<p className="eyebrow">Patterns</p>
+
+<p className="lede">This pattern is the standard for the <strong>internal pages of a product</strong>: the pages the user reaches from the sidenav, such as a list, the detail of an item or a settings page. It defines the <strong>page header</strong> and where content can sit on the background.</p>
+
+<section className="block" id="overview">
+
+## Overview
+
+### When to use
+
+- When you design an internal page of a product: a main page, a page inside a group, or a page opened from them, such as the detail of an item in a list.
+
+### When not to use
+
+- For the homepage and for dashboards: they have their own composition, see the [Homepage](/docs/v2/patterns/page-templates/homepage).
+- For an area with its own navigation in place of the sidenav: use the [Workspace](/docs/v2/patterns/page-templates/workspace).
+
+### Terms
+
+| Term | Meaning |
+|------|---------|
+| Main | A top-level entry of the sidenav. It can be a page or a group of pages |
+| Group | A main entry that holds other pages. It is not a page: it only opens and closes |
+| Direct child | A page inside a group. Its parent is the group |
+| Child | A page reached from another page, for example the detail of a list item |
+
+</section>
+
+<section className="block" id="anatomy">
+
+## Anatomy
+
+Common to all the templates. The page has four parts.
+
+<PageTemplate variant="structure" height={480} label="A page with the sidenav on the left, the user block at the top right, the header with the title and the content with filters and a table." />
+
+1. **Sidenav.** Logo, section labels, items and groups. The active item has a tinted background and a bar on its left edge; an open group lists its children inside the tinted block.
+2. **User block.** Name, role and avatar at the top right of the content area.
+3. **Header.** The page title and, where the template defines it, the row below it. Each template describes its own header.
+4. **Content.** Filters, cards, tables and buttons can sit directly on the background. Anything else goes inside a card.
+
+</section>
+
+<section className="block" id="templates">
+
+## Templates
+
+In each figure below, the title shows where the page is in the navigation, the row under it shows the current page, and the back control appears only when there is a parent page to return to.
+
+### <span id="template-1a">First level: Main page</span>
+
+The page is a main entry of the sidenav. There is no parent page, so there is no back control and no row below the title.
+
+<PageTemplate variant="1a" height={420} label="Main page: the title with the Add new button, then filters and a table." />
+
+1. **Title.** Name of the current page, left aligned at the top of the content area. There is nothing above it.
+2. **Primary action, optional.** Primary button with a plus icon, directly after the title, labelled "Add new". It appears when the page lists items that can be created.
+3. **Content.** Filters, cards, tables and buttons sit directly on the background.
+
+### <span id="template-1b">First level: Direct child</span>
+
+The page is inside a group. The title is the group, and the row below names the current page.
+
+<PageTemplate variant="1b" height={480} label="Direct child page: the group as title, the row with the page name and the Add new item button, then a divider, filters and a table." />
+
+1. **Title: the group.** Name of the group the page belongs to. The group is not a page, so the title is not a link.
+2. **Current page name.** In the sidenav the group is open and this page is the active child.
+3. **Right slot.** On a list page, the creation button: primary, naming the item ("Add new item"), unlike the generic "Add new" of the first level main page. It sits at the right of the row, opposite the page name.
+4. **Divider.** A full-width line closes the row. The content starts below it.
+
+### <span id="template-2">Second level</span>
+
+The page is a child of a parent page. The title is the parent, the row below names the current page, and the back control returns to the parent.
+
+<PageTemplate variant="2" height={400} label="Detail page: the parent page as title, the row with the back control, the page name and the Actions button, then a divider and a card." />
+
+1. **Title: the parent page.** The parent exists as a page, for example "Organizations".
+2. **Back control.** Chevron at the left of the row. It returns to the parent page.
+3. **Current page name.** For a detail page, the name of the item.
+4. **Right slot.** On a detail page, an **Actions** menu button (label and kebab, secondary) that holds the actions on the single item. Edit and enable or disable are examples: the set depends on the item.
+5. **Divider.** Closes the row. The content starts below it.
+
+### <span id="template-3">Third level</span>
+
+The page is a child of a direct child. The title shows the group followed by the direct child, and the row below works as in the second level. Two separators are proposed and one will be chosen (see [Open point](#open-point)).
+
+**Variant A: pipe.** The direct child is set smaller, in the same weight.
+
+<PageTemplate variant="3-pipe" height={480} label="Third level page, variant A: the title reads Main group, a pipe, then Direct child in a smaller size; below, the back control, the page name and the Actions button." />
+
+**Variant B: slash.** Both parts have the same size and weight.
+
+<PageTemplate variant="3-slash" height={480} label="Third level page, variant B: the title reads Main group, a slash, then Direct child at the same size; below, the back control, the page name and the Actions button." />
+
+1. **Title: group and direct child.** The group, a separator and the direct child the current page belongs to.
+2. **Back control.** Returns to the direct child page.
+3. **Current page name.** For a detail page, the name of the item.
+4. **Right slot.** As in the second level. A detail page holds the Actions menu.
+5. **Divider.** Closes the row.
+
+</section>
+
+<section className="block" id="spacing">
+
+## Spacing and sizes
+
+Measures of the header and of the content area, for a content area of `1184px` next to the `256px` sidenav.
+
+#### Header
+
+| Part | Value |
+|------|-------|
+| Header padding above and below | `--spacing-md` (16px) |
+| Header padding at the sides | `--spacing-2xl` (40px) on the left, `--spacing-xl` (32px) on the right |
+| Gap between title, main action and user block | `--spacing-md` (16px) |
+| Title | `--font-size-175` (28px), SemiBold, line height 1.3. In the pipe variant the direct child is `--font-size-xl` (20px) |
+| User block | The [Avatar](/docs/v2/components/data-display/avatar) with the user name and role, `--spacing-md` (16px) apart |
+| Main action, optional | [Button](/docs/v2/components/actions/button) with size `sm`, intent `primary`, solid, with the plus icon and a text |
+
+#### Row below the title
+
+| Part | Value |
+|------|-------|
+| Row padding at the sides | `--spacing-xl` (32px) |
+| Gap between back control, page name and right slot | `--spacing-md` (16px) |
+| Page name | `--font-size-xl` (20px), SemiBold, line height 1.3 |
+| Back control | [Button](/docs/v2/components/actions/button) with size `sm`, intent `primary`, ghost, icon only, with the `chevron-left` icon |
+| Right slot | [Button](/docs/v2/components/actions/button) with size `sm`. The intent depends on the action, not on the template: `primary` for the main action, `secondary` for the other actions, such as the Actions menu |
+| Divider | `1px` line in `--theme-border`, along the whole bottom edge of the row |
+
+#### Content
+
+| Part | Value |
+|------|-------|
+| Page background | `--theme-background-secondary`, behind the header and the content |
+| Content padding | `--spacing-2xl` (40px) on all sides |
+| Gap between blocks | `--spacing-lg` (24px), for example between the filters, the card and the table |
+
+</section>
+
+<section className="block" id="accessibility">
+
+## Accessibility
+
+The rules follow from the structure of the template and from the [Sidenav](/docs/v2/components/navigation/sidenav#accessibility) page.
+
+- **Landmarks.** The sidenav is a `<nav>` with an `aria-label`. The header and the content are inside `<main>`, which exists once per page.
+- **Title.** The title is the only `<h1>` of the page. In the third level it holds the whole text ("Main group | Direct child"): the pipe or the slash is `aria-hidden`, so a screen reader reads the two names in a row.
+- **Group is not a link.** In the first level direct child the title is plain text, because the group is not a page.
+- **Name of the current page.** The name in the row below the title is an `<h2>`. The headings inside the content continue from there. The document `<title>` starts with the name of the current page.
+- **Back control.** It is a link, not a button, because it goes to a page. The chevron is `aria-hidden` and the link has a name that says where it goes, for example "Back to Parent page".
+- **Right slot.** The creation button has a visible text and its plus icon is `aria-hidden`. The Actions button has `aria-haspopup="menu"` and `aria-expanded`, and the kebab icon is `aria-hidden`.
+- **Divider.** It is a border, not an `<hr>`: it carries no meaning for a screen reader.
+- **Current item in the sidenav.** On a page of the template the matching item has `aria-current="page"`. On a detail page, the item of the parent has `aria-current="true"`: the user is inside that section but not on its page.
+- **Keyboard.** The Tab order follows the reading order: sidenav, user block, back control, right slot, content. The [focus ring](/docs/v2/accessibility/focus-ring) is visible on every control.
+
+</section>
+
+<section className="block" id="open-point">
+
+## Open point
+
+**Separator and size in the third level.** Pipe or slash. One review comment prefers the slash. The size of the direct child is part of the same choice: with the pipe it is set at `20px`, smaller than the group at `28px`; with the slash both parts have the same size. A vote is needed to choose a single standard.
+
+</section>

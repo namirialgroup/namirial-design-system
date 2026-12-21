@@ -3,20 +3,25 @@ title: Language & Country Switcher
 description: Guidance for building multilingual and multi-country switchers.
 ---
 
+import { Ic } from '@/components/nm/icon';
+
 ## Multilingual system (website, application, software)
 
 If the system supports more than one language and is **not** country-based, the best practice is to use a **text label**.
 
 The text label can be either the two-letter code ([ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)) or the complete language name written in its native language (endonym). You can find both on Wikipedia, in the **639-1** and **Native name (endonym)** columns.
 
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame"><div className="lsw"><button type="button" className="nm-button nm-button--secondary nm-button--md" tabIndex={-1}><Ic n="languages" />English<Ic n="chevron-down" /></button><div className="nm-dropdown" role="listbox"><div className="nm-dropdown__item" role="option"><span className="nm-dropdown__item-label">Deutsch</span></div><div className="nm-dropdown__item" role="option"><span className="nm-dropdown__item-label">Español</span></div><div className="nm-dropdown__item" role="option"><span className="nm-dropdown__item-label">Italiano</span></div><div className="nm-dropdown__item" role="option"><span className="nm-dropdown__item-label">Română</span></div></div></div></div><div className="desc">List each language by its native name (endonym), in a secondary button with a language icon that opens the menu.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame"><div className="lsw"><button type="button" className="nm-button nm-button--secondary nm-button--md" tabIndex={-1}><Ic n="languages" />English<Ic n="chevron-down" /></button><div className="nm-dropdown" role="listbox"><div className="nm-dropdown__item" role="option"><span className="nm-dropdown__item-label">German</span></div><div className="nm-dropdown__item" role="option"><span className="nm-dropdown__item-label">Spanish</span></div><div className="nm-dropdown__item" role="option"><span className="nm-dropdown__item-label">Italian</span></div><div className="nm-dropdown__item" role="option"><span className="nm-dropdown__item-label">Romanian</span></div></div></div></div><div className="desc">Don't list the languages by their English name. Users look for their own language, written the way they read it.</div></div>
+</div>
+
 ## Multi-country system (website, application, software)
 
 If the system changes its behaviour based on the user's country, the best practice is to use **country flags** paired with a text label — or, at the very least, an alternative text. The text should be the country name.
 
-## Examples of use
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame"><div className="lsw-stack"><div className="lsw-flags"><span>Countries:</span><span aria-hidden="true">🇬🇧</span><span aria-hidden="true">🇮🇹</span><span aria-hidden="true">🇩🇪</span><span aria-hidden="true">🇷🇴</span><span aria-hidden="true">🇧🇷</span></div><div className="lsw-flags"><span aria-hidden="true">🇮🇹</span><span>Italia</span><span aria-hidden="true">🇷🇴</span><span>România</span></div></div></div><div className="desc">In a multi-country system, pair each flag with the name of the country.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame"><div className="lsw-stack"><div className="lsw-flags"><span>Languages:</span><span aria-hidden="true">🇬🇧</span><span aria-hidden="true">🇮🇹</span><span aria-hidden="true">🇩🇪</span><span aria-hidden="true">🇷🇴</span><span aria-hidden="true">🇧🇷</span></div><div className="lsw-flags"><span aria-hidden="true">🇮🇹</span><span>Italiano</span><span aria-hidden="true">🇷🇴</span><span>Română</span></div></div></div><div className="desc">Don't use flags to stand for languages: a language is not a country, and flags alone have no text to read.</div></div>
+</div>
 
-<img
-  src="/img/v2/language-country-switcher-examples-v2.png"
-  alt="Don't and Do examples of language and country switchers. Don't: a row of bare flags labelled 'Languages', flags used as language labels (Italiano, Română), and a language dropdown listing languages by English exonym (German, Spanish, Italian, Romanian). Do: a language dropdown listing languages by their native endonym (Deutsch, Español, Italiano, Română), and a country switcher pairing each flag with its country name (Italia, România)."
-  style={{maxWidth: '760px', width: '100%', height: 'auto', display: 'block', margin: '1.5rem auto'}}
-/>

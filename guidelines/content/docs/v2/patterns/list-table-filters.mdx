@@ -1,16 +1,228 @@
 ---
-title: List, Table & Filters
-description: List & Table Layouts
+title: Data display & Filters
+description: How pages show their data with a list or a table, and where the search, the filters and the pagination go around it.
 ---
 
-This page defines standard layout patterns for placing filters, search inputs, bulk actions, and control toolbars around lists and tables.
+import { Ic } from '@/components/nm/icon';
 
-## Layout Order
+export const Search = ({ w = '220px' }) => (
+  <div className="nm-input nm-input--sm" style={{ width: w }}>
+    <div className="nm-input__container">
+      <span className="nm-input__icon-leading"><Ic n="search" /></span>
+      <input type="search" className="nm-input__field" placeholder="Search" aria-label="Search" tabIndex={-1} readOnly />
+    </div>
+  </div>
+);
 
-When present, controls and data views are arranged in the following sequence:
+export const Filter = ({ first, last, applied }) => (
+  <span className={'flt' + (applied ? ' is-applied' : '') + (first ? ' is-first' : '') + (last ? ' is-last' : '')}>
+    Filter name
+    {applied && <span className="flt__value"><span className="nm-tag nm-tag--primary"><span className="nm-tag__label">Tag</span></span></span>}
+    <Ic n="chevron-down" s={16} />
+  </span>
+);
 
-1. **Search Input (Optional):** Positioned first on the row when included.
-2. **Filters (Optional):** Follow immediately after search. If multiple filters are added, they wrap automatically to subsequent lines within the control container.
-    * **Reset Filters (Conditional):** Appears at the very end of the filters list only when one or more active filters are applied, allowing users to clear all selections at once.
-3. **Data Container:** The **List** or **Table** always follows the controls section. If no search or filters are required, the data container occupies the primary layout area directly.
-4. **Pagination (Optional):** Placed directly after the data container (centered or right-aligned) to enable navigation across multi-page datasets.
+export const Controls = ({ search = true, filters = true, applied = false, reset = false, width, chips = 3, narrow = false }) => (
+  <div className="flt-row" style={width ? { maxWidth: width } : undefined}>
+    {search && <Search w={narrow ? '160px' : undefined} />}
+    {filters && (
+      <>
+        {Array.from({ length: chips }, (_, i) => (
+          <Filter key={i} first={i === 0} last={i === chips - 1} applied={applied && i === 0} />
+        ))}
+        <span className="flt-tail">
+          <span className="nm-button nm-button--secondary nm-button--sm"><Ic n="sliders-horizontal" s={16} />Add filter</span>
+          {reset && <span className="nm-button nm-button--ghost nm-button--primary nm-button--sm">Reset</span>}
+        </span>
+      </>
+    )}
+  </div>
+);
+
+export const Table = ({ empty = false }) => (
+  <div className="tbl-wrap">
+    <table className="tbl">
+      <caption className="sr-only">Envelopes</caption>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Status</th>
+          <th scope="col">Date</th>
+        </tr>
+      </thead>
+      {!empty && (
+        <tbody>
+          <tr>
+            <td><span className="tbl__main">NDA Rossi</span></td>
+            <td><span className="tbl__status tbl__status--positive"><Ic n="check-circle" s={16} />Completed</span></td>
+            <td>12 Mar 2026</td>
+          </tr>
+          <tr>
+            <td><span className="tbl__main">Contract Verdi</span></td>
+            <td><span className="tbl__status tbl__status--accent"><Ic n="clock" s={16} />Waiting</span></td>
+            <td>10 Mar 2026</td>
+          </tr>
+          <tr>
+            <td><span className="tbl__main">Offer Bianchi</span></td>
+            <td><span className="tbl__status tbl__status--warning"><Ic n="alert-triangle" s={16} />Expiring</span></td>
+            <td>08 Mar 2026</td>
+          </tr>
+        </tbody>
+      )}
+    </table>
+    {empty && (
+      <div className="tbl-empty">
+        <div className="tbl-empty__art" aria-hidden="true">illustration</div>
+        <strong>No search results</strong>
+        <span>Try different keywords or remove some filters.</span>
+      </div>
+    )}
+  </div>
+);
+
+export const Footer = () => (
+  <div className="pager-footer" style={{ justifyContent: 'flex-end' }}>
+    <div className="pager-footer__group">
+      <span>1-10 of 100</span>
+      <div className="pager pager--sm">
+        <div className="pager__nav">
+          <button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="First page"><Ic n="chevrons-left" /></button>
+          <button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Previous page"><Ic n="chevron-left" /></button>
+        </div>
+        <div className="pager__pages">
+          <button type="button" className="pager__page is-selected" tabIndex={-1}>1</button>
+          <button type="button" className="pager__page" tabIndex={-1}>2</button>
+          <button type="button" className="pager__page" tabIndex={-1}>3</button>
+        </div>
+        <div className="pager__nav">
+          <button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Next page"><Ic n="chevron-right" /></button>
+          <button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" tabIndex={-1} aria-label="Last page"><Ic n="chevrons-right" /></button>
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
+export const Stack = ({ children }) => (
+  <div style={{ pointerEvents: 'none', width: '100%', display: 'flex', flexDirection: 'column', gap: 'var(--spacing-md)' }}>{children}</div>
+);
+
+<p className="eyebrow">Patterns</p>
+
+<p className="lede">Pages that show data generally use a <strong>list</strong> or a <strong>table</strong>. This pattern explains how to use them in the content of a page and where to put the <strong>search</strong>, the <strong>filters</strong> and the <strong>pagination</strong> that can go with them.</p>
+
+<section className="block" id="data">
+
+## Data display
+
+The pages that have to show data generally use the [List](/docs/v2/components/data-display/list) or the [Table](/docs/v2/components/data-display/table). They sit in the **content area** of the page, generally below the page title (see the [page templates](/docs/v2/patterns/page-templates/inner-page)), and they are the data container of the pattern.
+
+The other elements are optional and go around the container, always in the same order from top to bottom: the search and the filters above it, the pagination below it. A page uses only the ones it needs, and the others keep their order.
+
+<div className="hero-stage hero-stage--secondary">
+<Stack>
+<Controls chips={0} narrow />
+<Table />
+<Footer />
+</Stack>
+</div>
+
+</section>
+
+<section className="block" id="controls">
+
+## Search and filters
+
+Search and filters help the user find the records. They share **one row**, above the data container, and they are independent: a page can have only the search, only the [filters](/docs/v2/components/data-display/filters), or both. When both are present the search is at the start of the row and the filters follow it. When one is missing, the other starts the row.
+
+<div className="hero-stage hero-stage--secondary">
+<Stack>
+<Controls filters={false} />
+</Stack>
+</div>
+<p className="caption">Search only.</p>
+
+<div className="hero-stage hero-stage--secondary">
+<Stack>
+<Controls search={false} chips={2} />
+</Stack>
+</div>
+<p className="caption">Filters only.</p>
+
+Whether the filters start already visible is a choice of the page, explained in the [Filters](/docs/v2/components/data-display/filters#behavior) component.
+
+</section>
+
+<section className="block" id="pagination">
+
+## Pagination
+
+The pagination is **optional** and sits directly **after** the data container, on a footer below it. Use it when the records are on more than one page. It is aligned to the right or centered, like in the page footer of the [Pager](/docs/v2/components/navigation/pager#footer), where the rows per page and the range of the records can go with it.
+
+<div className="hero-stage hero-stage--secondary">
+<Stack>
+<Table />
+<Footer />
+</Stack>
+</div>
+
+</section>
+
+<section className="block" id="no-results">
+
+## No results
+
+When the search or the filters return **no record**, the controls stay where they are, with the values the user chose, and the data container shows the **no results** message of the [Table](/docs/v2/components/data-display/table#empty). In this way the user can change the search, edit a filter or press Reset without going anywhere else.
+
+<div className="hero-stage hero-stage--secondary">
+<Stack>
+<Controls applied reset />
+<Table empty />
+</Stack>
+</div>
+
+</section>
+
+<section className="block" id="do-dont">
+
+## Do and don't
+
+**Do**
+
+* Keep the search and the filters on the same row, above the data container, with the search first when both are present.
+* Keep the controls on screen when there are no results, so the user can change them.
+* Leave out the controls that the page does not need, and keep the order of the others.
+
+**Don't**
+
+* Do not stack the search and the filters on separate rows.
+* Do not put the search or the filters below or beside the data container.
+* Do not put the pagination above the data container.
+
+</section>
+
+<section className="block" id="accessibility">
+
+## Accessibility
+
+* **Reading order.** The source order is the visual order: search, filters and Reset when present, then the data container and the pagination. A screen reader user and a keyboard user meet the controls before the records, in the same sequence as the sighted user.
+* **Search.** The field has an accessible name, such as "Search", because it has no visible label. See the [Search](/docs/v2/components/form/search#accessibility) page.
+* **Filters.** They are in a `role="group"` with an `aria-label` such as "Filters". See the [Filters](/docs/v2/components/data-display/filters#accessibility) page for the roles, the focus and the keyboard.
+* **Result of a change.** When the list changes after a search or a filter, announce the new count in an `aria-live="polite"` region, for example "12 results". With no records, the message has `role="status"`.
+* **Pagination.** The pager is a `nav` with `aria-label="Pagination"`, and the current page has `aria-current="page"`. See the [Pager](/docs/v2/components/navigation/pager#accessibility) page.
+
+</section>
+
+<section className="block" id="components">
+
+## Components
+
+The pattern is made of these components. Each page defines the look, the states and the tokens of its part.
+
+* [Search](/docs/v2/components/form/search)
+* [Filters](/docs/v2/components/data-display/filters)
+* [List](/docs/v2/components/data-display/list)
+* [Table](/docs/v2/components/data-display/table)
+* [Pager](/docs/v2/components/navigation/pager)
+
+</section>

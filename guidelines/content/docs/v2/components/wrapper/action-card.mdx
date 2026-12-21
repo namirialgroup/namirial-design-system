@@ -150,7 +150,7 @@ These roles come from standard patterns. They are not drawn in Figma.
 - **Radio**: a set of action cards is a group of radio buttons. Wrap it in a `<fieldset>` with a `<legend>`, and make each card a `<label>` around a real `<input type="radio">` with the same `name`. The whole card is the click target. Arrow keys move the selection and Tab lands once on the group. In the Compact card the input is visually hidden, but it is still a real radio.
 - **Click2go**: the whole card is a link (`<a>`) when it opens another page, or a `<button>` when the wizard moves on in the same page. The arrow is decorative: `aria-hidden="true"`. The accessible name is the title, and the description can be linked with `aria-describedby`.
 - The selected state is never only a color: in the Expanded card the radio is **filled**, and the input exposes `checked` to assistive technology. In the Compact card the hidden radio exposes it.
-- Focus: show the standard [focus ring](/docs/v2/accessibility#focus-ring) around the **whole card** when its input, link or button has focus (use `:focus-within`).
+- Focus: show the standard [focus ring](/docs/v2/accessibility/focus-ring) around the **whole card** when its input, link or button has focus (use `:focus-within`).
 
 </section>
 

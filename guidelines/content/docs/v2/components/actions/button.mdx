@@ -207,9 +207,9 @@ Intent communicates what an action means. Pick the one that matches the semantic
 
 <section className="block" id="styles">
 
-## Solid & ghost
+## Variants
 
-Every intent is available as **solid** (filled container with border) or **ghost** (transparent until hovered). Choose by hierarchy, not by taste.
+Every intent is available as **solid** (filled container with border) or **ghost** (transparent until hovered). Choose by hierarchy, not by taste. The solid style also comes with a **full-radius** shape, for the few cases described below.
 
 ### Solid
 
@@ -232,6 +232,27 @@ Ghost buttons sit lighter on the canvas. Use them for tertiary actions, table-ro
   <button className="nm-button nm-button--accent nm-button--md nm-button--ghost">Buy</button>
   <button className="nm-button nm-button--negative nm-button--md nm-button--ghost"><Ic n="trash-2" />Delete</button>
 </div>
+
+### Full radius
+
+The full-radius button is a solid button with a **capsule** shape: it works exactly like the solid one, and only the corner radius changes, to `--radius-full`. Add `nm-button--pill` to a solid button. It keeps every intent, size, state and icon variant, and an icon-only button becomes a circle.
+
+<div className="example">
+  <button className="nm-button nm-button--primary nm-button--md nm-button--pill"><Ic n="download" />Download</button>
+  <button className="nm-button nm-button--secondary nm-button--md nm-button--pill">Cancel</button>
+  <button className="nm-button nm-button--accent nm-button--md nm-button--pill">Continue<Ic n="arrow-right" /></button>
+  <button className="nm-button nm-button--primary nm-button--icon-only nm-button--md nm-button--pill" aria-label="Settings"><Ic n="settings" /></button>
+  <button className="nm-button nm-button--accent nm-button--icon-only nm-button--md nm-button--pill" aria-label="Add"><Ic n="plus" /></button>
+</div>
+
+<p className="caption">Solid · md · label, icon and icon-only</p>
+
+#### When to use it
+
+Full radius is not a free alternative to the standard solid button. Use it for:
+
+- **Mobile**, where the rounder shape and the circular icon-only button suit touch layouts.
+- A **particularly stand-out action**, such as the main call to action of a screen. Do not mix it at random with standard solid buttons: within a view, buttons share one shape, and the full-radius one is the exception that marks an action as special.
 
 </section>
 
@@ -290,7 +311,11 @@ Reserve for actions that are universally recognized (✕ close, ⋯ more, ◀ ba
   <button className="nm-button nm-button--accent nm-button--icon-only nm-button--md" aria-label="Add"><Ic n="plus" /></button>
   <button className="nm-button nm-button--negative nm-button--icon-only nm-button--md nm-button--ghost" aria-label="Delete"><Ic n="trash-2" /></button>
   <button className="nm-button nm-button--primary nm-button--icon-only nm-button--md" aria-label="Settings"><Ic n="settings" /></button>
+  <button className="nm-button nm-button--primary nm-button--icon-only nm-button--md nm-button--pill" aria-label="Settings"><Ic n="settings" /></button>
+  <button className="nm-button nm-button--accent nm-button--icon-only nm-button--md nm-button--pill" aria-label="Add"><Ic n="plus" /></button>
 </div>
+
+<p className="caption">The last two use the full-radius shape: see <a href="#full-radius">Full radius</a>.</p>
 
 </section>
 
@@ -540,6 +565,7 @@ The component uses BEM modifier classes. Import `namirial-theme.css` and compose
 | `nm-button--{intent}` | primary · secondary · accent · positive · negative · warning · info | `primary` |
 | `nm-button--{style}` | ghost (omit for solid) | solid |
 | `nm-button--{size}` | xs · sm · md · lg · xl | `md` |
+| `nm-button--pill` | full radius (`--radius-full`) instead of the size's radius, on a solid button | — |
 | `nm-button--icon-only` | square aspect ratio, no horizontal padding | — |
 
 </section>

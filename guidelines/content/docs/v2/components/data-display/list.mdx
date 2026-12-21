@@ -1,8 +1,222 @@
 ---
 title: List
-description: Coming soon.
+description: Show a series of items one under the other, each in a row with free content.
 ---
 
-<Callout type="info">
-  Documentation for this component is currently under development.  Check back soon.
-</Callout>
+<p className="eyebrow">Components · Data display</p>
+
+<p className="lede">A list shows a series of items <strong>one under the other</strong>, each in its own row. The content of a row is free: the list gives the space, the divider and the behavior.</p>
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%'}}><ul className="lst" aria-label="Items"><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 1</span><span className="lst__sec">Description</span></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 2</span><span className="lst__sec">Description</span></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 3</span><span className="lst__sec">Description</span></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 4</span><span className="lst__sec">Description</span></span></li></ul></div></div>
+
+<section className="block" id="overview">
+
+## Overview
+
+### When to use
+
+- To show a series of items where each one is read as a whole: a few lines of text, and maybe an action.
+- When the rows do not have the same content, or the user does not need to compare values column by column.
+
+### When not to use
+
+- To compare values across rows, sort or select several rows: use the [Table](/docs/v2/components/data-display/table).
+- For hierarchical data: use the [Tree view](/docs/v2/components/data-display/tree-view).
+- To show and hide blocks of content: use the [Collapse](/docs/v2/components/data-display/collapse).
+
+</section>
+
+<section className="block" id="anatomy">
+
+## Anatomy
+
+A list is made of **rows**, separated by a **divider**. Rows can be gathered in **groups**, each with a header. The content of a row is a free slot: the list does not decide what is inside.
+
+#### Tokens and values that drive each part
+
+| Part | Fill | Notes |
+|------|------|-------|
+| Row | `--theme-background` | `--spacing-md` (16px) above and below in the default size, `--spacing-xs` (8px) in the compact size, `--spacing-md` (16px) at the sides. The text is `--theme-foreground` |
+| Outer border | none | `1px` line around the list, in `--theme-border-soft`, with the `--radius-2xs` (8px) corners. Removed by the border less option |
+| Divider | none | `1px` line between one row and the next, in `--theme-border-soft`. None above the first row or below the last |
+| Group header | `--theme-background` | Label in SemiBold 12px, in `--theme-foreground-muted`, `--spacing-xs` above and below and `--spacing-md` at the sides |
+| Hover | table row hover color (surface-200 light, surface-800 dark) | A `4×4` indicator at the left, centered in height, about `6px` from the edge. The same as the [Table](/docs/v2/components/data-display/table#rows) |
+
+</section>
+
+<section className="block" id="preset">
+
+## Row preset
+
+The content of a row is free, but the list offers a **preset** for the common case. It has three parts: the **primary text**, an optional **second line** and an optional **end slot**.
+
+
+<div className="hero-stage" style={{margin:'var(--spacing-md) 0 var(--spacing-3xl)'}}><div style={{pointerEvents:'none',width:'100%'}}><ul className="lst" aria-label="Items"><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 1</span><span className="lst__sec">Description</span></span><span className="lst__end"><span className="nm-tag nm-tag--accent">Label</span></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 2</span><span className="lst__sec">Description</span></span><span className="lst__end"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 3</span><span className="lst__sec">Description</span></span><span className="lst__end"><input type="radio" className="nm-radio" tabIndex={-1} aria-label="Select" /></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 4</span><span className="lst__sec">Description</span></span><span className="lst__end"><input type="checkbox" className="nm-checkbox" tabIndex={-1} aria-label="Select" /></span></li></ul></div></div>
+
+The primary text is SemiBold `14px`. The second line is `12px`, in the muted color, and it can be a plain text or a status with an icon and a color. It sits `--spacing-3xs` (4px) under the primary text. The end slot holds what belongs to the row and not to its text: a Tag, a Button, a link, a Radio or a Checkbox. It stays on the right, at `--spacing-md` (16px) from the text, and it keeps its own size.
+
+When the row has a Radio or a Checkbox in the end slot, the whole row selects it: the control is only the visual state, so it does not need to be reached on its own.
+
+</section>
+
+<section className="block" id="size">
+
+## Size
+
+The list has two sizes. They change only the space above and below each row. The side padding, the divider and the text are the same.
+
+| Size | Padding above and below | When to use |
+|------|-------------------------|-------------|
+| Default | `--spacing-md` (16px) | Rows with more content, such as a second line or controls |
+| Compact | `--spacing-xs` (8px) | Simple rows with little content |
+
+
+<div className="hero-stage" style={{margin:'var(--spacing-md) 0 var(--spacing-3xl)'}}><div style={{pointerEvents:'none',width:'100%'}}><ul className="lst" aria-label="Default size"><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 1</span></span><span className="lst__end"><span className="lst__meta">15/05/2025</span></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 2</span></span><span className="lst__end"><span className="lst__meta">15/05/2025</span></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 3</span></span><span className="lst__end"><span className="lst__meta">15/05/2025</span></span></li></ul></div></div>
+
+<div className="hero-stage" style={{margin:'var(--spacing-md) 0 var(--spacing-3xl)'}}><div style={{pointerEvents:'none',width:'100%'}}><ul className="lst lst--compact" aria-label="Compact size"><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 1</span></span><span className="lst__end"><span className="lst__meta">15/05/2025</span></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 2</span></span><span className="lst__end"><span className="lst__meta">15/05/2025</span></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 3</span></span><span className="lst__end"><span className="lst__meta">15/05/2025</span></span></li></ul></div></div>
+
+</section>
+
+<section className="block" id="borderless">
+
+## Border less
+
+By default the list has an outer border and a divider between the rows. The **border less** option removes both and keeps the background: the rows are separated only by their padding. Use it when the list sits inside another container that already has a border, such as a [Collapse](/docs/v2/components/data-display/collapse) or a card.
+
+
+<div className="hero-stage" style={{margin:'var(--spacing-md) 0 var(--spacing-3xl)'}}><div style={{pointerEvents:'none',width:'100%'}}><ul className="lst lst--borderless" aria-label="Items"><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 1</span><span className="lst__sec">Description</span></span><span className="lst__end"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 2</span><span className="lst__sec">Description</span></span><span className="lst__end"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 3</span><span className="lst__sec">Description</span></span><span className="lst__end"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></span></li></ul></div></div>
+
+</section>
+
+<section className="block" id="flagged">
+
+## Flagged row
+
+A row can be **flagged** to stand out from the others. The flag is generic: it marks the rows that need attention, for example the unread messages in a list of messages, or the items that are new since the last visit.
+
+<div className="hero-stage" style={{margin:'var(--spacing-md) 0 var(--spacing-3xl)'}}><div style={{pointerEvents:'none',width:'100%'}}><ul className="lst" aria-label="Items"><li className="lst__group">Group title</li><li className="lst__item is-flagged"><span className="lst__text"><span className="lst__main">Item title 1</span><span className="lst__sec">Description</span></span><span className="lst__end"><span className="lst__meta">15/05/2025</span><span className="lst__dot"><span className="nm-badge nm-badge--dot nm-badge--accent" aria-hidden="true"></span></span></span></li><li className="lst__item is-flagged"><span className="lst__text"><span className="lst__main">Item title 2</span><span className="lst__sec">Description</span></span><span className="lst__end"><span className="lst__meta">15/05/2025</span><span className="lst__dot"><span className="nm-badge nm-badge--dot nm-badge--accent" aria-hidden="true"></span></span></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 3</span><span className="lst__sec">Description</span></span><span className="lst__end"><span className="lst__meta">15/05/2025</span><span className="lst__dot"></span></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 4</span><span className="lst__sec">Description</span></span><span className="lst__end"><span className="lst__meta">15/05/2025</span><span className="lst__dot"></span></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 5</span><span className="lst__sec">Description</span></span><span className="lst__end"><span className="lst__meta">15/05/2025</span><span className="lst__dot"></span></span></li></ul></div></div>
+
+The flagged row has the `--theme-background-accent` fill, a `1px` line above and below in `--theme-border`, and an indicator in the end slot: a [Badge](/docs/v2/components/data-display/badge) dot. The other end-slot content, such as the date, stays in place, so the columns of the rows keep aligned: reserve the space of the indicator in the rows that do not have it.
+
+</section>
+
+<section className="block" id="interaction">
+
+## Interaction
+
+Because a row accepts any content, the hover and focus states are not fixed by the list: they depend on what the row contains. There are three cases.
+
+In the first, the row has a **single destination**, and the whole row is clickable. It shows the hover and takes the standard [focus ring](/docs/v2/accessibility/focus-ring). A button in the row, such as "Open", is fine when it does the same as clicking the row.
+
+<div className="hero-stage" style={{margin:'var(--spacing-md) 0 var(--spacing-3xl)'}}><div style={{pointerEvents:'none',width:'100%'}}><ul className="lst" aria-label="Items"><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 1</span><span className="lst__sec">Description</span></span><span className="lst__end"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></span></li><li className="lst__item is-hover"><span className="lst__text"><span className="lst__main">Item title 2</span><span className="lst__sec">Description</span></span><span className="lst__end"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 3</span><span className="lst__sec">Description</span></span><span className="lst__end"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></span></li></ul></div></div>
+
+In the second, the row is **static**: there is nothing to click. It has no hover and does not take focus.
+
+<div className="hero-stage" style={{margin:'var(--spacing-md) 0 var(--spacing-3xl)'}}><div style={{pointerEvents:'none',width:'100%'}}><ul className="lst" aria-label="Items"><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 1</span><span className="lst__sec">Description</span></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 2</span><span className="lst__sec">Description</span></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 3</span><span className="lst__sec">Description</span></span></li></ul></div></div>
+
+In the third, the row contains **different actions**, for example "Edit" and "Delete", or a name that opens the detail and a button that opens the edit mode. The row is not clickable as a whole and has no hover: only the single buttons and links react, each with its own hover and focus.
+
+<div className="hero-stage" style={{margin:'var(--spacing-md) 0 var(--spacing-3xl)'}}><div style={{pointerEvents:'none',width:'100%'}}><ul className="lst" aria-label="Items"><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 1</span><span className="lst__sec">Description</span></span><span className="lst__end"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Edit</button><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Delete</button></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 2</span><span className="lst__sec">Description</span></span><span className="lst__end"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Edit</button><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Delete</button></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 3</span><span className="lst__sec">Description</span></span><span className="lst__end"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Edit</button><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Delete</button></span></li></ul></div></div>
+
+When every row has many actions, crossing all the buttons with Tab is long: to reach the fourth action of the fifth row the user would press Tab many times. In that case the row itself can take focus: the user reaches the fifth row with one Tab per row, enters it, and then moves between its actions.
+
+</section>
+
+<section className="block" id="groups">
+
+## Groups
+
+Rows can be gathered in groups, each with a header that names it, such as a date. The header has the same fill as the rows. While the user scrolls through a group, its header stays at the top of the list.
+
+<div className="hero-stage" style={{margin:'var(--spacing-md) 0 var(--spacing-3xl)'}}><div style={{pointerEvents:'none',width:'100%'}}><ul className="lst" aria-label="Items"><li className="lst__group">Group title 1</li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 1</span><span className="lst__sec">Supporting text</span></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 2</span><span className="lst__sec">Supporting text</span></span></li><li className="lst__group">Group title 2</li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 3</span><span className="lst__sec">Supporting text</span></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 4</span><span className="lst__sec">Supporting text</span></span></li></ul></div></div>
+
+</section>
+
+<section className="block" id="dark">
+
+## Light & dark theme
+
+The list colors switch with the theme.
+
+<div className="theme-pair">
+<div className="theme-card" data-theme="light"><div className="theme-label">Light <span>data-theme="light"</span></div><div className="theme-frame" style={{pointerEvents:'none',flexDirection:'column',alignItems:'stretch'}}><ul className="lst" aria-label="Items"><li className="lst__group">Group title</li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 1</span><span className="lst__sec">Supporting text</span></span><span className="lst__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></span></li><li className="lst__item is-hover"><span className="lst__text"><span className="lst__main">Item title 2</span><span className="lst__sec">Supporting text</span></span><span className="lst__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 3</span><span className="lst__sec">Supporting text</span></span><span className="lst__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></span></li></ul></div></div>
+<div className="theme-card" data-theme="dark"><div className="theme-label">Dark <span>data-theme="dark"</span></div><div className="theme-frame" style={{pointerEvents:'none',flexDirection:'column',alignItems:'stretch'}}><ul className="lst" aria-label="Items"><li className="lst__group">Group title</li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 1</span><span className="lst__sec">Supporting text</span></span><span className="lst__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></span></li><li className="lst__item is-hover"><span className="lst__text"><span className="lst__main">Item title 2</span><span className="lst__sec">Supporting text</span></span><span className="lst__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 3</span><span className="lst__sec">Supporting text</span></span><span className="lst__actions"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></span></li></ul></div></div>
+</div>
+
+</section>
+
+<section className="block" id="dodont">
+
+## Do & don't
+
+<div className="dodont">
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame" style={{pointerEvents:'none'}}><ul className="lst" aria-label="Items"><li className="lst__item is-hover"><span className="lst__text"><span className="lst__main">Item title 1</span><span className="lst__sec">Description</span></span><span className="lst__end"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 2</span><span className="lst__sec">Description</span></span><span className="lst__end"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 3</span><span className="lst__sec">Description</span></span><span className="lst__end"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button></span></li></ul></div><div className="desc">Show the row hover when the row has a single destination: the button does the same as clicking the row.</div></div>
+  <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame" style={{pointerEvents:'none'}}><ul className="lst" aria-label="Items"><li className="lst__item is-hover"><span className="lst__text"><span className="lst__main">Item title 1</span><span className="lst__sec">Description</span></span><span className="lst__end"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Edit</button></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 2</span><span className="lst__sec">Description</span></span><span className="lst__end"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Edit</button></span></li><li className="lst__item"><span className="lst__text"><span className="lst__main">Item title 3</span><span className="lst__sec">Description</span></span><span className="lst__end"><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Open</button><button type="button" className="nm-button nm-button--secondary nm-button--sm" tabIndex={-1}>Edit</button></span></li></ul></div><div className="desc">Don't show the hover on a row with different actions. Here "Open" and "Edit" lead to different places, so the row has no single destination: only the buttons react.</div></div>
+</div>
+
+</section>
+
+<section className="block" id="accessibility">
+
+## Accessibility
+
+### Semantics
+
+- **List.** Use a real list, a `<ul>` with one `<li>` per row, so the screen reader says how many items there are. If there are groups, give each group its own list and name it with `aria-labelledby` pointing to its header.
+- **Flagged row.** The meaning is not only in the color and the dot: say it in text too, for example with a visually hidden "Unread" in the row, so a screen reader user knows which rows stand out.
+- **Row with a single destination.** The row has a real link in its main content, and is not clickable only as a whole row: hover does not exist for keyboard users, so the link is what they reach with Tab.
+- **Row with different actions.** Each action is its own link or button, with a name that says on what: "Edit Item title 1", not "Edit" repeated in every row. A button with only an icon needs an `aria-label`.
+
+### Keyboard
+
+- Tab and Shift+Tab move between links and buttons in order. A static row is not a stop.
+
+</section>
+
+<section className="block" id="tokens">
+
+## Token reference
+
+The theme has no list tokens yet. The demos use these.
+
+<table className="tokens-table">
+<thead><tr><th>Token</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td className="tok">--spacing-xs</td><td>Row padding above and below (compact size)</td></tr>
+<tr><td className="tok">--spacing-3xs</td><td>Gap between the primary text and the second line</td></tr>
+<tr><td className="tok">--radius-2xs</td><td>Corners of the outer border</td></tr>
+<tr><td className="tok">--spacing-md</td><td>Row padding at the sides and, in the default size, above and below. Also the gap before the end slot</td></tr>
+<tr><td className="tok">--theme-background-accent</td><td>Fill of the flagged row</td></tr>
+<tr><td className="tok">--theme-border</td><td>Lines above and below the flagged row</td></tr>
+<tr><td className="tok">--theme-border-soft</td><td>Divider between rows</td></tr>
+<tr><td className="tok">--theme-background</td><td>Rows and group header</td></tr>
+<tr><td className="tok">--theme-foreground</td><td>Text of the rows</td></tr>
+<tr><td className="tok">--theme-foreground-muted</td><td>Second line of the row and group header label</td></tr>
+<tr><td className="tok">--table-row-hover-background</td><td>Row hover (surface-200 light, surface-800 dark). It is the same token as the Table, and it is not in the theme CSS yet</td></tr>
+</tbody>
+</table>
+
+</section>
+
+<section className="block" id="code-usage">
+
+## Implementation
+
+The list is not available as ready-made classes in `namirial-theme.css` yet: compose it from the tokens above.
+
+```html
+<link rel="stylesheet" href="namirial-theme.css">
+
+<ul aria-label="Items">
+  <li>
+    <span>Item title 1</span>
+    <a href="/items/1">Open</a>
+  </li>
+  <li>
+    <span>Item title 2</span>
+    <a href="/items/2">Open</a>
+  </li>
+</ul>
+```
+
+</section>

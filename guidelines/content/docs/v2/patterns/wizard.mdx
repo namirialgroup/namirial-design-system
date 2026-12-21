@@ -1,8 +1,119 @@
 ---
 title: Wizard
-description: Coming soon.
+description: How to build a step-by-step flow, with its stepper, its buttons and the content of a step.
 ---
 
-<Callout type="info">
-  Documentation for this component is currently under development.
-</Callout>
+import { Ic } from '@/components/nm/icon';
+
+<p className="eyebrow">Patterns</p>
+
+<p className="lede">A wizard guides the user through a task in <strong>steps</strong>. This pattern defines how to combine the <a href="/docs/v2/components/process/steps">Steps</a> component, the <strong>buttons</strong> and the <strong>content of a step</strong>.</p>
+
+<section className="block" id="anatomy">
+
+## Anatomy
+
+A wizard has three parts:
+
+1. the **stepper**, which shows the steps and the current one;
+2. the **content of the step**: a title, an introductory text and the content itself;
+3. the **buttons**, to move between the steps.
+
+<div className="frm-frame"><div style={{pointerEvents:'none'}}><div className="wiz"><div className="stp-list stp-list--h"><div className="stp is-done"><span className="stp__title-row"><span className="stp__badge">1</span><span className="stp__title">Account</span><span className="stp__line" /></span></div><div className="stp is-current"><span className="stp__title-row"><span className="stp__badge">2</span><span className="stp__title">Company</span><span className="stp__line" /></span></div><div className="stp is-next"><span className="stp__title-row"><span className="stp__badge">3</span><span className="stp__title">Review</span></span></div></div><div className="wiz__main"><h3 className="wiz__title">Company</h3><p className="wiz__intro">Tell us about your company. You can change these details later.</p><div className="wiz__body"><div className="nm-input nm-input--md"><label className="nm-input__label">Company name</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="Namirial S.p.A." tabIndex={-1} /></div></div><div className="nm-input nm-input--md"><label className="nm-input__label">VAT number</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div></div><div className="wiz__footer"><span className="nm-button nm-button--secondary nm-button--md"><Ic n="chevron-left" />Back</span><span className="nm-button nm-button--primary nm-button--md">Next<Ic n="chevron-right" /></span></div></div></div></div></div>
+
+<p className="caption">A compact wizard with a horizontal stepper.</p>
+
+</section>
+
+<section className="block" id="stepper">
+
+## Stepper
+
+The stepper uses the [Steps](/docs/v2/components/process/steps) component. Its layout depends on the **content** of the wizard.
+
+| Wizard | Stepper |
+| --- | --- |
+| Compact: few fields in each step | Horizontal, above the content |
+| Long: a long form or a lot of content in each step | Vertical, beside the content |
+| Mobile | Horizontal, with the title of the **current step only**. The other steps show the number |
+
+<div className="frm-frame"><div style={{pointerEvents:'none'}}><div className="wiz wiz--v"><div className="stp-list stp-list--v"><div className="stp is-done"><span className="stp__left"><span className="stp__badge">1</span><span className="stp__line" /></span><span className="stp__content"><span className="stp__title">Account</span></span></div><div className="stp is-done"><span className="stp__left"><span className="stp__badge">2</span><span className="stp__line" /></span><span className="stp__content"><span className="stp__title">Company</span></span></div><div className="stp is-current"><span className="stp__left"><span className="stp__badge">3</span><span className="stp__line" /></span><span className="stp__content"><span className="stp__title">Contacts</span></span></div><div className="stp is-next"><span className="stp__left"><span className="stp__badge">4</span><span className="stp__line" /></span><span className="stp__content"><span className="stp__title">Billing</span></span></div><div className="stp is-next"><span className="stp__left"><span className="stp__badge">5</span></span><span className="stp__content"><span className="stp__title">Review</span></span></div></div><div className="wiz__main"><h3 className="wiz__title">Contacts</h3><p className="wiz__intro">Add the people who receive the notifications.</p><div className="wiz__body"><div className="nm-input nm-input--md"><label className="nm-input__label">Full name</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div><div className="nm-input nm-input--md"><label className="nm-input__label">Email address</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div><div className="nm-input nm-input--md"><label className="nm-input__label">Phone number</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div><div className="nm-input nm-input--md"><label className="nm-input__label">Job title</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div></div><div className="wiz__footer"><span className="nm-button nm-button--secondary nm-button--md"><Ic n="chevron-left" />Back</span><span className="nm-button nm-button--primary nm-button--md">Next<Ic n="chevron-right" /></span></div></div></div></div></div>
+
+<p className="caption">A wizard with long content and a vertical stepper.</p>
+
+<div className="frm-frame"><div style={{pointerEvents:'none'}}><div className="wiz wiz--m"><div className="stp-list stp-list--h"><div className="stp is-done"><span className="stp__title-row"><span className="stp__badge">1</span><span className="stp__line" /></span></div><div className="stp is-current"><span className="stp__title-row"><span className="stp__badge">2</span><span className="stp__title">Company</span><span className="stp__line" /></span></div><div className="stp is-next"><span className="stp__title-row"><span className="stp__badge">3</span><span className="stp__line" /></span></div><div className="stp is-next"><span className="stp__title-row"><span className="stp__badge">4</span></span></div></div><div className="wiz__main"><h3 className="wiz__title">Company</h3><p className="wiz__intro">Tell us about your company.</p><div className="wiz__body"><div className="nm-input nm-input--md"><label className="nm-input__label">Company name</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="Namirial S.p.A." tabIndex={-1} /></div></div><div className="nm-input nm-input--md"><label className="nm-input__label">VAT number</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div></div><div className="wiz__footer"><span className="nm-button nm-button--secondary nm-button--md"><Ic n="chevron-left" />Back</span><span className="nm-button nm-button--primary nm-button--md">Next<Ic n="chevron-right" /></span></div></div></div></div></div>
+
+<p className="caption">On mobile the stepper is horizontal and only the current step has its title.</p>
+
+On mobile the number-only steps are an exception to the rule of the Steps component, which asks for the same content level in all the steps, because the width does not allow the titles.
+
+</section>
+
+<section className="block" id="buttons">
+
+## Buttons
+
+| Button | Style | Icon | When |
+| --- | --- | --- | --- |
+| Next | Primary | Chevron right, after the label | In every step but the last |
+| Back | Secondary | Chevron left, before the label | In every step but the first. **The first step has no Back** |
+| Finish or Complete | Accent | Check, before the label | In the last step, in place of Next |
+
+- Use the verb that describes the result in the last step, for example "Finish" or "Complete".
+- Back and Next stay together, in the same place in every step, so the user does not have to look for them.
+- Cancel is not part of the pattern.
+- Next is **never disabled**. It validates the step and explains what is missing, as described in [Disabled](/docs/v2/accessibility/disabled#buttons).
+
+<div className="frm-frame"><div style={{pointerEvents:'none'}}><div className="wiz"><div className="stp-list stp-list--h"><div className="stp is-current"><span className="stp__title-row"><span className="stp__badge">1</span><span className="stp__title">Account</span><span className="stp__line" /></span></div><div className="stp is-next"><span className="stp__title-row"><span className="stp__badge">2</span><span className="stp__title">Company</span><span className="stp__line" /></span></div><div className="stp is-next"><span className="stp__title-row"><span className="stp__badge">3</span><span className="stp__title">Review</span></span></div></div><div className="wiz__main"><h3 className="wiz__title">Account</h3><p className="wiz__intro">Create the account you will use to sign in.</p><div className="wiz__body"><div className="nm-input nm-input--md"><label className="nm-input__label">Email address</label><div className="nm-input__container"><input className="nm-input__field" defaultValue="" tabIndex={-1} /></div></div></div><div className="wiz__footer"><span className="nm-button nm-button--primary nm-button--md">Next<Ic n="chevron-right" /></span></div></div></div></div></div>
+
+<p className="caption">The first step has only Next.</p>
+
+<div className="frm-frame"><div style={{pointerEvents:'none'}}><div className="wiz"><div className="stp-list stp-list--h"><div className="stp is-done"><span className="stp__title-row"><span className="stp__badge">1</span><span className="stp__title">Account</span><span className="stp__line" /></span></div><div className="stp is-done"><span className="stp__title-row"><span className="stp__badge">2</span><span className="stp__title">Company</span><span className="stp__line" /></span></div><div className="stp is-current"><span className="stp__title-row"><span className="stp__badge">3</span><span className="stp__title">Delivery</span></span></div></div><div className="wiz__main"><h3 className="wiz__title">Delivery</h3><p className="wiz__intro">Choose how the signed document is delivered.</p><div className="wiz__body"><div className="act-list"><div className="act is-selected"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">Email</span><span className="act__desc">Receive the document by email</span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="wz-0" defaultChecked tabIndex={-1} /></span></div><div className="act"><div className="act__details"><span className="act__icon"><Ic n="file-signature" s={24} /></span><span className="act__text"><span className="act__title">SMS</span><span className="act__desc">Receive a code by text message</span></span></div><span className="act__action"><input type="radio" className="nm-radio" name="wz-1" tabIndex={-1} /></span></div></div></div><div className="wiz__footer"><span className="nm-button nm-button--secondary nm-button--md"><Ic n="chevron-left" />Back</span><span className="nm-button nm-button--accent nm-button--md"><Ic n="check" />Finish</span></div></div></div></div></div>
+
+<p className="caption">In the last step Next becomes Finish, in the accent style.</p>
+
+</section>
+
+<section className="block" id="content">
+
+## Content of a step
+
+Every step starts with a **title** and an **introductory text** that says what the user has to do. Then comes the content, which depends on the step:
+
+- a **form**: follow the [Form](/docs/v2/patterns/form) pattern for the layout and for the required and optional fields;
+- a set of [Action cards](/docs/v2/components/wrapper/action-card), when the user chooses among options that need an icon and a description;
+- another content that fits the task.
+
+The title of the step is the same as the title in the stepper.
+
+</section>
+
+<section className="block" id="validation">
+
+## Validation and navigation
+
+- The step is **validated every time the user moves to another step**, not only at the end. If something is missing, the user stays on the step and sees what to fix.
+- **Going back** depends on the application. When the user can go back, the previous steps can have the hover of the Steps component. When the user cannot, the steps have no hover.
+- **Optional steps**, a **summary** before the end and **saving** the progress also depend on the application: use them when the task needs them and do not add them otherwise.
+
+</section>
+
+<section className="block" id="do-dont">
+
+## Do and don't
+
+**Do**
+
+* Choose the vertical stepper when each step has a long form, and the horizontal one when the wizard is compact.
+* Keep Back and Next in the same place in every step.
+* Give every step a title and an introductory text.
+* Replace Next with the accent button in the last step.
+
+**Don't**
+
+* Do not show Back in the first step.
+* Do not disable Next: let it validate and explain.
+* Do not mix different content levels in the stepper on desktop.
+* Do not add a Cancel button just for habit.
+
+</section>

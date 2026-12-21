@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="300" viewBox="0 0 400 300" fill="none">
+<svg x="52.52" y="48.66" width="300" height="201.81" viewBox="0 0 300 201.8" preserveAspectRatio="none" overflow="visible">
+<path id="l0-Vector" d="M276 0H24C10.7452 0 0 10.7452 0 24V177.8C0 191.055 10.7452 201.8 24 201.8H276C289.255 201.8 300 191.055 300 177.8V24C300 10.7452 289.255 0 276 0Z" fill="white"/>
+</svg>
+<svg x="52.01" y="48.155" width="301.02" height="202.819" viewBox="0 0 301 202.8" preserveAspectRatio="none" overflow="visible">
+<path id="l1-Vector" d="M24.5 0.5H276.5C289.755 0.5 300.5 11.2452 300.5 24.5V178.3C300.5 191.555 289.755 202.3 276.5 202.3H24.5C11.2452 202.3 0.5 191.555 0.5 178.3V24.5C0.5 11.2452 11.2452 0.5 24.5 0.5Z" stroke-miterlimit="10" stroke="#010101"/>
+</svg>
+<svg x="112.8" y="85.74" width="195.44" height="154.65" viewBox="0 0 195.44 154.64" preserveAspectRatio="none" overflow="visible">
+<path id="l2-Vector" d="M18 0H177.44C187.37 0 195.44 8.07 195.44 18V154.64H0V18C0 8.07 8.07 0 18 0Z" fill="white"/>
+</svg>
+<svg x="112.292" y="85.245" width="196.456" height="155.64" viewBox="0 0 196.44 155.64" preserveAspectRatio="none" overflow="visible">
+<path id="l3-Vector" d="M18.5 0.5H177.94C187.87 0.5 195.94 8.57 195.94 18.5V151.39C195.94 153.46 194.26 155.14 192.19 155.14H3.04C1.64 155.14 0.5 154 0.5 152.6V18.5C0.5 8.57 8.57 0.5 18.5 0.5Z" fill="#646646" stroke-miterlimit="10" stroke="#010101"/>
+</svg>
+<svg x="138.455" y="39.214" width="133.97" height="175.432" viewBox="0 0 133.93 175.42" preserveAspectRatio="none" overflow="visible">
+<path id="l4-Vector" d="M115.43 0.5H18.5C8.55887 0.5 0.5 8.55887 0.5 18.5V156.92C0.5 166.861 8.55887 174.92 18.5 174.92H115.43C125.371 174.92 133.43 166.861 133.43 156.92V18.5C133.43 8.55887 125.371 0.5 115.43 0.5Z" fill="#FAFAF7" stroke-miterlimit="10" stroke="#010101"/>
+</svg>
+<svg x="165.08" y="61.41" width="80.76" height="10.29" viewBox="0 0 80.7649 10.2965" preserveAspectRatio="none" overflow="visible">
+<path id="l5-Vector" d="M75.6167 0H5.14824C2.30495 0 0 2.30494 0 5.14823C0 7.99152 2.30495 10.2965 5.14824 10.2965H75.6167C78.46 10.2965 80.7649 7.99152 80.7649 5.14823C80.7649 2.30494 78.46 0 75.6167 0Z" fill="#A7AA80"/>
+</svg>
+<svg x="165.08" y="85.05" width="80.76" height="10.32" viewBox="0 0 80.7649 10.2965" preserveAspectRatio="none" overflow="visible">
+<path id="l6-Vector" d="M75.6167 0H5.14824C2.30495 0 0 2.30494 0 5.14823C0 7.99152 2.30495 10.2965 5.14824 10.2965H75.6167C78.46 10.2965 80.7649 7.99152 80.7649 5.14823C80.7649 2.30494 78.46 0 75.6167 0Z" fill="#A7AA80"/>
+</svg>
+<svg x="87.12" y="100.29" width="220.28" height="140.1" viewBox="0 0 220.282 140.11" preserveAspectRatio="none" overflow="visible">
+<path id="l7-Vector" d="M88.184 19.21L87.314 15.08C85.474 6.29 77.724 0 68.734 0H18.984C6.89401 0 -2.116 11.15 0.434005 22.97L25.174 137.9C25.454 139.19 26.594 140.11 27.904 140.11H217.484C219.304 140.11 220.644 138.39 220.194 136.63L194.554 35.75C192.414 27.34 184.844 21.45 176.164 21.45H90.914C89.594 21.45 88.454 20.52 88.174 19.23L88.184 19.21Z" fill="#FAFAF7"/>
+</svg>
+<svg x="77.48" y="100.29" width="221.76" height="140.1" viewBox="0 0 221.759 140.11" preserveAspectRatio="none" overflow="visible">
+<path id="l8-Vector" d="M89.3088 21.44L87.5088 12.86C85.9388 5.36 79.3288 0 71.6688 0H16.1888C5.87884 0 -1.80117 9.51 0.368832 19.59L26.3188 140.11H221.759L194.699 33.64C192.879 26.47 186.419 21.44 179.009 21.44H89.3188H89.3088Z" fill="#9BDF4C"/>
+</svg>
+<svg x="52.52" y="193.08" width="128.88" height="28.11" viewBox="0 0 128.86 28.09" preserveAspectRatio="none" overflow="visible">
+<path id="l9-Vector" d="M128.86 14.04C128.86 21.81 122.57 28.09 114.82 28.09H0V0H114.82C122.57 0 128.86 6.29001 128.86 14.04Z" fill="#010101"/>
+</svg>
+<svg x="85.972" y="99.786" width="221.936" height="141.109" viewBox="0 0 221.947 141.11" preserveAspectRatio="none" overflow="visible">
+<path id="l10-Vector" d="M89.809 21.94L88.009 13.36C86.439 5.86 79.829 0.5 72.169 0.5H16.689C6.37902 0.5 -1.30098 10.01 0.869023 20.09L26.339 138.39C26.619 139.68 27.759 140.61 29.079 140.61H218.639C220.469 140.61 221.809 138.89 221.359 137.11L195.189 34.14C193.369 26.97 186.909 21.94 179.499 21.94H89.809Z" stroke-miterlimit="10" stroke="#010101"/>
+</svg>
+<svg x="285.88" y="152.49" width="22.32" height="84.75" viewBox="0 0 22.34 84.7527" preserveAspectRatio="none" overflow="visible" style="mix-blend-mode:multiply">
+<g id="l11-Vector" style="mix-blend-mode:multiply">
+<path d="M0 0.0100098L22.34 36.06V84.3C22.34 84.83 21.58 84.93 21.45 84.41L0 0V0.0100098Z" fill="#010101"/>
+</g>
+</svg>
+<svg x="16.76" y="189.15" width="163.16" height="28.11" viewBox="0 0 163.15 28.09" preserveAspectRatio="none" overflow="visible">
+<path id="l12-Vector" d="M149.11 0H14.04C6.28592 0 0 6.28592 0 14.04V14.05C0 21.8041 6.28592 28.09 14.04 28.09H149.11C156.864 28.09 163.15 21.8041 163.15 14.05V14.04C163.15 6.28592 156.864 0 149.11 0Z" fill="#FAFAF7"/>
+</svg>
+<svg x="81.861" y="200.29" width="32.957" height="7.36" viewBox="0 0 32.98 7.36" preserveAspectRatio="none" overflow="visible">
+<g id="l13-Group">
+<path id="l13-Vector" d="M29.3 0.5C27.55 0.5 26.12 1.92001 26.12 3.68001C26.12 5.44001 27.54 6.86 29.3 6.86C31.06 6.86 32.48 5.44001 32.48 3.68001C32.48 1.92001 31.06 0.5 29.3 0.5Z" fill="#3B3D23" stroke-miterlimit="10" stroke="#010101"/>
+<path id="l13-Vector_2" d="M16.49 0.5C14.74 0.5 13.31 1.92001 13.31 3.68001C13.31 5.44001 14.73 6.86 16.49 6.86C18.25 6.86 19.67 5.44001 19.67 3.68001C19.67 1.92001 18.25 0.5 16.49 0.5Z" fill="#3B3D23" stroke-miterlimit="10" stroke="#010101"/>
+<path id="l13-Vector_3" d="M3.68 0.5C1.93 0.5 0.5 1.92001 0.5 3.68001C0.5 5.44001 1.92 6.86 3.68 6.86C5.44 6.86 6.86 5.44001 6.86 3.68001C6.86 1.92001 5.44 0.5 3.68 0.5Z" fill="#3B3D23" stroke-miterlimit="10" stroke="#010101"/>
+</g>
+</svg>
+<svg x="16.254" y="188.65" width="164.172" height="29.111" viewBox="0 0 164.15 29.09" preserveAspectRatio="none" overflow="visible">
+<path id="l14-Vector" d="M14.54 0.5H149.61C157.364 0.5 163.65 6.78592 163.65 14.54V14.55C163.65 22.3041 157.364 28.59 149.61 28.59H14.54C6.78592 28.59 0.5 22.3041 0.5 14.55V14.54C0.5 6.78592 6.78592 0.5 14.54 0.5Z" stroke-miterlimit="10" stroke="#010101"/>
+</svg>
+</svg>

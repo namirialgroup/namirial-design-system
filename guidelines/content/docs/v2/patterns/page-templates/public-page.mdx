@@ -1,0 +1,86 @@
+---
+title: Public page
+---
+
+import { PublicTemplate } from '@/components/nm/public-template';
+
+<p className="eyebrow">Patterns · Page templates</p>
+
+<section className="block" id="overview">
+
+## Overview
+
+The public page is the template for the pages that sit <strong>outside the product</strong>: the user is not signed in yet, or is consulting something from the outside. It has no sidenav, it uses the <strong>strong body background</strong>, and it ends with a footer bar with the legal links and the language selector.
+
+Use it for:
+
+- Login and registration flows.
+- External consultation: a page opened by someone who does not have an account, for example a shared document.
+
+**When not to use**
+
+- A page of a product, after the sign-in: use the [Inner page](/docs/v2/patterns/page-templates/inner-page), or the [Homepage](/docs/v2/patterns/page-templates/homepage) for the first page.
+
+</section>
+
+<section className="block" id="anatomy">
+
+## Anatomy
+
+Common to all the variants. The page has four parts, on the strong [body background](/docs/v2/foundation/visuals/backgrounds), in light and in dark.
+
+<PublicTemplate variant="centered" marked height={700} label="A login page: the logo and the content in a white card at the centre of the strong background, and the footer bar with the legal links and the language selector." />
+
+1. **Logo.** The Namirial logo with the product tag, the same as in the sidenav.
+2. **Content.** Titles, fields, buttons and cards. The content sits in white cards on the background, never directly on it.
+3. **Footer.** A bar at the bottom of the page with the legal text and links, the same on every variant.
+4. **Language selector.** At the end of the footer, with the globe icon and the current language. See [Language & Country Switcher](/docs/v2/patterns/language-country-switcher).
+
+</section>
+
+<section className="block" id="variants">
+
+## Variants
+
+### Centered card
+
+For a single, short task: the login. One narrow card at the centre of the page, with the logo at the top, the title, the form and the alternative actions.
+
+<div className="pt-pair">
+  <div><PublicTemplate variant="centered" height={700} theme="light" label="Centered card: a narrow white card with the logo, a title, a field, a primary button, an OR divider, two secondary buttons and a link." /><p className="caption">Light</p></div>
+  <div><PublicTemplate variant="centered" height={700} theme="dark" label="Centered card: a narrow white card with the logo, a title, a field, a primary button, an OR divider, two secondary buttons and a link." /><p className="caption">Dark</p></div>
+</div>
+
+### Wide card
+
+For a longer task, such as the registration. One wide card with two columns: on one side the logo, the title and cards that present the product, on the other the form.
+
+<div className="pt-pair">
+  <div><PublicTemplate variant="wide" height={580} theme="light" label="Wide card: a wide white card with the logo, a title and three small cards on the left, and a title, a form and a primary button on the right." /><p className="caption">Light</p></div>
+  <div><PublicTemplate variant="wide" height={580} theme="dark" label="Wide card: a wide white card with the logo, a title and three small cards on the left, and a title, a form and a primary button on the right." /><p className="caption">Dark</p></div>
+</div>
+
+### Consultation
+
+For a page opened from the outside to read something. The logo sits in a header bar above the page, and the title is followed by cards on the background: a column with the details and a larger card with the content.
+
+<div className="pt-pair">
+  <div><PublicTemplate variant="consult" height={720} theme="light" label="Consultation: a header with the logo, the page title with a tag, a column of two cards on the left and a large card with an empty message on the right." /><p className="caption">Light</p></div>
+  <div><PublicTemplate variant="consult" height={720} theme="dark" label="Consultation: a header with the logo, the page title with a tag, a column of two cards on the left and a large card with an empty message on the right." /><p className="caption">Dark</p></div>
+</div>
+
+</section>
+
+<section className="block" id="a11y">
+
+## Accessibility
+
+- The logo is not a link.
+- The content is inside `main`, and there is a single `h1`: the page title.
+- Every field has a visible label, linked to the field. See [Input](/docs/v2/components/form/input#a11y).
+- The text on the cards keeps the contrast of the theme: the background image never sits behind the text.
+- The tab order follows the reading order: content first, then the footer.
+- The language selector is a button with an accessible name that includes the current language, and it can be reached with the keyboard. See [Language & Country Switcher](/docs/v2/patterns/language-country-switcher).
+- The footer is the `contentinfo` landmark.
+
+</section>

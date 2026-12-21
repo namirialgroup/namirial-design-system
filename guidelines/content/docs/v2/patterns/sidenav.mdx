@@ -1,8 +1,73 @@
 ---
 title: Sidenav
-description: Coming soon.
 ---
 
-<Callout type="info">
-  Documentation for this component is currently under development.
-</Callout>
+import { SidenavMock } from '@/components/nm/sidenav-mock';
+
+<p className="eyebrow">Patterns</p>
+
+<section className="block" id="overview">
+
+## Overview
+
+How to structure the navigation of a product in the sidenav: what goes in the first level, how to group items and when a section gets a navigation of its own.
+
+For how the sidenav is made (anatomy, states, collapsed view, tokens, accessibility) see the [Sidenav component](/docs/v2/components/navigation/sidenav). For how the sidenav sits in a page, with the header and the content, see the [Page templates](/docs/v2/patterns/page-templates/inner-page).
+
+</section>
+
+<section className="block" id="first-level">
+
+## First level
+
+The first level holds the areas where the user works.
+
+- **Number of items.** At most 7±2. The count is a maximum: a product can have fewer. Beyond it, group the items with a divider with a label.
+- **Names.** Short, and they name the object, not the action: "Documents", not "Manage documents". A name that does not fit is truncated with an ellipsis.
+- **Order.** It is decided product by product. As a guide, put the most used items first.
+
+<div className="hero-stage">
+<div className="sidenav-stage">
+<SidenavMock width={256} rows={[{t:'divider',label:'Workspace'},{t:'item',label:'Dashboard',icon:'layout-dashboard',selected:true},{t:'item',label:'Documents',icon:'file-text'},{t:'item',label:'Contacts',icon:'users'},{t:'divider',label:'Admin'},{t:'item',label:'Settings',icon:'settings'}]} />
+</div>
+</div>
+
+A divider with a label splits the items into groups of related areas.
+
+
+</section>
+
+<section className="block" id="groups">
+
+## Groups
+
+- **The parent is not a page.** It only opens and closes the group, so it is never selected.
+- **At least two children.** A group with a single child is not a group: the child becomes a first-level item.
+- **What goes in a group.** The items that belong together, for example To sign, Signed and Archived under Documents. Items that do not belong together stay at the first level, each on its own.
+
+<div className="hero-stage">
+<div className="sidenav-stage">
+<SidenavMock width={256} rows={[{t:'group',label:'Documents',icon:'file-text',subs:[{label:'To sign'},{label:'Signed',selected:true},{label:'Archived'}]}]} />
+</div>
+</div>
+
+</section>
+
+<section className="block" id="own-navigation">
+
+## Sections with their own navigation
+
+When an area is too rich to be listed in the main sidenav, or goes deep, give it a navigation of its own. The user enters it from one item and goes back with **Back to main**.
+
+Settings is the typical case, and so is Admin. Both usually sit in the lower part of the sidenav, after the divider. The [Workspace](/docs/v2/patterns/page-templates/workspace) works the same way, but it can also be opened from elsewhere, for example from a row of a table.
+
+<div className="hero-stage">
+<div className="sidenav-stage">
+<SidenavMock width={256} rows={[{t:'item',label:'Dashboard',icon:'layout-dashboard',selected:true},{t:'item',label:'Documents',icon:'file-text'},{t:'divider',label:'Admin'},{t:'item',label:'Settings',icon:'settings'}]} />
+<SidenavMock width={256} rows={[{t:'back'},{t:'item',label:'Profile',icon:'users',selected:true},{t:'item',label:'Security',icon:'lock'},{t:'item',label:'Billing',icon:'credit-card'}]} />
+</div>
+</div>
+
+On the left the main sidenav, with Settings below the divider. On the right the sidenav of the Settings section, with **Back to main** on top.
+
+</section>

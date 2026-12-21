@@ -1,0 +1,251 @@
+---
+title: Link
+description: A link takes the user to another page, a section or an external resource. It is always underlined and never relies on color alone.
+---
+
+import { Ic } from '@/components/nm/icon';
+
+<p className="eyebrow">Components · Navigation</p>
+
+<p className="lede">A link takes the user <strong>somewhere else</strong>: another page, a section of the page or an external resource. Namirial links are <strong>SemiBold and always underlined</strong>, so they never rely on color alone.</p>
+
+<div className="hero-stage">
+  <p style={{margin:0,fontSize:'17px'}}>Your signature is valid in all EU countries. To learn how it works, read <a className="nm-link" href="#">our guide to qualified signatures</a>.</p>
+</div>
+
+<section className="block" id="overview">
+
+## Overview
+
+### When to use
+
+- To move to another page or to a section of the page, inside the text or on its own.
+- To open an external resource, such as documentation or a support site.
+
+### When not to use
+
+- To trigger an action such as save, send or delete: use a [Button](/docs/v2/components/actions/button). Buttons do things, links go places.
+- To switch between sibling views of one page: use [Tabs](/docs/v2/components/navigation/tabs).
+- To move between the main areas of the product: use the [Sidenav](/docs/v2/components/navigation/sidenav).
+
+</section>
+
+<section className="block" id="style">
+
+## Style
+
+- **SemiBold**, at the size of the text around it.
+- **Underlined** at rest, with a 1 px line placed 4 px below the text.
+- On hover and when pressed the line thickens to **2 px** and the color changes.
+- The underline is never removed, in any state.
+
+A link inside a paragraph takes the size of the paragraph. For the type variants of a link see [Typography](/docs/v2/foundation/typography#variants).
+
+</section>
+
+<section className="block" id="intents">
+
+## Color
+
+There is **one** link color: **accent**. A link has no intent to choose and no variant: every link in the interface looks the same.
+
+The only exception is the link inside a **feedback wrapper** (alert, toast, message with the info, positive, warning or negative intent). There it takes the color of the wrapper automatically, see [Links in feedback](#feedback).
+
+<div className="theme-pair">
+  <div className="theme-card" data-theme="light">
+    <div className="theme-label">Light <span>data-theme="light"</span></div>
+    <div className="theme-frame">
+      <a className="nm-link" href="#">Accent link</a>
+    </div>
+  </div>
+  <div className="theme-card" data-theme="dark">
+    <div className="theme-label">Dark <span>data-theme="dark"</span></div>
+    <div className="theme-frame">
+      <a className="nm-link" href="#">Accent link</a>
+    </div>
+  </div>
+</div>
+
+<p className="caption">Both previews are locked: they don't follow the page theme switcher.</p>
+
+</section>
+
+<section className="block" id="states">
+
+## States
+
+A link has four states: link, hover, pressed and focus. Hover and pressed share the same thicker underline.
+
+<div className="example">
+  <div style={{display:'flex',flexDirection:'column',gap:'4px'}}><a className="nm-link" href="#">Link text</a><span className="caption" style={{margin:0}}>Link (rest)</span></div>
+  <div style={{display:'flex',flexDirection:'column',gap:'4px'}}><a className="nm-link" data-state="hover" href="#">Link text</a><span className="caption" style={{margin:0}}>Hover</span></div>
+  <div style={{display:'flex',flexDirection:'column',gap:'4px'}}><a className="nm-link" data-state="active" href="#">Link text</a><span className="caption" style={{margin:0}}>Pressed</span></div>
+</div>
+
+- **Link (rest).** The default color with a 1 px underline.
+- **Hover.** The underline thickens to 2 px and the color is **two steps darker** in light mode, two steps lighter in dark mode.
+- **Pressed.** The underline stays at 2 px and the color is one step darker (lighter in dark mode).
+- **Focus.** The standard [focus ring](/docs/v2/accessibility/focus-ring): a 2 px outline with a 2 px offset in `--theme-focus`, visible only with the keyboard.
+
+A **visited** link has the same style as the **Link (rest)** state: there is no separate visited state, so a link looks the same whether or not the user has already followed it.
+
+</section>
+
+<section className="block" id="usage">
+
+## Inline and standalone
+
+### Inline in text
+
+A link inside a sentence has the **same size as the text**. Write a label that makes sense out of its context: "read our guide to qualified signatures", not "click here".
+
+<div className="example">
+  <p style={{margin:0,fontSize:'17px',maxWidth:'560px'}}>Your signature is valid in all EU countries. To learn how it works, read <a className="nm-link" href="#">our guide to qualified signatures</a>. If you have questions, <a className="nm-link" href="#">contact Namirial</a>.</p>
+</div>
+
+### Standalone
+
+A link can also stand on its own line, outside a sentence, such as "Back to the list" or a link in a footer. Add `nm-link--standalone`: the link keeps the size of its text and gets a minimum target of **48 px wide and 24 px high**, so even a short label such as "Help" is easy to hit on a touchscreen.
+
+An **external** link adds the icon of an arrow leaving a square after the label, and tells assistive technology that it opens in a new tab.
+
+<div className="example" style={{flexDirection:'column',alignItems:'flex-start',gap:'0'}}>
+  <a className="nm-link nm-link--standalone" href="#">Link purpose in context</a>
+  <a className="nm-link nm-link--standalone" href="#" target="_blank" rel="noopener">Focus visible<Ic n="square-arrow-out-up-right" s={12} /><span className="sr-only"> (opens in a new tab)</span></a>
+</div>
+
+A link goes **somewhere**. If the control triggers an action instead, even when it looks like a link, use a ghost [Button](/docs/v2/components/actions/button).
+
+</section>
+
+<section className="block" id="feedback">
+
+## Links in feedback
+
+Inside an alert, a toast or a message, a link takes the color of the **feedback intent** of its wrapper, with no class to add: the style is automatic. Write the link as in any other place and the wrapper chooses the color. Everywhere else the link is accent.
+
+<div className="example" style={{flexDirection:'column',alignItems:'stretch',gap:'12px'}}>
+  <div className="nm-alert nm-alert--info"><span className="nm-alert__icon"><Ic n="info" s={24} /></span><span className="nm-alert__body">A new version of the terms is available. <a className="nm-link" href="#">Read the changes</a></span></div>
+  <div className="nm-alert nm-alert--positive"><span className="nm-alert__icon"><Ic n="circle-check" s={24} /></span><span className="nm-alert__body">Your document was signed. <a className="nm-link" href="#">Download a copy</a></span></div>
+  <div className="nm-alert nm-alert--warning"><span className="nm-alert__icon"><Ic n="alert-triangle" s={24} /></span><span className="nm-alert__body">Your certificate expires in 7 days. <a className="nm-link" href="#">Renew it</a></span></div>
+  <div className="nm-alert nm-alert--negative"><span className="nm-alert__icon"><Ic n="alert-circle" s={24} /></span><span className="nm-alert__body">The signature failed. <a className="nm-link" href="#">See what went wrong</a></span></div>
+</div>
+
+The same applies to the toast and to the message:
+
+<div className="example" style={{flexDirection:'column',alignItems:'flex-start',gap:'12px'}}>
+  <div className="nm-toast nm-toast--positive" style={{width:'320px'}}>
+    <div className="nm-toast__notification">
+      <span className="nm-toast__icon"><Ic n="circle-check" s={24} /></span>
+      <div className="nm-toast__text">
+        <span className="nm-toast__title">Invoice sent</span>
+        <span className="nm-toast__body">Your client will receive it shortly. <a className="nm-link" href="#">View invoice</a></span>
+      </div>
+    </div>
+  </div>
+  <div className="nm-message nm-message--negative">
+    <span className="nm-message__icon"><Ic n="alert-circle" s={24} /></span>
+    <span>Upload failed</span>
+    <a className="nm-link" href="#">Try again</a>
+  </div>
+</div>
+
+</section>
+
+<section className="block" id="colors">
+
+## Colors
+
+Accent and the four feedback intents resolve to three colors each, one per state, taken from the semantic palette. Light and dark use different steps of the same ramp, so the contrast holds in both. Only accent is a choice: the feedback colors come with the wrapper.
+
+#### Light
+
+| Intent | Link | Hover | Pressed |
+| --- | --- | --- | --- |
+| Accent | accent-800 | accent-950 | accent-900 |
+| Info | info-800 | info-950 | info-900 |
+| Positive | positive-800 | positive-950 | positive-900 |
+| Warning | warning-800 | warning-950 | warning-900 |
+| Negative | negative-800 | negative-950 | negative-900 |
+
+#### Dark
+
+| Intent | Link | Hover | Pressed |
+| --- | --- | --- | --- |
+| Accent | accent-200 | accent-50 | accent-100 |
+| Info | info-200 | info-50 | info-100 |
+| Positive | positive-200 | positive-50 | positive-100 |
+| Warning | warning-200 | warning-50 | warning-100 |
+| Negative | negative-200 | negative-50 | negative-100 |
+
+</section>
+
+<section className="block" id="a11y">
+
+## Accessibility
+
+- **Never color alone.** The underline stays in every state, so a link is recognizable without perceiving its color (WCAG 1.4.1 Use of Color).
+- **Meaningful label.** The text of the link says where it goes, also when read out of its context, in a list of links (WCAG 2.4.4 Link Purpose).
+- **External links.** Add the icon, hidden from assistive technology with `aria-hidden="true"`, and a visually hidden text "(opens in a new tab)" inside the link. Use `rel="noopener"` with `target="_blank"`.
+- **Focus.** The ring is the standard focus ring (`--theme-focus`), shown with `:focus-visible`, so it appears for the keyboard and not for the mouse.
+- **Contrast.** The color of the link has at least 4.5:1 against its surface in every state (WCAG 1.4.3 Contrast Minimum). The underline has the same color, so it has the same contrast as the text (WCAG 1.4.11).
+- **Touch target.** A link inside text follows the size of the text. A standalone link is at least 48 px wide (`--size-element-3xl`) and 24 px high (`--size-element-lg`), which meets the 24 × 24 px of WCAG 2.5.8 Target Size (Minimum).
+- **Motion and contrast modes.** The color and underline transition is removed with `prefers-reduced-motion`, and the underline is kept with `forced-colors`.
+- **Use a link for navigation, a button for actions.** Do not give a link `role="button"` and do not use an empty `href`.
+
+</section>
+
+<section className="block" id="tokens">
+
+## Token reference
+
+Every intent has three tokens, one per state, named `--nm-link-{intent}-{state}`.
+
+| Token | Role |
+| --- | --- |
+| `--nm-link-{intent}-fg` | Color of the link (rest) |
+| `--nm-link-{intent}-hover-fg` | Color on hover |
+| `--nm-link-{intent}-active-fg` | Color while pressed |
+
+<p className="caption"><code>{'{intent}'}</code> = accent · info · positive · warning · negative</p>
+
+| Property | Value |
+| --- | --- |
+| `font-weight` | `--font-weight-semibold` |
+| `text-decoration-thickness` | `--border-regular` at rest, `--border-bold` on hover and pressed |
+| `text-underline-offset` | `--spacing-3xs` |
+| External link icon | `--size-element-xs` (12px), gap `--spacing-3xs` |
+| `border-radius` | `--radius-5xs` (2px), visible only on the focus outline |
+| Focus outline | `--border-bold`, offset `--border-bold`, in `--theme-focus` |
+| Standalone link minimum width | `--size-element-3xl` |
+| Standalone link minimum height | `--size-element-lg` |
+
+</section>
+
+<section className="block" id="code-usage">
+
+## Implementation
+
+The link tokens and the `nm-link` class are **not in `namirial-theme.css` yet**: until they are added, the documentation defines them in its own stylesheet. Compose the classes as shown.
+
+```html
+<a class="nm-link" href="/guide">Read our guide</a>
+
+<!-- external -->
+<a class="nm-link nm-link--standalone" href="https://example.com" target="_blank" rel="noopener">
+  Documentation
+  <svg aria-hidden="true">…</svg>
+  <span class="sr-only"> (opens in a new tab)</span>
+</a>
+```
+
+#### CSS classes
+
+| Class | Role |
+| --- | --- |
+| `nm-link` | The link, always accent |
+| `nm-link--standalone` | Minimum target of 48 px wide and 24 px high, for a link on its own line |
+
+In `nm-alert`, `nm-toast` and `nm-message` with the info, positive, warning or negative intent, a plain `nm-link` takes the intent of the wrapper.
+
+</section>

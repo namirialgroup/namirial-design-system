@@ -1,0 +1,157 @@
+---
+title: Email template
+description: The structure, colors and font fallback of the Namirial transactional email, with the HTML to start from.
+---
+
+import { Ic } from '@/components/nm/icon';
+
+<p className="eyebrow">Patterns</p>
+
+<p className="lede">The transactional email is a single column of <strong>500 px</strong> built with tables and inline styles, because email clients do not support the CSS of a web page. This pattern shows the structure, the colors, how the font falls back, and the HTML to start from.</p>
+
+<section className="block" id="preview">
+
+## Preview
+
+<iframe src="/email/email-template.html" title="Email template preview" loading="lazy" style={{width:'100%',height:'820px',border:'1px solid var(--palette-neutral-100)',borderRadius:'12px',background:'#E7FFCF'}} />
+
+<p className="caption">The words in braces, such as <code>{'{Name}'}</code>, are placeholders to replace with the content of the message.</p>
+
+</section>
+
+<section className="block" id="structure">
+
+## Structure
+
+The card is made of stacked rows. Every row is a table cell, so the layout holds in every client.
+
+| Row | Content | Notes |
+| --- | --- | --- |
+| Header | Namirial logo, 40 px high | Padding 16 px |
+| Body | Greeting, text, information table, button, support link, closing | Padding 16 px, text 14 px |
+| Security notice | A divider and a 12 px note saying that Namirial never asks for credentials or OTP codes | Keep it in every email that carries a credential, a link or a code |
+| Advertising | Title, text and an action link | Optional: remove the whole row when there is nothing to promote |
+| Footer | Negative logo, 20 px high | Rounded bottom corners (10 px) |
+
+- The card is **500 px** wide at most and shrinks to the width of the screen (`width:100%;max-width:500px`).
+- The top corners of the card (header) and the bottom corners (footer) are rounded by **10 px**.
+- Every cell uses `role="presentation"`, so a screen reader does not announce a data table.
+- Information such as a temporary password goes in the **two-row table**: a label row on a light lime background and a value row below it, both centered.
+- The button is **one per email**, centered, with a dark fill and white uppercase text.
+
+</section>
+
+<section className="block" id="colors">
+
+## Colors
+
+Email clients do not support CSS variables, so the template uses the **hex values** of the design system primitives. When a color changes in the design system, update the hex values here too.
+
+| Use | Value | Primitive |
+| --- | --- | --- |
+| Page background | `#E7FFCF` | `--color-lime-50` |
+| Card background | `#FFFFFF` | `--palette-surface-50` |
+| Text | `#090908` | `--color-basic-900` |
+| Information label row | `#C8FF9A` | `--color-lime-100` |
+| Table border | `#D6D9B9` | `--color-olive-100` |
+| Button fill | `#141513` | `--color-basic-800` |
+| Links | `#376100` | `--color-lime-700` |
+| Divider | `#E1E1DE` | `--color-basic-300` |
+| Security notice text | `#646646` | `--color-olive-600` |
+| Advertising background | `#EFF1DB` | `--color-olive-50` |
+| Footer background | `#0E2C00` | `--color-lime-900` |
+
+</section>
+
+<section className="block" id="font">
+
+## Font and fallback
+
+The typeface of the design system is **Noto Sans**, but an email cannot count on it being available. A web page downloads the font it needs, while an email client does it only if it allows remote web fonts, and many clients do not.
+
+Where the font is not loaded, the client can only use the fonts **installed on the system**, and this is a deliberate restriction. To prevent **font fingerprinting**, that is tracking a user through the list of fonts installed on their device, a number of browsers and email clients do not render non-system fonts in private browsing.
+
+For this reason the template declares a **font stack**: an ordered list of families. The client uses the first one it can render and moves to the next when it cannot. This behavior is called **font fallback**.
+
+```css
+font-family: 'Noto Sans', 'Open Sans', sans-serif;
+```
+
+- **Noto Sans** is loaded with `@import` from Google Fonts. It renders only where the client accepts remote fonts.
+- **Open Sans** is the fallback, the closest in shape to Noto Sans.
+- **sans-serif** is the generic family that catches the clients that have neither of the above.
+
+The same stack is set on the page and on the card, because some clients ignore the style of the `body`. The text must stay readable with any of these fonts: do not design a layout that works only with Noto Sans.
+
+</section>
+
+<section className="block" id="rules">
+
+## Rules for email clients
+
+- Build the layout with **tables**, not with `div`, flex or grid.
+- Write every style **inline** on the element. A `<style>` block is ignored by some clients.
+- Use **absolute URLs** for images and host them on a public address. Set the height of every image.
+- Do not use CSS variables, shadows or animations.
+- Keep one column, so the email reads the same on a phone and on a desktop.
+- Text links keep the underline and the link color, as in the [Typography](/docs/v2/foundation/typography) link variant.
+
+</section>
+
+<section className="block" id="html">
+
+## HTML
+
+<a className="nm-button nm-button--secondary nm-button--md" href="/email/email-template.html" download="email-template.html"><Ic n="download" />Download the HTML</a>
+
+```html
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Email</title>
+        <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+   
+    </style>
+  </head>
+  <body style="font-family:'Noto Sans', 'Open Sans', sans-serif; margin:0;padding:0;background-color:#E7FFCF;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#E7FFCF;">
+<tr><td align="center" style="padding:32px 10px 0 10px;">
+
+<table role="presentation" width="500" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:500px;background-color:#FFFFFF;border-radius:10px 10px 0 0;font-family:'Noto Sans','Open Sans',sans-serif;font-size:14px;line-height:1.4;color:#090908;">
+<tr><td style="padding: 16px;"> <img src="https://img.namirial.com/images/logo-namirial-information-tecnology-@2x.png" width="215" height="40" alt="Namirial"></td></tr>
+    <tr><td style="padding:16px;">
+   
+<p>Hello {Name},</p>
+<p>{Text}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin:0 0 22px 0;">
+<tr><td align="center" style="background-color:#C8FF9A;border:1px solid #D6D9B9;padding:8px;font-weight:bold;color:#090908;">{Label}</td></tr>
+<tr><td align="center" style="border:1px solid #D6D9B9;padding:8px;color:#090908;">{Value}</td></tr>
+</table>
+<a href="{Button URL}" style="display: block; width: fit-content; margin: 16px auto; padding: 15px 46px; background-color: #141513; color: #FFFFFF; font-weight: bold; text-transform: uppercase; text-decoration: none; border-radius: 12px;">
+              {Button label}
+            </a>
+<p style="margin:0;font-weight:bold;">Questions or need help?</p>
+<p style="margin:0 0 22px 0;"><a href="#" style="color:#376100;text-decoration:underline;">Visit the Namirial Support site</a></p>
+<p style="margin:0 0 14px 0;">Kind regards</p>
+<p style="margin:0 0 14px 0;">The Namirial team</p>
+
+</td></tr>
+<tr><td style="padding:0 30px;"><div style="border-top:1px solid #E1E1DE;font-size:0;line-height:0;">&nbsp;</div></td></tr>
+<tr><td style="padding:14px 30px 22px 30px;font-size:12px;line-height:1.4;color:#646646;">
+Namirial never asks for login credentials or OTP codes by email or phone. If you receive a suspicious request, do not reply and report it right away by opening a <a href="#" style="color:#376100;text-decoration:underline;">ticket</a>.
+</td></tr>
+<tr><td style="background-color:#EFF1DB;padding:18px 30px;color:#090908;">
+<p style="margin:0 0 10px 0;font-weight:bold;">{Promo title}</p>
+<p style="margin:0 0 10px 0;">{Promo text}</p>
+<p style="margin:0;"><a href="#" style="color:#376100;font-weight:bold;text-decoration:underline;">{Promo action}</a></p>
+</td></tr>
+<tr><td style="background-color:#0E2C00;border-radius:0 0 10px 10px;font-size:0;line-height:0; text-align: center; padding: 4px;"><img src="https://img.namirial.com/images/logo_namirial_w_1000_left_neg.png" width="107" height="20" alt="Namirial"></td></tr>
+</table>
+
+</td></tr>
+<tr><td style="height:32px;font-size:0;line-height:0;">&nbsp;</td></tr>
+</table>
+</body></html>
+```
+
+</section>

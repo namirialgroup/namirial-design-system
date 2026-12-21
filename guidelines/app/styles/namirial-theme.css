@@ -444,7 +444,7 @@
   --theme-focus-2: var(--palette-focus-300);
   --theme-shadow: color-mix(in srgb, var(--palette-surface-950) 70%, transparent);
   --theme-shadow-layout: color-mix(in srgb, var(--palette-surface-950) 80%, transparent);
-  --theme-blanket: color-mix(in srgb, var(--palette-surface-950) 70%, transparent);
+  --theme-blanket: color-mix(in srgb, var(--palette-surface-950) 80%, transparent);
 }
 
 :root {
@@ -1716,8 +1716,8 @@
 .nm-tag--secondary {
   --nm-tag-bg: var(--tag-badge-secondary-soft);
   --nm-tag-border: var(--tag-badge-secondary-medium);
-  --nm-tag-fg: var(--theme-foreground-secondary);
-  --nm-tag-remove-fg: var(--theme-foreground-secondary);
+  --nm-tag-fg: var(--tag-badge-secondary-solid);
+  --nm-tag-remove-fg: var(--tag-badge-secondary-solid);
   --nm-tag-remove-hover-fg: var(--palette-surface-700);
 }
 .nm-tag--accent {
@@ -2506,7 +2506,7 @@
   --tag-badge-primary-medium: var(--palette-neutral-100);
   --tag-badge-primary-medium-badge: var(--palette-neutral-50);
   --tag-badge-primary-solid: var(--palette-surface-900);
-  --tag-badge-secondary-soft: var(--palette-neutral-800);
+  --tag-badge-secondary-soft: var(--palette-neutral-900);
   --tag-badge-secondary-medium: var(--palette-neutral-500);
   --tag-badge-secondary-medium-badge: var(--palette-neutral-800);
   --tag-badge-secondary-solid: var(--palette-neutral-50);

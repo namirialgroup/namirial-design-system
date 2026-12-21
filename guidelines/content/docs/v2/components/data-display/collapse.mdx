@@ -44,7 +44,19 @@ The header is not limited to a title: it can hold a more complex object, such as
 
 <div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center'}}><div className="acc-stack"><div className="acc"><div className="acc__head"><span className="acc__slot"><Ic n="file-text" s={24} /></span><span className="acc__text"><span className="acc__eyebrow">Envelope</span><span className="acc__title">Document details</span><span className="acc__sub"><Ic n="clock" s={12} />Updated 2 hours ago</span></span><span className="acc__slot"><Ic n="info" s={24} /></span><span className="acc__slot"><Ic n="chevron-up" s={24} /></span></div><div className="acc__body">An accordion menu is a vertically stacked list of headers that can be clicked to reveal or hide content associated with them. It is one of many ways you can expose content to users in a progressive manner.</div></div></div></div></div>
 
-The collapse has the fill `--theme-background` and square corners. Text and icons use `--theme-foreground`, and the eyebrow and the subtitle use `--theme-foreground-secondary`.
+The basic collapse has the fill `--theme-background` and square corners. Text and icons use `--theme-foreground`, and the eyebrow and the subtitle use `--theme-foreground-secondary`. For a collapse that stands alone, see the [card variant](#card).
+
+</section>
+
+<section className="block" id="card">
+
+## Card
+
+A collapse that stands alone, not stacked in an accordion, can be a **card**: a box that is separate from the page and from the other collapses. It has a `1px` border in `--theme-border` and rounded corners with `--radius-lg` (`20px`), the same token as the Compact [Card](/docs/v2/components/wrapper/card). Header, body, states and behavior are the same as the basic collapse.
+
+<div className="hero-stage"><div style={{pointerEvents:'none',width:'100%',display:'flex',justifyContent:'center'}}><div className="acc-stack acc-stack--cards"><div className="acc acc--card"><div className="acc__head"><span className="acc__text"><span className="acc__title">Card Header</span></span><span className="acc__slot"><Ic n="chevron-up" s={24} /></span></div><div className="acc__body">The body accepts any content: text, a list, a form.</div></div><div className="acc acc--card"><div className="acc__head"><span className="acc__text"><span className="acc__title">Card Header</span></span><span className="acc__slot"><Ic n="chevron-down" s={24} /></span></div></div></div></div></div>
+
+Card collapses are **not stacked**: each one is its own box, with space between it and the next. The accordion, with its `2px` gap and no borders, is made of basic collapses.
 
 </section>
 
@@ -124,7 +136,7 @@ These roles come from the standard accordion pattern. They are not drawn in Figm
 - The chevron and the decorative icons in the slots are `aria-hidden="true"`. If the whole header opens the collapse, it is the button. If parts of the header have other actions, only the part that toggles is the button: do not put interactive elements inside the button.
 - Keyboard: Tab and Shift+Tab move between the headers. Enter or Space open or close the collapse.
 - Do not move the focus when a collapse opens. Closed content must not be reachable: hide it with `hidden` or `display: none`, not only by height.
-- Focus: the standard [focus ring](/docs/v2/accessibility#focus-ring) of the design system.
+- Focus: the standard [focus ring](/docs/v2/accessibility/focus-ring) of the design system.
 
 </section>
 
@@ -138,6 +150,8 @@ These roles come from the standard accordion pattern. They are not drawn in Figm
 <tr><td className="tok">--theme-background</td><td>Fill of each collapse</td></tr>
 <tr><td className="tok">--theme-foreground</td><td>Header, body and chevron</td></tr>
 <tr><td className="tok">--theme-foreground-secondary</td><td>Eyebrow and subtitle</td></tr>
+<tr><td className="tok">--theme-border</td><td>Border of the card variant</td></tr>
+<tr><td className="tok">--radius-lg</td><td>Corners of the card variant</td></tr>
 </tbody>
 </table>
 

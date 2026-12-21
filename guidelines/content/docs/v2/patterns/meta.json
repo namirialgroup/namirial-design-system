@@ -3,15 +3,13 @@
   "root": true,
   "pages": [
     "index",
-    "body-background",
-    "headings",
+    "page-templates",
     "list-table-filters",
     "form",
     "wizard",
-    "button-usage",
-    "disabled",
     "sidenav",
-    "typography",
-    "language-country-switcher"
+    "language-country-switcher",
+    "user-block",
+    "email-template"
   ]
 }

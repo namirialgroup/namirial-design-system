@@ -45,7 +45,7 @@ Shadows, the modal blanket and the transparent background are theme tokens built
 |-------|-------|------|---------|
 | `--theme-shadow` | `surface-900` · 15% | `surface-950` · 70% | Shadow of every floating component (dropdown, popover, toast, dialog…). |
 | `--theme-shadow-layout` | `surface-900` · 15% | `surface-950` · 80% | Shadow of layout panels pinned to an edge. |
-| `--theme-blanket` | `surface-900` · 70% | `surface-950` · 70% | Modal backdrop behind dialogs. |
+| `--theme-blanket` | `surface-900` · 70% | `surface-950` · 80% | Modal backdrop behind dialogs. |
 | `--theme-background-transparent` | `surface-50` · 0% | `surface-900` · 0% | Fully transparent fill that keeps the page background hue, e.g. as the end stop of a fade. |
 
 ### Index colors
@@ -73,69 +73,64 @@ Additional contextual colors used to dynamically group, identify, and map attrib
 
 ## Appendix: Brand Colors for Print
 
-The following CMYK values should be used when reproducing the brand colors in printed materials to ensure consistent color output.
+The following CMYK values should be used when reproducing **Brand** and **Brand ground** in printed materials, to ensure consistent color output.
 
-<div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px' }}>
-  <figure style={{ margin: 0, width: '108px' }}>
-    <div
-      style={{
-        height: '52px',
-        background: 'rgb(0, 102, 102)',
-        borderRadius: '6px',
-        border: '1px solid var(--palette-neutral-100)',
-      }}
-    />
-    <figcaption style={{ fontSize: '12px', lineHeight: 1.35, marginTop: '6px' }}>
-      <span
-        style={{
-          fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace',
-          color: 'var(--theme-foreground-muted)',
-        }}
-      >
-        C 90,12%; M 41,81%; Y 55,19%; K 21,56%
-      </span>
-    </figcaption>
-  </figure>
+export const PrintSwatches = ({ items }) => (
+  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px' }}>
+    {items.map(([token, name, cmyk]) => (
+      <figure key={name} style={{ margin: 0, width: '108px' }}>
+        <div
+          style={{
+            height: '52px',
+            background: `var(--palette-${token})`,
+            borderRadius: '6px',
+            border: '1px solid var(--palette-neutral-100)',
+          }}
+        />
+        <figcaption style={{ fontSize: '12px', lineHeight: 1.35, marginTop: '6px' }}>
+          <span style={{ fontWeight: 600, display: 'block' }}>{name}</span>
+          <span
+            style={{
+              fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace',
+              color: 'var(--theme-foreground-muted)',
+            }}
+          >
+            {cmyk}
+          </span>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+);
 
-  <figure style={{ margin: 0, width: '108px' }}>
-    <div
-      style={{
-        height: '52px',
-        background: 'rgb(0, 153, 153)',
-        borderRadius: '6px',
-        border: '1px solid var(--palette-neutral-100)',
-      }}
-    />
-    <figcaption style={{ fontSize: '12px', lineHeight: 1.35, marginTop: '6px' }}>
-      <span
-        style={{
-          fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace',
-          color: 'var(--theme-foreground-muted)',
-        }}
-      >
-        C 81,49%; M 19,57%; Y 42,39%; K 0,92%
-      </span>
-    </figcaption>
-  </figure>
+### Brand
 
-  <figure style={{ margin: 0, width: '108px' }}>
-    <div
-      style={{
-        height: '52px',
-        background: 'rgb(153, 204, 204)',
-        borderRadius: '6px',
-        border: '1px solid var(--palette-neutral-100)',
-      }}
-    />
-    <figcaption style={{ fontSize: '12px', lineHeight: 1.35, marginTop: '6px' }}>
-      <span
-        style={{
-          fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace',
-          color: 'var(--theme-foreground-muted)',
-        }}
-      >
-        C 39,69%; M 4,91%; Y 20,00%; K 0,00%
-      </span>
-    </figcaption>
-  </figure>
-</div>
+<PrintSwatches items={[
+  ['brand-50', 'Brand-50', '5, 0, 14, 0'],
+  ['brand-100', 'Brand-100', '22, 0, 43, 0'],
+  ['brand-200', 'Brand-200', '40, 0, 90, 0'],
+  ['brand-300', 'Brand-300', '53, 0, 90, 0'],
+  ['brand-400', 'Brand-400', '66, 0, 98, 0'],
+  ['brand-500', 'Brand-500', '78, 0, 100, 0'],
+  ['brand-600', 'Brand-600', '84, 27, 100, 15'],
+  ['brand-700', 'Brand-700', '88, 37, 100, 35'],
+  ['brand-800', 'Brand-800', '88, 47, 100, 56'],
+  ['brand-900', 'Brand-900', '86, 54, 87, 69'],
+  ['brand-950', 'Brand-950', '85, 62, 76, 82'],
+]} />
+
+### Brand ground
+
+<PrintSwatches items={[
+  ['brand-ground-50', 'Brand ground-50', '4, 0, 5, 0'],
+  ['brand-ground-100', 'Brand ground-100', '10, 3, 11, 0'],
+  ['brand-ground-200', 'Brand ground-200', '20, 9, 20, 0'],
+  ['brand-ground-300', 'Brand ground-300', '32, 18, 31, 3'],
+  ['brand-ground-400', 'Brand ground-400', '44, 28, 42, 10'],
+  ['brand-ground-500', 'Brand ground-500', '48, 33, 43, 16'],
+  ['brand-ground-600', 'Brand ground-600', '59, 45, 53, 38'],
+  ['brand-ground-700', 'Brand ground-700', '66, 53, 56, 57'],
+  ['brand-ground-800', 'Brand ground-800', '71, 61, 60, 73'],
+  ['brand-ground-900', 'Brand ground-900', '77, 66, 62, 83'],
+  ['brand-ground-950', 'Brand ground-950', '82, 70, 63, 90'],
+]} />

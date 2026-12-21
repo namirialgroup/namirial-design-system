@@ -5,11 +5,10 @@
     "index",
     "color-system",
     "typography",
-    "voice-tone",
+    "visuals",
     "radius",
     "shadow-status",
-    "visuals",
     "icons",
-    "using-images"
+    "voice-tone"
   ]
 }
