@@ -39,6 +39,8 @@ import { Ic } from '@/components/nm/icon';
 - On hover and when pressed the line thickens to **2 px** and the color changes.
 - The underline is never removed, in any state.
 
+In some cases a link is styled as a [Button](/docs/v2/components/actions/button) and follows that style in everything: see [Links and buttons](/docs/v2/accessibility/links-and-buttons#links-styled-as-buttons).
+
 A link inside a paragraph takes the size of the paragraph. For the type variants of a link see [Typography](/docs/v2/foundation/typography#variants).
 
 </section>
@@ -191,7 +193,7 @@ Accent and the four feedback intents resolve to three colors each, one per state
 - **Contrast.** The color of the link has at least 4.5:1 against its surface in every state (WCAG 1.4.3 Contrast Minimum). The underline has the same color, so it has the same contrast as the text (WCAG 1.4.11).
 - **Touch target.** A link inside text follows the size of the text. A standalone link is at least 48 px wide (`--size-element-3xl`) and 24 px high (`--size-element-lg`), which meets the 24 × 24 px of WCAG 2.5.8 Target Size (Minimum).
 - **Motion and contrast modes.** The color and underline transition is removed with `prefers-reduced-motion`, and the underline is kept with `forced-colors`.
-- **Use a link for navigation, a button for actions.** Do not give a link `role="button"` and do not use an empty `href`.
+- **Use a link for navigation, a button for actions.** Do not give a link `role="button"` and do not use an empty `href`. See [Links and buttons](/docs/v2/accessibility/links-and-buttons).
 
 </section>
 

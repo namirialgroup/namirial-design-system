@@ -2,7 +2,7 @@
 
 Log of the changes and pending requests for `app/styles/namirial-theme.css` that came out of the docs work. Roberto: use this list to apply the correct additions to the theme. Update it whenever a docs change depends on the theme.
 
-Source of truth: Figma "Design System 2026". Last updated: 2026-12-17.
+Source of truth: Figma "Design System 2026". Last updated: 2026-12-22.
 
 ## Already applied to `namirial-theme.css` (on request of the design lead)
 
@@ -34,6 +34,20 @@ Figma has no hover state for the X (it uses `tag/foreground`). The CSS and the d
 ### 3. Dialog shadow names
 
 `--nm-dialog-shadow-2` exists in the CSS (modal, Figma `shadow/second-floor`) and `--nm-dialog-shadow` is the confirmation shadow (Figma `shadow/first-floor`). Both are `var(--theme-shadow)`. The docs now show both names. Optional: align the CSS names with Figma (`-first-floor` / `-second-floor`); this would also change the docs.
+
+### 4. Close and toggle buttons: use the ghost icon-only Button
+
+The X of Alert, Toast and Dialog and the collapse toggle of Dialog must be the ghost icon-only Button, size `xs` (24×24px), with the intent of the component (`primary` where the component is neutral):
+
+```html
+<button type="button" class="nm-button nm-button--ghost nm-button--{intent} nm-button--xs nm-button--icon-only" aria-label="Dismiss">
+```
+
+- **To remove from `namirial-theme.css`:** `.nm-alert__close`, `.nm-toast__close`, `.nm-dialog__close` and `.nm-dialog__toggle`, with their `svg`, `:hover` (opacity 0.7) and `:active` (opacity 0.5) rules. Button covers size, shape, color and states.
+- The docs pages no longer use these four classes. Do not add them back next to the Button classes: they override the corner radius and icon size and add the opacity on top of the ghost hover.
+- The extra `margin-inline-start` of the Alert close goes away with the rule: the Alert's own `gap` is enough.
+- The icon goes from 24px to 16px (`--size-element-sm`), the `xs` Button icon size.
+- No new tokens: the existing `--nm-button-ghost-{intent}-fg` and `--nm-button-{intent}-hover-*` / `-active-*` / `-fg` tokens apply.
 
 ## Docs-only changes already made (no theme impact, for reference)
 

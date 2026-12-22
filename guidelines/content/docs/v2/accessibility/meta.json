@@ -1,5 +1,5 @@
 {
   "title": "Accessibility",
   "root": true,
-  "pages": ["index", "focus-ring", "disabled"]
+  "pages": ["index", "focus-ring", "disabled", "links-and-buttons"]
 }
