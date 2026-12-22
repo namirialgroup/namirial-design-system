@@ -18,7 +18,7 @@ import { Anatomy } from '@/components/nm/anatomy';
         <span className="nm-toast__title">Invoice sent</span>
         <span className="nm-toast__body">Your client will receive it shortly.</span>
       </div>
-      <button type="button" className="nm-toast__close" aria-label="Dismiss"><Ic n="x" s={16} /></button>
+      <button type="button" className="nm-button nm-button--ghost nm-button--positive nm-button--xs nm-button--icon-only" aria-label="Dismiss"><Ic n="x" s={16} /></button>
     </div>
   </div>
 </div>
@@ -55,7 +55,7 @@ A toast is an icon, a title + body text stack, a close button, and an optional r
   parts={[
     { label: 'Icon', side: 'top', target: '.nm-toast__icon', at: 'top' },
     { label: 'Title / body', side: 'top', target: '.nm-toast__text', at: 'top' },
-    { label: 'Close', side: 'top', target: '.nm-toast__close', at: 'top' },
+    { label: 'Close', side: 'top', target: '[aria-label="Dismiss"]', at: 'top' },
     { label: 'Actions', side: 'bottom', target: '.nm-toast__actions', at: 'bottom' },
   ]}
 >
@@ -66,7 +66,7 @@ A toast is an icon, a title + body text stack, a close button, and an optional r
         <span className="nm-toast__title">Invoice sent</span>
         <span className="nm-toast__body">Delivered to client.</span>
       </div>
-      <button type="button" className="nm-toast__close" aria-label="Dismiss" tabIndex={-1}><Ic n="x" s={16} /></button>
+      <button type="button" className="nm-button nm-button--ghost nm-button--positive nm-button--xs nm-button--icon-only" aria-label="Dismiss" tabIndex={-1}><Ic n="x" s={16} /></button>
     </div>
     <div className="nm-toast__actions">
       <button type="button" className="nm-button nm-button--ghost nm-button--secondary nm-button--sm" tabIndex={-1}>View</button>
@@ -86,7 +86,7 @@ A toast is an icon, a title + body text stack, a close button, and an optional r
 | Icon | Color | `--nm-toast-fg` |
 | Title | Color / size | `--nm-toast-fg`, 20px / 600 |
 | Body | Color / size | `--nm-toast-fg`, 16px / 400 |
-| Close | Color | `--nm-toast-fg`, `opacity: 0.7` hover / `0.5` active |
+| Close | Button | Ghost icon-only, `xs`, same intent as the toast |
 | Ghost-secondary action button | Color | `--nm-button-ghost-{intent}-fg` — matches the toast's intent |
 
 </section>
@@ -118,7 +118,7 @@ Toast ships seven intents, defaulting to `primary`. The card background is the s
     <div className="nm-toast__notification">
       <span className="nm-toast__icon"><Ic n="circle-check" s={24} /></span>
       <div className="nm-toast__text"><span className="nm-toast__title">Invoice sent</span><span className="nm-toast__body">Delivered to client.</span></div>
-      <button type="button" className="nm-toast__close" aria-label="Dismiss"><Ic n="x" s={16} /></button>
+      <button type="button" className="nm-button nm-button--ghost nm-button--positive nm-button--xs nm-button--icon-only" aria-label="Dismiss"><Ic n="x" s={16} /></button>
     </div>
     <div className="nm-toast__actions">
       <button type="button" className="nm-button nm-button--ghost nm-button--secondary nm-button--sm">View invoice</button>
@@ -133,14 +133,14 @@ Toast ships seven intents, defaulting to `primary`. The card background is the s
     <div className="nm-toast__notification">
       <span className="nm-toast__icon"><Ic n="info" s={24} /></span>
       <div className="nm-toast__text"><span className="nm-toast__title">Copied</span><span className="nm-toast__body">Link copied to clipboard.</span></div>
-      <button type="button" className="nm-toast__close" aria-label="Dismiss"><Ic n="x" s={16} /></button>
+      <button type="button" className="nm-button nm-button--ghost nm-button--info nm-button--xs nm-button--icon-only" aria-label="Dismiss"><Ic n="x" s={16} /></button>
     </div>
   </div>
 </div>
 
 ### Action required, no close button
 
-When the user has to resolve the toast through one of its actions, omit `nm-toast__close`: there is no way to dismiss it other than choosing an action.
+When the user has to resolve the toast through one of its actions, omit the close button: there is no way to dismiss it other than choosing an action.
 
 <div className="example">
   <div className="nm-toast nm-toast--warning" style={{width:'300px'}}>
@@ -254,7 +254,7 @@ Auto-dismiss timing and stacking multiple toasts need JavaScript; the card itsel
       <span class="nm-toast__title">Invoice sent</span>
       <span class="nm-toast__body">Delivered to client.</span>
     </div>
-    <button type="button" class="nm-toast__close" aria-label="Dismiss"><!-- x icon --></button>
+    <button type="button" class="nm-button nm-button--ghost nm-button--positive nm-button--xs nm-button--icon-only" aria-label="Dismiss"><!-- x icon --></button>
   </div>
   <div class="nm-toast__actions">
     <button type="button" class="nm-button nm-button--ghost nm-button--secondary nm-button--sm">View invoice</button>
@@ -269,6 +269,6 @@ Auto-dismiss timing and stacking multiple toasts need JavaScript; the card itsel
 | `nm-toast--{intent}` | primary · secondary · accent · info · positive · negative · warning — omit for `primary` | — (`primary`) |
 | `nm-toast__notification` | Icon + text + close row | — |
 | `nm-toast__actions` | Bottom action row, right-aligned | — |
-| `nm-toast__close` | Dismiss button, 24×24px, must be a `<button>` | — |
+| `nm-button--ghost` `nm-button--{intent}` `nm-button--xs` `nm-button--icon-only` | Dismiss button, a ghost icon-only [Button](/docs/v2/components/actions/button), 24×24px | — |
 
 </section>

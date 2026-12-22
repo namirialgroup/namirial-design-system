@@ -1,0 +1,69 @@
+---
+title: Links and buttons
+description: When to use a link and when to use a button, and what changes for keyboard and screen reader users.
+---
+
+import { Ic } from '@/components/nm/icon';
+
+<p className="eyebrow">Accessibility</p>
+
+## The rule
+
+The HTML tag depends only on **meaning and behaviour**, never on the space available or on the look.
+
+- **Link** (`<a href>`): a destination. It goes to a real URL, such as another page or view, an anchor on the page, `mailto:` or `tel:`.
+- **Button** (`<button>`): an action. It changes the state of the interface or sends data: it opens a modal, expands a section, applies filters, submits a form or closes a dialog.
+
+A form is submitted with `<button type="submit">` even when a redirect follows: the intent is to send the data, and the page change is a consequence. Any other button has `type="button"`.
+
+## Keyboard and screen readers
+
+| | Link | Button |
+|---|---|---|
+| Activated with | Enter | Enter and Space |
+| Announced as | Link | Button |
+| Browser actions | Open in new tab, copy link address | None |
+
+Using the wrong tag breaks what people expect: a button that navigates cannot be opened in a new tab, and a link that runs an action does not respond to Space. Do not fix it with `role="button"` or an empty `href`: use the right element.
+
+## Links styled as buttons
+
+A link is styled as a button in three cases only. It takes the [Button](/docs/v2/components/actions/button) style in everything and stays an `<a href>` in the DOM.
+
+### Call to action to another page
+
+When the hierarchy needs it, such as "Create account", which goes to its own page.
+
+<div className="example">
+  <a className="nm-button nm-button--primary nm-button--md" href="#">Create account</a>
+</div>
+
+### Back to the parent page
+
+A "Go back" arrow to a real parent page. If it calls `history.back()` or closes a modal view, it is a `<button>`.
+
+<div className="example">
+  <a className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--md" href="#" aria-label="Back to envelopes"><Ic n="arrow-left" /></a>
+</div>
+
+### Pagination with a URL
+
+The page numbers and arrows of a [Pager](/docs/v2/components/navigation/pager) look the same in both cases, but the element depends on the URL. They are links if each page has its own URL that can be copied and reused, such as `/envelopes?page=2`. They are buttons if only the content on screen changes and the URL stays the same, as in a table inside a modal.
+
+<div className="example">
+  <nav aria-label="Pagination" className="pager pager--sm">
+    <div className="pager__nav">
+      <a className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" href="#" aria-label="First page"><Ic n="chevrons-left" /></a>
+      <a className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" href="#" aria-label="Previous page"><Ic n="chevron-left" /></a>
+    </div>
+    <div className="pager__pages">
+      <a className="pager__page" href="#" aria-label="Page 1">1</a>
+      <a className="pager__page is-selected" href="#" aria-label="Page 2" aria-current="page">2</a>
+      <a className="pager__page" href="#" aria-label="Page 3">3</a>
+    </div>
+    <div className="pager__nav">
+      <a className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" href="#" aria-label="Next page"><Ic n="chevron-right" /></a>
+      <a className="nm-button nm-button--ghost nm-button--primary nm-button--icon-only nm-button--sm" href="#" aria-label="Last page"><Ic n="chevrons-right" /></a>
+    </div>
+  </nav>
+</div>

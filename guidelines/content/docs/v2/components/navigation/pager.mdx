@@ -145,7 +145,7 @@ Every color comes from a theme or dropdown-item token, so the pager switches wit
 ## Accessibility
 
 - The pager is a `<nav>` with `aria-label="Pagination"` and a list of items.
-- Page items are links (`<a href>`) when each page has its own URL, and buttons when the content changes in place. In both cases the current page has `aria-current="page"`, and each item has an accessible name such as `aria-label="Page 3"`.
+- Page items are links (`<a href>`) when each page has its own URL, and buttons when the content changes in place. See [Links and buttons](/docs/v2/accessibility/links-and-buttons#pagination-with-a-url). In both cases the current page has `aria-current="page"`, and each item has an accessible name such as `aria-label="Page 3"`.
 - The first, previous, next and last buttons are icon-only: they need `aria-label="First page"`, `"Previous page"`, `"Next page"`, `"Last page"`, with the icons `aria-hidden`.
 - The text "1-10 of 100" is in a region with `aria-live="polite"`, so a screen reader announces the new range after a change.
 - "Rows per page" is a [Select](/docs/v2/components/form/select) with its label associated.

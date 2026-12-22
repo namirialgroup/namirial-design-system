@@ -59,7 +59,7 @@ Every dialog is a header (icon, title, close), a body, and a footer of actions, 
   scale={1.2}
   parts={[
     { label: 'Header icon / title', side: 'left', target: '.nm-dialog__header-icon', at: 'left' },
-    { label: 'Close', side: 'right', target: '.nm-dialog__close', at: 'right' },
+    { label: 'Close', side: 'right', target: '[aria-label="Close"]', at: 'right' },
     { label: 'Body', side: 'left', target: '.nm-dialog__body', at: 'left' },
     { label: 'Footer actions', side: 'right', target: '.nm-dialog__footer', at: 'right' },
   ]}
@@ -68,7 +68,7 @@ Every dialog is a header (icon, title, close), a body, and a footer of actions, 
     <div className="nm-dialog__header">
       <span className="nm-dialog__header-icon"><Ic n="info" s={24} /></span>
       <h3 className="nm-dialog__title">Leave without saving?</h3>
-      <button type="button" className="nm-dialog__close" aria-label="Close" tabIndex={-1}><Ic n="x" s={16} /></button>
+      <button type="button" className="nm-button nm-button--ghost nm-button--info nm-button--xs nm-button--icon-only" aria-label="Close" tabIndex={-1}><Ic n="x" s={16} /></button>
     </div>
     <div className="nm-dialog__body"><p className="nm-dialog__description">Your changes will be lost.</p></div>
     <div className="nm-dialog__footer">
@@ -88,7 +88,7 @@ Every dialog is a header (icon, title, close), a body, and a footer of actions, 
 | Card | Radius / padding / gap | `--radius-xl` (24px) · `padding: 16px` · `gap: 24px` |
 | Title | Color / size | `--nm-dialog-fg`, 20px / 600 |
 | Header icon | Color | `--nm-dialog-icon-color` — recolored per intent |
-| Close / collapse toggle | Color | `--nm-dialog-fg`, `opacity: 0.7` hover / `0.5` active |
+| Close / collapse toggle | Button | Ghost icon-only, `xs`, same intent as the dialog (`primary` when neutral) |
 | Description | Color / size | `--nm-dialog-fg`, 16px / 400 |
 | Backdrop | Fill | `--nm-dialog-backdrop` |
 
@@ -187,7 +187,7 @@ General body content, no forced indentation, sized to fit what it holds.
 
 <div className="example">
   <div className="nm-dialog" style={{width:'400px'}}>
-    <div className="nm-dialog__header"><h3 className="nm-dialog__title">Edit display name</h3><button type="button" className="nm-dialog__close" aria-label="Close"><Ic n="x" s={16} /></button></div>
+    <div className="nm-dialog__header"><h3 className="nm-dialog__title">Edit display name</h3><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs nm-button--icon-only" aria-label="Close"><Ic n="x" s={16} /></button></div>
     <div className="nm-dialog__body"><p className="nm-dialog__description">This is how your name appears to other users.</p></div>
     <div className="nm-dialog__footer"><button type="button" className="nm-button nm-button--secondary nm-button--md nm-button--ghost">Cancel</button><button type="button" className="nm-button nm-button--primary nm-button--md">Save</button></div>
   </div>
@@ -195,11 +195,11 @@ General body content, no forced indentation, sized to fit what it holds.
 
 ### Modal Dialog — collapsible
 
-`.nm-dialog--collapsible` animates its body and footer between shown and `.is-collapsed`, toggled by `.nm-dialog__toggle` instead of (or alongside) a close button — useful for "show details" style disclosure inside a modal.
+`.nm-dialog--collapsible` animates its body and footer between shown and `.is-collapsed`, toggled by a ghost icon-only [Button](/docs/v2/components/actions/button) instead of (or alongside) a close button — useful for "show details" style disclosure inside a modal.
 
 <div className="example">
   <div className="nm-dialog nm-dialog--collapsible" style={{width:'340px'}}>
-    <div className="nm-dialog__header"><h3 className="nm-dialog__title">Advanced options</h3><button type="button" className="nm-dialog__toggle" aria-label="Expand" aria-expanded="false"><Ic n="chevron-down" s={16} /></button></div>
+    <div className="nm-dialog__header"><h3 className="nm-dialog__title">Advanced options</h3><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs nm-button--icon-only" aria-label="Expand" aria-expanded="false"><Ic n="chevron-down" s={16} /></button></div>
   </div>
 </div>
 
@@ -248,7 +248,7 @@ General body content, no forced indentation, sized to fit what it holds.
 </div>
 
 <div className="dodont">
-  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame"><div className="nm-dialog" style={{width:'300px'}}><div className="nm-dialog__header"><h3 className="nm-dialog__title">Edit display name</h3><button type="button" className="nm-dialog__close" aria-label="Close"><Ic n="x" s={16} /></button></div><div className="nm-dialog__body"><p className="nm-dialog__description">Shown to other users.</p></div><div className="nm-dialog__footer"><button type="button" className="nm-button nm-button--secondary nm-button--md nm-button--ghost">Cancel</button><button type="button" className="nm-button nm-button--primary nm-button--md">Save</button></div></div></div><div className="desc">Keep a Modal Dialog to one focused task — one form, one decision.</div></div>
+  <div className="card do"><div className="bar"><span className="pill">✓</span>Do</div><div className="frame"><div className="nm-dialog" style={{width:'300px'}}><div className="nm-dialog__header"><h3 className="nm-dialog__title">Edit display name</h3><button type="button" className="nm-button nm-button--ghost nm-button--primary nm-button--xs nm-button--icon-only" aria-label="Close"><Ic n="x" s={16} /></button></div><div className="nm-dialog__body"><p className="nm-dialog__description">Shown to other users.</p></div><div className="nm-dialog__footer"><button type="button" className="nm-button nm-button--secondary nm-button--md nm-button--ghost">Cancel</button><button type="button" className="nm-button nm-button--primary nm-button--md">Save</button></div></div></div><div className="desc">Keep a Modal Dialog to one focused task — one form, one decision.</div></div>
   <div className="card dont"><div className="bar"><span className="pill">✕</span>Don't</div><div className="frame"><div className="nm-dialog" style={{width:'300px'}}><div className="nm-dialog__header"><h3 className="nm-dialog__title">Account settings</h3></div><div className="nm-dialog__body"><p className="nm-dialog__description">A full multi-section settings page doesn't belong stacked inside a modal — give it its own page instead.</p></div></div></div><div className="desc">Don't nest an entire settings page inside a modal — it removes the URL, back button, and scroll context users expect.</div></div>
 </div>
 
@@ -333,7 +333,7 @@ Open/close state, focus trapping, and backdrop click handling need JavaScript (o
 | `nm-dialog--confirmation` | Fixed-width Confirmation Dialog layout, indented body | — |
 | `nm-dialog--collapsible` + `.is-collapsed` | Animates body/footer open/closed | — |
 | `nm-dialog--{intent}` | primary · secondary · accent · info · positive · negative · warning | — |
-| `nm-dialog__close` / `nm-dialog__toggle` | Close button / collapse toggle, 24×24px | — |
+| `nm-button--ghost` `nm-button--{intent}` `nm-button--xs` `nm-button--icon-only` | Close button / collapse toggle, a ghost icon-only [Button](/docs/v2/components/actions/button), 24×24px | — |
 | `nm-dialog-backdrop` | Full-screen dimmed backdrop wrapping the card | — |
 
 </section>

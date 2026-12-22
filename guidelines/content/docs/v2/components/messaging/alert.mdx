@@ -54,13 +54,13 @@ An alert is a single-row container with a leading icon, a text body, and an opti
   parts={[
     { label: 'Icon', side: 'top', target: '.nm-alert__icon', at: 'top' },
     { label: 'Body', side: 'bottom', target: '.nm-alert__body', at: 'bottom' },
-    { label: 'Close', side: 'top', target: '.nm-alert__close', at: 'top' },
+    { label: 'Close', side: 'top', target: '[aria-label="Dismiss"]', at: 'top' },
   ]}
 >
   <div className="nm-alert nm-alert--info" style={{width:'360px'}}>
     <span className="nm-alert__icon"><Ic n="info" s={24} /></span>
     <span className="nm-alert__body">Your plan renews on <span className="nm-alert__link">March 12</span>.</span>
-    <button type="button" className="nm-alert__close" aria-label="Dismiss" tabIndex={-1}><Ic n="x" s={16} /></button>
+    <button type="button" className="nm-button nm-button--ghost nm-button--info nm-button--xs nm-button--icon-only" aria-label="Dismiss" tabIndex={-1}><Ic n="x" s={16} /></button>
   </div>
 </Anatomy>
 
@@ -74,7 +74,7 @@ An alert is a single-row container with a leading icon, a text body, and an opti
 | Icon | Color | `--nm-alert-fg` |
 | Body text | Color | `--nm-alert-fg` |
 | Link (inline) | Color / weight | `--nm-alert-fg` (inherited), `font-weight: 600`, underlined |
-| Close button | Color | `--nm-alert-fg`, `opacity: 0.7` hover / `0.5` active |
+| Close button | Button | Ghost icon-only, `xs`, same intent as the alert |
 
 </section>
 
@@ -128,13 +128,13 @@ An alert has no width, position or placement logic of its own: it is a flex row 
 
 ### Dismissible
 
-Add `.nm-alert__close` as a real `<button>` when the condition is safe for the user to acknowledge and hide. Don't add a close button when the alert reflects a state the user still needs to resolve.
+Add a close button, a ghost icon-only [Button](/docs/v2/components/actions/button), when the condition is safe for the user to acknowledge and hide. Don't add a close button when the alert reflects a state the user still needs to resolve.
 
 <div className="example">
   <div className="nm-alert nm-alert--info" style={{width:'360px'}}>
     <span className="nm-alert__icon"><Ic n="info" s={24} /></span>
     <span className="nm-alert__body">We've updated our terms of service.</span>
-    <button type="button" className="nm-alert__close" aria-label="Dismiss"><Ic n="x" s={16} /></button>
+    <button type="button" className="nm-button nm-button--ghost nm-button--info nm-button--xs nm-button--icon-only" aria-label="Dismiss"><Ic n="x" s={16} /></button>
   </div>
 </div>
 
@@ -228,7 +228,7 @@ No JavaScript is required for a static alert — it's a styled `<div>` with a te
 <div class="nm-alert nm-alert--warning" role="alert">
   <span class="nm-alert__icon" aria-hidden="true"><!-- icon --></span>
   <span class="nm-alert__body">Your trial ends in 3 days.</span>
-  <button type="button" class="nm-alert__close" aria-label="Dismiss"><!-- x icon --></button>
+  <button type="button" class="nm-button nm-button--ghost nm-button--warning nm-button--xs nm-button--icon-only" aria-label="Dismiss"><!-- x icon --></button>
 </div>
 ```
 
@@ -239,6 +239,6 @@ No JavaScript is required for a static alert — it's a styled `<div>` with a te
 | `nm-alert--{intent}` | info · positive · warning · negative — required, an alert always has an intent | — |
 | `nm-alert__icon` | Leading icon slot, 24×24px | — |
 | `nm-alert__link` | Inline emphasized link inside the body | — |
-| `nm-alert__close` | Dismiss button, 24×24px, must be a `<button>` | — |
+| `nm-button--ghost` `nm-button--{intent}` `nm-button--xs` `nm-button--icon-only` | Dismiss button, a ghost icon-only [Button](/docs/v2/components/actions/button), 24×24px | — |
 
 </section>

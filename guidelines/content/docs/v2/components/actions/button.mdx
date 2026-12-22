@@ -31,7 +31,7 @@ A button invokes an action. Every button should communicate three things at a gl
 
 ### When not to use
 
-- For navigation between pages — use a **link** instead. Buttons do things; links go places.
+- For navigation between pages — use a **link** instead. See [Links and buttons](/docs/v2/accessibility/links-and-buttons).
 - To toggle a setting on or off — use a **switch** or **checkbox**.
 - For a choice between a small set of options — use a **segmented control**.
 
@@ -479,7 +479,7 @@ Namirial buttons inherit from the native `<button>` element. The tokens handle c
 #### Semantics
 
 - Use `<button type="button">` by default. Use `type="submit"` only inside a `<form>` that should submit on Enter.
-- Never style an `<a>` as a button (or vice versa). A button does; a link navigates.
+- A button does; a link navigates. For the rule and the cases where a link is styled as a button, see [Links and buttons](/docs/v2/accessibility/links-and-buttons).
 
 #### Keyboard
 
