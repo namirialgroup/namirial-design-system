@@ -37,7 +37,7 @@ Figma has no hover state for the X (it uses `tag/foreground`). The CSS and the d
 
 ### 4. Close and toggle buttons: use the ghost icon-only Button
 
-The X of Alert, Toast and Dialog and the collapse toggle of Dialog must be the ghost icon-only Button, size `xs` (24×24px), with the intent of the component (`primary` where the component is neutral):
+The X of Alert, Toast and Dialog and the collapse toggle of Dialog must be the ghost icon-only Button, size `xs` (24×24px), with the intent of the component (`secondary` for the `neutral` intent, `primary` for components without an intent):
 
 ```html
 <button type="button" class="nm-button nm-button--ghost nm-button--{intent} nm-button--xs nm-button--icon-only" aria-label="Dismiss">
@@ -48,6 +48,35 @@ The X of Alert, Toast and Dialog and the collapse toggle of Dialog must be the g
 - The extra `margin-inline-start` of the Alert close goes away with the rule: the Alert's own `gap` is enough.
 - The icon goes from 24px to 16px (`--size-element-sm`), the `xs` Button icon size.
 - No new tokens: the existing `--nm-button-ghost-{intent}-fg` and `--nm-button-{intent}-hover-*` / `-active-*` / `-fg` tokens apply.
+
+### 5. Tag remove button: no hover style
+
+`.nm-tag__remove` is a button that exists only as a child of Tag (not the Button component) and has no hover style.
+
+- **To remove from `namirial-theme.css`:** the `.nm-tag__remove:hover` rule, its `transition: color` on `.nm-tag__remove`, and the `--nm-tag-remove-hover-fg` token (light, dark and `nm-tag--secondary`).
+- Until then the docs cancel the hover in `app/styles/docs-showcase.css`; remove that override afterwards.
+
+### 6. Neutral Alert and Message
+
+New `.nm-alert--neutral` and `.nm-message--neutral` classes, built on the secondary callout tokens. No new tokens: they reassign the component tokens as below. The docs define them in `app/styles/docs-showcase.css`; remove that block once they are in the theme.
+
+| CSS token | Figma name it points to | Value | Light | Dark |
+| --- | --- | --- | --- | --- |
+| `--nm-alert-bg` | callout/secondary/background | `--callout-secondary-background` | neutral-50 | neutral-800 |
+| `--nm-alert-border` | callout/secondary/additional | `--callout-secondary-additional` | neutral-800 | neutral-50 |
+| `--nm-alert-fg` | callout/secondary/foreground | `--callout-secondary-foreground` | neutral-800 | neutral-50 |
+| `--nm-message-additional` | callout/secondary/additional | `--callout-secondary-additional` | neutral-800 | neutral-50 |
+| `--nm-message-fg` | callout/secondary/foreground | `--callout-secondary-foreground` | neutral-800 | neutral-50 |
+
+- A plain `.nm-link` inside them, and inside a primary (default) or `.nm-toast--secondary` toast, takes the `--nm-link-neutral-*` tokens.
+- Close button of the neutral Alert: ghost icon-only Button, `secondary` (as in Figma).
+
+### 7. Links in Alert and Message: use the Link
+
+Alert, Message and Toast use `.nm-link`, which takes the color of the component.
+
+- **To remove from `namirial-theme.css`:** `.nm-alert__link` and `.nm-message__link`, with their `:hover` rules.
+- **To add with `.nm-link`:** a reset for `button.nm-link` (no appearance, background, border or padding; inherited font size and line height), the button styled as a link, for components that can't visually take a Button as a child (actions such as Undo in Alert and Message).
 
 ## Docs-only changes already made (no theme impact, for reference)
 
@@ -285,30 +314,34 @@ The theme has no filter classes. The docs page uses docs-only `.flt*` rules (doc
 
 ## Link
 
-- Page: `content/docs/v2/components/navigation/link.mdx` (first page of Navigation). Not taken from a Figma frame: it follows the "Link test page" HTML of the design lead (SemiBold, underline stays and thickens from 1px to 2px on hover and pressed). The docs use docs-only rules in `app/styles/docs-showcase.css` (end of the file): the `--nm-link-*` tokens and the `.nm-link` and `.nm-link--standalone` classes. The theme has no link tokens or classes yet.
-- **No visited state**: a visited link looks like any other (visited = Link (rest), decided with the design lead), so there are no `-visited-fg` tokens. In the docs the first state is called "Link (rest)", after the `:link` state of HTML/CSS.
-- **One link color: accent.** There is no primary or secondary link and no intent to choose. The feedback colors (info, positive, warning, negative) exist only inside feedback wrappers.
-- Tokens: the link needs **15 new tokens**, three states (link, hover, pressed) for each of the five intents (accent plus the four feedback ones). The names are proposed (CSS name = Figma path with `/` replaced by `-`; the Figma variables are not created yet). All of them reference `--palette-*`, with different steps in light and dark.
+- Page: `content/docs/v2/components/navigation/link.mdx` (first page of Navigation). Not taken from a Figma frame: it follows the "Link test page" HTML of the design lead (SemiBold, underline stays and thickens from 1px to 2px on hover and active). The docs use docs-only rules in `app/styles/docs-showcase.css` (end of the file): the `--nm-link-*` tokens and the `.nm-link` and `.nm-link--standalone` classes. The theme has no link tokens or classes yet.
+- **Weight:** SemiBold in regular text; in text that is already bold the link inherits the weight (`strong .nm-link`, `b .nm-link` and headings: `font-weight: inherit`), to add with `.nm-link`.
+- **No visited state**: a visited link looks like any other (visited = Link, decided with the design lead), so there are no `-visited-fg` tokens. In the docs the states have the HTML/CSS names: Link, Hover, Active, Focus.
+- **Three cases:** the base link is accent; `.nm-link--neutral` is for stand-alone exceptions such as "Forgot password?"; a link inside a component takes the color of the component (neutral and accent included). There is no primary or secondary link. The feedback colors (info, positive, warning, negative) exist only inside feedback wrappers.
+- Tokens: the link needs **18 new tokens**, three states (link, hover, active) for each of the six intents (accent, neutral and the four feedback ones). The names are proposed (CSS name = Figma path with `/` replaced by `-`; the Figma variables are not created yet). All of them reference `--palette-*`, with different steps in light and dark.
 
   | Token | Figma variable (proposed) | Light | Dark | State |
   |---|---|---|---|---|
   | `--nm-link-accent-fg` | link/accent/link | accent-800 | accent-200 | **to add** |
   | `--nm-link-accent-hover-fg` | link/accent/hover | accent-950 | accent-50 | **to add** |
-  | `--nm-link-accent-active-fg` | link/accent/pressed | accent-900 | accent-100 | **to add** |
+  | `--nm-link-accent-active-fg` | link/accent/active | accent-900 | accent-100 | **to add** |
+  | `--nm-link-neutral-fg` | link/neutral/link | neutral-800 | neutral-200 | **to add** |
+  | `--nm-link-neutral-hover-fg` | link/neutral/hover | neutral-950 | neutral-50 | **to add** |
+  | `--nm-link-neutral-active-fg` | link/neutral/active | neutral-900 | neutral-100 | **to add** |
   | `--nm-link-info-fg` | link/info/link | info-800 | info-200 | **to add** |
   | `--nm-link-info-hover-fg` | link/info/hover | info-950 | info-50 | **to add** |
-  | `--nm-link-info-active-fg` | link/info/pressed | info-900 | info-100 | **to add** |
+  | `--nm-link-info-active-fg` | link/info/active | info-900 | info-100 | **to add** |
   | `--nm-link-positive-fg` | link/positive/link | positive-800 | positive-200 | **to add** |
   | `--nm-link-positive-hover-fg` | link/positive/hover | positive-950 | positive-50 | **to add** |
-  | `--nm-link-positive-active-fg` | link/positive/pressed | positive-900 | positive-100 | **to add** |
+  | `--nm-link-positive-active-fg` | link/positive/active | positive-900 | positive-100 | **to add** |
   | `--nm-link-warning-fg` | link/warning/link | warning-800 | warning-200 | **to add** |
   | `--nm-link-warning-hover-fg` | link/warning/hover | warning-950 | warning-50 | **to add** |
-  | `--nm-link-warning-active-fg` | link/warning/pressed | warning-900 | warning-100 | **to add** |
+  | `--nm-link-warning-active-fg` | link/warning/active | warning-900 | warning-100 | **to add** |
   | `--nm-link-negative-fg` | link/negative/link | negative-800 | negative-200 | **to add** |
   | `--nm-link-negative-hover-fg` | link/negative/hover | negative-950 | negative-50 | **to add** |
-  | `--nm-link-negative-active-fg` | link/negative/pressed | negative-900 | negative-100 | **to add** |
+  | `--nm-link-negative-active-fg` | link/negative/active | negative-900 | negative-100 | **to add** |
 
-- Existing tokens used: `--font-weight-semibold`, `--border-regular` (underline 1px), `--border-bold` (2px: hover and pressed underline, focus outline and its offset), `--radius-5xs` (2px, corners of the focus outline), `--spacing-3xs` (underline offset 4px and icon gap), `--size-element-xs` (12px external link icon), `--size-element-3xl` and `--size-element-lg` (48px minimum width and 24px minimum height of `.nm-link--standalone`), `--theme-focus` (focus ring), `--font-family`. No raw values are left in the docs rules.
+- Existing tokens used: `--font-weight-semibold`, `--border-regular` (underline 1px), `--border-bold` (2px: hover and active underline, focus outline and its offset), `--radius-5xs` (2px, corners of the focus outline), `--spacing-3xs` (underline offset 4px and icon gap), `--size-element-xs` (12px external link icon), `--size-element-3xl` and `--size-element-lg` (48px minimum width and 24px minimum height of `.nm-link--standalone`), `--theme-focus` (focus ring), `--font-family`. No raw values are left in the docs rules.
 - **Feedback links are automatic**: a plain `.nm-link` inside `.nm-alert`, `.nm-toast` or `.nm-message` with the info, positive, warning or negative intent takes the matching tokens (no class to add). The docs do it with `.nm-<wrapper>--<intent> .nm-link` selectors. The existing `.nm-alert__link` and `.nm-message__link` (inherited color) are not used by the page.
 - Focus: the standard focus ring (`--theme-focus`, 2px outline, 2px offset) on `:focus-visible`, as in the Focus ring page.
 - The underline offset is 4px (`--spacing-3xs`), the nearest token to the 3px of the test page.

@@ -6,6 +6,8 @@ description: Alerts surface important, page-level information that needs attenti
 import { Ic } from '@/components/nm/icon';
 import { Anatomy } from '@/components/nm/anatomy';
 
+<span hidden data-preview-bg="background" />
+
 <p className="eyebrow">Components · Messaging</p>
 
 <p className="lede">An alert is a bordered, page-level banner that surfaces information the user should notice but isn't required to act on immediately. Namirial alerts are built from <code>--nm-alert-*</code> tokens defined in <code>namirial-theme.css</code>, ship at a single fixed size, and always carry one of the intents: there is no alert without an intent.</p>
@@ -32,13 +34,13 @@ An alert lives inline in the page layout — above a form, at the top of a secti
 Use an alert when:
 
 - The information applies to the whole page or section, not a single field (system status, an expired session, a pending review).
-- The message should persist until the user deals with it or navigates away — not vanish after a few seconds.
+- The message should persist in the layout until the user deals with it or navigates away.
 - The action needs prominent feedback because nothing else on the page shows the result (for example, saving changes without navigating away).
 
 Consider another component when:
 
 - The feedback is tied to a single field's value — use the input's own error/warning/success state instead.
-- The message is a one-off confirmation of an action the user just took and can safely disappear on its own — use [Toast](/docs/v2/components/messaging/toast).
+- The message is a one-off confirmation of an action the user just took and doesn't need a place in the layout — use [Toast](/docs/v2/components/messaging/toast).
 - The message needs to interrupt the user and block further action until resolved — use a [Dialog](/docs/v2/components/messaging/dialogs).
 
 </section>
@@ -59,7 +61,7 @@ An alert is a single-row container with a leading icon, a text body, and an opti
 >
   <div className="nm-alert nm-alert--info" style={{width:'360px'}}>
     <span className="nm-alert__icon"><Ic n="info" s={24} /></span>
-    <span className="nm-alert__body">Your plan renews on <span className="nm-alert__link">March 12</span>.</span>
+    <span className="nm-alert__body">Your plan renews on <a className="nm-link" href="#" tabIndex={-1}>March 12</a>.</span>
     <button type="button" className="nm-button nm-button--ghost nm-button--info nm-button--xs nm-button--icon-only" aria-label="Dismiss" tabIndex={-1}><Ic n="x" s={16} /></button>
   </div>
 </Anatomy>
@@ -73,7 +75,7 @@ An alert is a single-row container with a leading icon, a text body, and an opti
 | Container | Radius / padding / gap | `--radius-2xs` (8px) · `padding: 8px 12px` · `gap: 16px` |
 | Icon | Color | `--nm-alert-fg` |
 | Body text | Color | `--nm-alert-fg` |
-| Link (inline) | Color / weight | `--nm-alert-fg` (inherited), `font-weight: 600`, underlined |
+| Link or action (inline) | [Link](/docs/v2/components/navigation/link#links-in-components) | Takes the color of the alert |
 | Close button | Button | Ghost icon-only, `xs`, same intent as the alert |
 
 </section>
@@ -82,14 +84,17 @@ An alert is a single-row container with a leading icon, a text body, and an opti
 
 ## Intent variants
 
-An alert has four intents: `info`, `positive`, `warning` and `negative`. The intent class is required: there is no alert without an intent.
+An alert has five intents: `neutral`, `info`, `positive`, `warning` and `negative`. The intent class is required: there is no alert without an intent.
 
 <div className="example stacked">
-  <div className="nm-alert nm-alert--info" style={{width:'320px'}}><span className="nm-alert__icon"><Ic n="info" s={24} /></span><span className="nm-alert__body">Info — neutral.</span></div>
+  <div className="nm-alert nm-alert--neutral" style={{width:'320px'}}><span className="nm-alert__icon"><Ic n="loader-circle" s={24} /></span><span className="nm-alert__body">Uploading your document…</span></div>
+  <div className="nm-alert nm-alert--info" style={{width:'320px'}}><span className="nm-alert__icon"><Ic n="info" s={24} /></span><span className="nm-alert__body">Info — general information.</span></div>
   <div className="nm-alert nm-alert--positive" style={{width:'320px'}}><span className="nm-alert__icon"><Ic n="circle-check" s={24} /></span><span className="nm-alert__body">Positive — confirms a successful state.</span></div>
   <div className="nm-alert nm-alert--warning" style={{width:'320px'}}><span className="nm-alert__icon"><Ic n="alert-triangle" s={24} /></span><span className="nm-alert__body">Warning — needs attention soon.</span></div>
   <div className="nm-alert nm-alert--negative" style={{width:'320px'}}><span className="nm-alert__icon"><Ic n="alert-circle" s={24} /></span><span className="nm-alert__body">Negative — something failed or is blocked.</span></div>
 </div>
+
+Use `neutral` for loading or an operation in progress, where a feedback intent would be too strong or carry a meaning the moment doesn't have. It is built on the secondary callout tokens (`--callout-secondary-*`). Its close button is a ghost `secondary` Button.
 
 </section>
 
@@ -115,16 +120,20 @@ An alert has no width, position or placement logic of its own: it is a flex row 
 
 ## Content types
 
-### With a link
+### With a link or an action
 
-`.nm-alert__link` inherits the alert's text color and only adds weight and underline — it never introduces a separate link color, so it stays legible against every intent.
+The text of an alert can be followed by, or contain, one of these two. They look the same and both take the color of the component:
+
+- **A link**, to go somewhere: `<a class="nm-link">`, see [Link](/docs/v2/components/navigation/link#links-in-components).
+- **An action**, such as Undo: `<button type="button" class="nm-link">`, a button with the look of a link, because a Button component doesn't fit here.
 
 <div className="example">
   <div className="nm-alert nm-alert--warning" style={{width:'360px'}}>
     <span className="nm-alert__icon"><Ic n="alert-triangle" s={24} /></span>
-    <span className="nm-alert__body">Your card expires soon. <span className="nm-alert__link">Update payment method</span>.</span>
+    <span className="nm-alert__body">Your card expires soon. <a className="nm-link" href="#">Update payment method</a>.</span>
   </div>
 </div>
+
 
 ### Dismissible
 
@@ -150,12 +159,14 @@ Alert tokens read from the shared `--callout-*` semantic tokens (Figma `callout/
   <div className="theme-card" data-theme="light">
     <div className="theme-label">Light <span>data-theme="light"</span></div>
     <div className="theme-frame">
+      <div className="nm-alert nm-alert--neutral" style={{width:'260px'}}><span className="nm-alert__icon"><Ic n="loader-circle" s={24} /></span><span className="nm-alert__body">Uploading your document…</span></div>
       <div className="nm-alert nm-alert--negative" style={{width:'260px'}}><span className="nm-alert__icon"><Ic n="alert-circle" s={24} /></span><span className="nm-alert__body">Signing failed. Try again.</span></div>
     </div>
   </div>
   <div className="theme-card" data-theme="dark">
     <div className="theme-label">Dark <span>data-theme="dark"</span></div>
     <div className="theme-frame">
+      <div className="nm-alert nm-alert--neutral" style={{width:'260px'}}><span className="nm-alert__icon"><Ic n="loader-circle" s={24} /></span><span className="nm-alert__body">Uploading your document…</span></div>
       <div className="nm-alert nm-alert--negative" style={{width:'260px'}}><span className="nm-alert__icon"><Ic n="alert-circle" s={24} /></span><span className="nm-alert__body">Signing failed. Try again.</span></div>
     </div>
   </div>
@@ -187,7 +198,7 @@ Alert tokens read from the shared `--callout-*` semantic tokens (Figma `callout/
 
 #### Semantics
 
-- Give the alert container `role="status"` for informational intents, or `role="alert"` for `negative`/`warning` so assistive tech announces it immediately.
+- Give the alert container `role="status"` for `neutral` and informational intents, or `role="alert"` for `negative`/`warning` so assistive tech announces it immediately.
 - The icon is decorative and duplicates the intent already carried by color and text — mark it `aria-hidden="true"`.
 
 #### Dismissal
@@ -210,7 +221,7 @@ Alert tokens read from the shared `--callout-*` semantic tokens (Figma `callout/
 <tbody>
 <tr><td className="tok">--nm-alert-bg</td><td>Container fill — recolored per intent</td></tr>
 <tr><td className="tok">--nm-alert-border</td><td>Container border — recolored per intent</td></tr>
-<tr><td className="tok">--nm-alert-fg</td><td>Icon, body text, and link color — recolored per intent</td></tr>
+<tr><td className="tok">--nm-alert-fg</td><td>Icon and body text color — recolored per intent</td></tr>
 </tbody>
 </table>
 
@@ -236,9 +247,8 @@ No JavaScript is required for a static alert — it's a styled `<div>` with a te
 
 | Class | Values | Default |
 |-------|--------|---------|
-| `nm-alert--{intent}` | info · positive · warning · negative — required, an alert always has an intent | — |
+| `nm-alert--{intent}` | neutral · info · positive · warning · negative — required, an alert always has an intent | — |
 | `nm-alert__icon` | Leading icon slot, 24×24px | — |
-| `nm-alert__link` | Inline emphasized link inside the body | — |
 | `nm-button--ghost` `nm-button--{intent}` `nm-button--xs` `nm-button--icon-only` | Dismiss button, a ghost icon-only [Button](/docs/v2/components/actions/button), 24×24px | — |
 
 </section>

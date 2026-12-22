@@ -1926,6 +1926,9 @@ ul.lst.lst > li { margin: 0; line-height: normal; }
    --nm-link-negative-fg: var(--palette-negative-800);
    --nm-link-negative-hover-fg: var(--palette-negative-950);
    --nm-link-negative-active-fg: var(--palette-negative-900);
+   --nm-link-neutral-fg: var(--palette-neutral-800);
+   --nm-link-neutral-hover-fg: var(--palette-neutral-950);
+   --nm-link-neutral-active-fg: var(--palette-neutral-900);
 }
 
 .dark,
@@ -1945,6 +1948,9 @@ ul.lst.lst > li { margin: 0; line-height: normal; }
    --nm-link-negative-fg: var(--palette-negative-200);
    --nm-link-negative-hover-fg: var(--palette-negative-50);
    --nm-link-negative-active-fg: var(--palette-negative-100);
+   --nm-link-neutral-fg: var(--palette-neutral-200);
+   --nm-link-neutral-hover-fg: var(--palette-neutral-50);
+   --nm-link-neutral-active-fg: var(--palette-neutral-100);
 }
 
 .nm-link {
@@ -1961,10 +1967,19 @@ ul.lst.lst > li { margin: 0; line-height: normal; }
    cursor: pointer;
    transition: color 0.15s, text-decoration-thickness 0.15s;
 }
+.nm-link--neutral {
+   --nm-link-current-fg: var(--nm-link-neutral-fg);
+   --nm-link-current-hover-fg: var(--nm-link-neutral-hover-fg);
+   --nm-link-current-active-fg: var(--nm-link-neutral-active-fg);
+}
 .nm-link:hover, .nm-link[data-state='hover'] { color: var(--nm-link-current-hover-fg); text-decoration-thickness: var(--border-bold); }
 .nm-link:active, .nm-link[data-state='active'] { color: var(--nm-link-current-active-fg); text-decoration-thickness: var(--border-bold); }
+/* A <button> with the look of a link (actions in Alert and Message). */
+button.nm-link { appearance: none; background: none; border: 0; padding: 0; font-size: inherit; line-height: inherit; }
+/* Inside bold text the link keeps the weight of the text. */
+strong .nm-link, b .nm-link, :is(h1, h2, h3, h4, h5, h6) .nm-link { font-weight: inherit; }
 .nm-link:focus-visible { outline: var(--border-bold) solid var(--theme-focus); outline-offset: var(--border-bold); }
-.nm-link svg { width: var(--size-element-xs); height: var(--size-element-xs); margin-left: var(--spacing-3xs); flex: none; vertical-align: middle; }
+.nm-link svg { display: inline-block; width: var(--size-element-xs); height: var(--size-element-xs); margin-left: var(--spacing-3xs); flex: none; vertical-align: middle; }
 .nm-link--standalone { display: inline-flex; align-items: center; min-width: var(--size-element-3xl); min-height: var(--size-element-lg); }
 @media (prefers-reduced-motion: reduce) { .nm-link { transition: none; } }
 @media (forced-colors: active) { .nm-link { text-decoration: underline; } }
@@ -1999,4 +2014,52 @@ ul.lst.lst > li { margin: 0; line-height: normal; }
    --nm-link-current-fg: var(--nm-link-negative-fg);
    --nm-link-current-hover-fg: var(--nm-link-negative-hover-fg);
    --nm-link-current-active-fg: var(--nm-link-negative-active-fg);
+}
+
+/* v2: the Tag remove button has no hover style (pending removal in namirial-theme.css, see THEME-LOG.md). */
+:root:has([data-docs-version='v2']) .nm-tag__remove:hover {
+   color: var(--nm-tag-remove-fg);
+}
+
+/* v2: neutral Alert and Message, built on the secondary callout tokens.
+   Docs-only until the classes are added to namirial-theme.css (see THEME-LOG.md). */
+.nm-alert--neutral {
+   --nm-alert-bg: var(--callout-secondary-background);
+   --nm-alert-border: var(--callout-secondary-additional);
+   --nm-alert-fg: var(--callout-secondary-foreground);
+}
+
+.nm-message--neutral {
+   --nm-message-additional: var(--callout-secondary-additional);
+   --nm-message-fg: var(--callout-secondary-foreground);
+}
+
+.nm-alert--neutral .nm-link,
+.nm-toast--secondary .nm-link,
+.nm-toast--primary .nm-link,
+.nm-toast:not([class*='nm-toast--']) .nm-link,
+.nm-message--neutral .nm-link {
+   --nm-link-current-fg: var(--nm-link-neutral-fg);
+   --nm-link-current-hover-fg: var(--nm-link-neutral-hover-fg);
+   --nm-link-current-active-fg: var(--nm-link-neutral-active-fg);
+}
+
+/* v2 Link page: the component colors are h5, which the docs typography leaves unstyled. */
+:root:has([data-docs-version='v2']) #style h5 {
+   font-size: var(--font-size-md);
+   font-weight: var(--font-weight-bold);
+   margin-block: var(--spacing-lg) var(--spacing-3xs);
+}
+
+/* Pages that pick a flat surface for all their previews, with <span hidden data-preview-bg="…" /> in the MDX. */
+:root:has([data-preview-bg='background']) :is(.hero-stage, .anatomy, .example, .dodont .frame, .theme-card .theme-frame) {
+   background: var(--theme-background);
+}
+
+:root:has([data-preview-bg='background-secondary']) :is(.hero-stage, .anatomy, .example, .dodont .frame, .theme-card .theme-frame) {
+   background: var(--theme-background-secondary);
+}
+
+:root:has([data-preview-bg]) :is(.hero-stage, .anatomy)::before {
+   display: none;
 }
