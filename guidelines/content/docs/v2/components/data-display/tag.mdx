@@ -66,8 +66,7 @@ A tag is an inline flex container: a soft-tinted background, a tinted border, a 
 | Container | Padding | `2px 6px` (`4px 8px` on `--lg`) |
 | Label | Color | `--nm-tag-fg` |
 | Label | Size / weight | `12px` / SemiBold (`14px` on `--lg`) |
-| Remove icon | Color at rest | `--nm-tag-remove-fg` |
-| Remove icon | Color on hover | `--nm-tag-remove-hover-fg` |
+| Remove icon | Color | `--nm-tag-remove-fg` |
 
 </section>
 
@@ -95,7 +94,9 @@ Every intent pairs a soft background with a tinted border and a solid-colored la
 
 ## With remove
 
-Add a `.nm-tag__remove` button to let users dismiss the tag — typically an applied filter or a value in a multi-select input. The icon inherits `--nm-tag-remove-fg` and darkens on hover.
+Add a `.nm-tag__remove` button to let users dismiss the tag — typically an applied filter or a value in a multi-select input.
+
+This button is an exception: it is not the [Button](/docs/v2/components/actions/button) component, and it exists only as a child of Tag. Do not use `.nm-tag__remove` anywhere else, and do not replace it with a Button inside a tag. The icon uses `--nm-tag-remove-fg` and has no hover style.
 
 <div className="example">
   <span className="nm-tag"><span className="nm-tag__label">Label</span><button className="nm-tag__remove" aria-label="Remove tag"><Ic n="x" s={12} /></button></span>
@@ -223,8 +224,7 @@ Every tag color switches with the theme, as in Figma: `--nm-tag-bg` and `--nm-ta
 | `--nm-tag-bg` | Container fill |
 | `--nm-tag-border` | Container border |
 | `--nm-tag-fg` | Label color |
-| `--nm-tag-remove-fg` | Remove icon color at rest |
-| `--nm-tag-remove-hover-fg` | Remove icon color on hover |
+| `--nm-tag-remove-fg` | Remove icon color |
 
 <p className="caption">Each <code>nm-tag--{'{intent}'}</code> modifier reassigns <code>--nm-tag-bg</code>, <code>--nm-tag-border</code>, and (for accent/info/positive/negative/warning) <code>--nm-tag-fg</code>. <code>{'{intent}'}</code> = primary · secondary · accent · info · positive · negative · warning.</p>
 
@@ -301,6 +301,6 @@ For content that needs many distinguishable colors with no semantic meaning (use
 | `nm-tag--{intent}` | primary · secondary · accent · info · positive · negative · warning | none (base tokens) |
 | `nm-tag--lg` | larger padding, gap, and font size | omit for default size |
 | `nm-tag__label` | required wrapper for the text content | — |
-| `nm-tag__remove` | optional dismiss button, requires `aria-label` | — |
+| `nm-tag__remove` | optional dismiss button, only inside a tag, requires `aria-label` | — |
 
 </section>
